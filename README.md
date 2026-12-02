@@ -1,0 +1,92 @@
+# garmin-trainingsplan
+
+*[English version](README.en.md)*
+
+Trainings am Mac oder PC schreiben und ohne Klickerei auf die Uhr bringen.
+Du beschreibst deinen Plan als Kalender (ICS) oder direkt als JSON. Die Skripte machen daraus strukturierte
+Workouts in Garmin Connect, tragen sie in den Garmin-Kalender ein, und die Uhr holt sie sich beim Synchronisieren.
+
+```
+Plan als ICS  ──ics_zu_wochen.py──▶  Plan-JSON je Woche  ──garmin_upload.py──▶  Garmin Connect + Kalender  ──▶  Uhr
+                                            │
+                                            └──tagebuch.py──▶  Trainingstagebuch (CSV)  ◀──garmin_tageswerte.py── Nachtwerte, Waage
+```
+
+## Das ist kein Trainingsplan für dich
+
+Das Repo enthält **Werkzeuge**, keinen Plan. Was in `beispiel/` liegt, ist ein gekürzter und bereinigter Auszug aus
+einem Plan, der für **eine** bestimmte Person geschrieben wurde: mit ihren Werten, Einschränkungen und Zielen.
+Er dient nur dazu, die Formate und Skripte zu zeigen und zu testen. **Trainiere nicht danach.** Erstelle deinen
+eigenen Plan, am besten mit einem Trainer, einer Physiotherapeutin oder deinem Arzt.
+
+## Was es kann
+
+- **Workouts hochladen** (`garmin_upload.py`): Kraft mit Sätzen, Wiederholungen, Pyramiden, Haltezeiten, Stoppuhr-Versuchen,
+  Seiten (rechts/links), Gewicht je Satz. Dazu Yoga, Cardio und Rad mit Puls-Ziel je Schritt.
+  Erneutes Hochladen aktualisiert statt Dubletten anzulegen. Termine werden Tag für Tag in der Reihenfolge der Datei
+  eingeplant. Geänderte Workouts setzt das Skript neu in den Kalender, weil die Uhr sie sonst nicht nachlädt.
+- **Plan aus dem Kalender** (`ics_zu_wochen.py`): Eine ganze Phase (z. B. 13 Wochen) aus einer ICS-Datei.
+  Unbekanntes wird gemeldet, nicht geraten. Testwerte der Vorphase passen Pyramiden und Bedingungen an.
+- **Trainingstagebuch** (`tagebuch.py`): eine CSV je Woche mit Soll-Zeilen zum Ausfüllen.
+- **Nachtwerte** (`garmin_tageswerte.py`): Ruhepuls, HRV, Schlaf, Gewicht/Körperwerte und weitere Tageswerte ins
+  Tagebuch, als TSV und als Wochen-Chart. Dazu Regel-Hinweise wie „Ruhepuls-Wochenmittel +5“. Läuft auf Wunsch täglich (launchd).
+- **Handstand-Auswertung** (`handstand_auswertung.py`): Dauer jedes Stoppuhr-Versuchs, Median je Übung.
+
+## Schnellstart
+
+Voraussetzungen: Python 3.12 oder neuer, ein Garmin-Connect-Konto, eine Garmin-Uhr mit Trainings-/Kalenderfunktion.
+
+```sh
+git clone https://github.com/hoerenlernen/garmin-trainingsplan.git
+cd garmin-trainingsplan
+python3 -m venv .venv && . .venv/bin/activate
+pip install -r requirements.txt
+
+# Ausprobieren ohne Konto und ohne eigene Daten (Beispielmodus, schreibt nur ins Temp-Verzeichnis)
+python3 ics_zu_wochen.py beispiel/phase1_beispiel.ics --ueberschreiben
+python3 garmin_upload.py beispiel/plan_beispiel.json --trocken
+python3 -m unittest discover -s tests
+
+# Eigene Daten
+cp einstellungen.beispiel.json einstellungen.json     # Pfade anpassen
+python3 kataloge_laden.py                             # Garmins Übungskataloge
+python3 garmin_upload.py mein_plan.json --trocken     # prüfen
+python3 garmin_upload.py mein_plan.json --planen      # hochladen + in den Kalender (fragt beim ersten Mal nach Login und MFA)
+```
+
+Ausführlich: [docs/einrichtung.md](docs/einrichtung.md).
+
+## Dokumentation
+
+| Dokument | Inhalt |
+| --- | --- |
+| [docs/einrichtung.md](docs/einrichtung.md) | Installation, Einstellungen, Login/MFA, täglicher Lauf per launchd |
+| [docs/plan-format.md](docs/plan-format.md) ([English](docs/plan-format.en.md)) | Das Plan-JSON: die Schnittstelle zwischen Plan und Uhr |
+| [docs/ics-format.md](docs/ics-format.md) | Wie die ICS aussehen muss, `uebungen.json`, Regeln und Bedingungen des Konverters |
+| [docs/skripte.md](docs/skripte.md) | Alle Skripte mit Optionen und typischem Ablauf |
+| [docs/tagebuch.md](docs/tagebuch.md) | Tagebuch-CSV, `tagebuch.json`, automatische Werte und Regeln |
+| [docs/grenzen.md](docs/grenzen.md) | Inoffizielle Schnittstelle, Speicherplätze der Uhr, bekannte Eigenheiten |
+| [docs/weitere-uhren.md](docs/weitere-uhren.md) | Uploader für andere Plattformen (Coros, Polar, Wear OS …) |
+| [beispiel/LIESMICH.md](beispiel/LIESMICH.md) | Was im Beispiel steckt |
+
+## Mitmachen
+
+Issues und Pull Requests sind willkommen, besonders **Uploader für andere Uhren** (Coros, Polar, Suunto, Wear OS,
+Apple Watch …). Das Plan-JSON ist bewusst unabhängig von Garmin gehalten; ein neuer Uploader liest dieselben Dateien.
+Siehe [docs/weitere-uhren.md](docs/weitere-uhren.md). Vor einem Pull Request bitte `python3 -m unittest discover -s tests`.
+
+Code, Kommentare und Ausgaben sind deutsch. Englische Issues sind genauso willkommen.
+
+## Hinweise
+
+- **Gesundheit:** Die Skripte setzen um, was im Plan steht, und prüfen nicht, ob er für dich passt. Training auf
+  eigene Verantwortung. Bei Schmerzen, Vorerkrankungen oder Unsicherheit: ärztlich abklären.
+- **Keine Verbindung zu Garmin:** Dieses Projekt ist nicht mit Garmin Ltd. verbunden und wird von Garmin weder
+  unterstützt noch geprüft. Garmin, Garmin Connect und Gerätenamen sind Marken ihrer Inhaber. Die Skripte nutzen die
+  inoffizielle Bibliothek [garminconnect](https://github.com/cyberjunky/python-garminconnect); Garmin kann die
+  Schnittstelle jederzeit ändern.
+- **Deine Daten bleiben bei dir:** Anmelde-Tokens liegen lokal (`~/.garminconnect-trainingsplan`), Pläne und Tagebücher
+  in deinen eigenen Ordnern außerhalb des Repos (`einstellungen.json` steht in `.gitignore`).
+
+Lizenz: [MIT](LICENSE). Ein Projekt von [hoerenlernen](https://github.com/hoerenlernen), auch zu finden bei
+[Hören lernen](https://github.com/hoerenlernen/hoeren-lernen).

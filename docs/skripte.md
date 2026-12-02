@@ -1,0 +1,110 @@
+# Skripte
+
+Alle Skripte lesen ihre Pfade aus `einstellungen.json` (siehe [einrichtung.md](einrichtung.md)). Ohne die Datei
+laufen sie im Beispielmodus. `-h` zeigt bei jedem Skript alle Optionen.
+
+## Typischer Ablauf
+
+```sh
+# 1. Wochen einer Phase aus der ICS erzeugen
+python3 ics_zu_wochen.py phase1_meinplan.ics
+# 2. Prüfen, ohne hochzuladen (schreibt pN_wM.garmin.json zur Ansicht)
+python3 garmin_upload.py ~/Trainingsplan/daten/p1_w1.json --trocken
+# 3. Hochladen und in den Kalender eintragen, dann die Uhr synchronisieren
+python3 garmin_upload.py ~/Trainingsplan/daten/p1_w1.json --planen
+# 4. Tagebuch der Woche anlegen (überschreibt vorhandene nicht)
+python3 tagebuch.py --phase 1 1
+# 5. Nach einem Handstand-Training: auswerten und ins Tagebuch schreiben
+python3 handstand_auswertung.py --tagebuch
+```
+
+## garmin_upload.py: Plan-Datei → Garmin Connect
+
+```sh
+python3 garmin_upload.py PLAN.json --trocken          # nur prüfen, Garmin-JSON zur Ansicht schreiben
+python3 garmin_upload.py PLAN.json                    # Workouts anlegen bzw. aktualisieren, ohne Kalender
+python3 garmin_upload.py PLAN.json --planen           # dazu Kalendertermine
+python3 garmin_upload.py PLAN.json --planen --neu-planen   # alle Termine der Datei neu setzen
+python3 garmin_upload.py PLAN.json --nur "Oberkörper A"    # nur Workouts mit diesem Text im Namen
+python3 garmin_upload.py --suche PULL_UP              # Übungskataloge durchsuchen
+python3 garmin_upload.py --aufraeumen p1_w*.json [--trocken]   # Skript-Workouts dieser Phasen löschen, die in keiner Datei mehr stehen
+python3 garmin_upload.py --loeschen                   # ALLES löschen, was in erstellt.json steht (Vorsicht)
+```
+
+- **Erneutes Hochladen** ist gefahrlos. Gleichnamige Workouts werden aktualisiert (gleiche ID). Geänderte Daten
+  verschieben Termine, entfernte Daten nehmen sie aus dem Kalender.
+- **Geänderter Inhalt:** Die Uhr lädt ein geändertes Workout nur über einen neuen Termin nach. Mit `--planen` setzt
+  das Skript die Termine ab heute an den betroffenen Tagen neu (der ganze Tag, damit die Reihenfolge bleibt).
+- **Umbenennen** eines Workouts in der Plan-Datei legt ein neues an. Das alte bleibt stehen, also danach `--aufraeumen`.
+- **Workout-Name in Connect:** Name aus der Plan-Datei plus ` ·S`.
+- **Beispielmodus:** Hochladen, Löschen und Aufräumen nur mit `--beispiel`.
+
+## ics_zu_wochen.py: ICS → Plan-Dateien
+
+Siehe [ics-format.md](ics-format.md).
+
+## wochen_vergleich.py
+
+```sh
+python3 wochen_vergleich.py ORDNER_A ORDNER_B p1                 # p1_w*.json in beiden Ordnern vergleichen
+python3 wochen_vergleich.py ORDNER_A ORDNER_B p1 --nur-struktur  # Freitextfelder ausblenden
+```
+
+Ordnet Workouts über den Namen zu und Blöcke über ihre Position. Jede Abweichung erscheint mit Pfad und beiden
+Werten. Fehlercode 1 bei Abweichungen. Nützlich nach Änderungen an `uebungen.json` oder am Konverter.
+
+## tagebuch.py: Wochen-Tagebuch (CSV)
+
+```sh
+python3 tagebuch.py --phase 1 1 2 3      # Phase 1, Wochen 1–3
+python3 tagebuch.py --phase 2 1 --ziel /tmp/test --plaene /tmp/p2
+```
+
+Siehe [tagebuch.md](tagebuch.md).
+
+## garmin_tageswerte.py: Nachtwerte ins Tagebuch
+
+```sh
+python3 garmin_tageswerte.py                     # letzte 7 Tage
+python3 garmin_tageswerte.py --von 2030-01-07    # ab Datum nachholen
+python3 garmin_tageswerte.py --trocken           # nur zeigen
+python3 garmin_tageswerte.py --nicht-interaktiv  # für launchd: keine Passwortabfrage, Fehler als Mitteilung, Exit 1
+python3 garmin_tageswerte.py --ordner KOPIE --ohne-sperre   # Tests an einer Kopie des Tagebuch-Ordners
+```
+
+Siehe [tagebuch.md](tagebuch.md#automatische-werte-garmin_tageswertepy) und für den täglichen Lauf [einrichtung.md](einrichtung.md#6-täglicher-lauf-macos-optional).
+
+## handstand_auswertung.py
+
+```sh
+python3 handstand_auswertung.py                  # letzte 14 Tage
+python3 handstand_auswertung.py --tage 30
+python3 handstand_auswertung.py --workout "TEST Handstand"
+python3 handstand_auswertung.py --tagebuch       # Kurzfassung in die Notiz der Tagebuchzeile
+```
+
+Liest die Aktivitäten, die mit einem Workout „… Skill Handstand …“ gestartet wurden, und ordnet jeden Satz über
+`wktStepIndex` seinem Workout-Schritt zu. Stoppuhr-Übungen (`lap`) bekommen den Median, Countdown-Übungen die
+Einzelzeiten. Protokoll: `handstand_protokoll.csv` im Tagebuch-Ordner, jede Aktivität einmal. Zeitnah auswerten:
+Ändert sich das Workout später, passen ältere Aktivitäten nicht mehr. Die Stoppuhrzeit enthält das Hineingehen in
+die Position (etwas zu hoch, aber von Woche zu Woche vergleichbar).
+
+## kataloge_laden.py
+
+Lädt Garmins Übungskataloge, siehe [einrichtung.md](einrichtung.md#4-garmins-übungskataloge).
+
+## werkzeuge/privat_pruefen.py
+
+Sucht vor dem Veröffentlichen nach persönlichen Daten (eigene Sperrliste, optional als pre-commit-Hook, auch über
+die ganze git-History). Anleitung im Kopf der Datei.
+
+## Umgebungsvariablen
+
+| Variable | Wirkung |
+| --- | --- |
+| `GARMIN_PLAN_EINSTELLUNGEN` | Pfad zur `einstellungen.json` |
+| `GARMIN_PLAN_BEISPIEL=1` | Beispielmodus erzwingen |
+| `GARMIN_PLAN_HEUTE=JJJJ-MM-TT[THH:MM]` | „heute“ festlegen (Tests) |
+| `GARMIN_PLAN_LOG` | andere Logdatei für `garmin_tageswerte.py` |
+| `GARMIN_TOKEN_DIR` | anderer Token-Ordner |
+| `GARMIN_EMAIL`, `GARMIN_PASSWORD` | Anmeldung ohne Abfrage (nur beim ersten Login nötig) |
