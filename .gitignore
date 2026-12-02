@@ -1,0 +1,28 @@
+# Persönliches – gehört nie ins Repo
+einstellungen.json
+erstellt.json
+testwerte.json
+*.garmin.json
+# Garmins Übungskataloge (laden mit kataloge_laden.py); der kleine Auszug im Beispiel bleibt
+Exercises.json
+Yoga.json
+Mobility.json
+Pilates.json
+!beispiel/katalog_auszug/*.json
+# Plan-Dateien, Kalender, Tagebücher außerhalb des Beispiels
+p*_w*.json
+*.ics
+*.csv
+*.tsv
+!beispiel/*.ics
+# Technik
+__pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store
+*.bak*
+*.log
+Charts/
+*.png
+!docs/**/*.png

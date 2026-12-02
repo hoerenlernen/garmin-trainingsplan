@@ -1,0 +1,7 @@
+#!/bin/sh
+# pre-commit-Hook: Index gegen die eigene Sperrliste prüfen (Einrichtung: werkzeuge/privat_pruefen.py, Kopf).
+liste=$(git config --get privat.sperrliste) || exit 0
+ausnahmen=$(git config --get privat.ausnahmen)
+set -- "$liste" --index
+[ -n "$ausnahmen" ] && set -- "$@" --ausnahmen "$ausnahmen"
+exec python3 "$(git rev-parse --show-toplevel)/werkzeuge/privat_pruefen.py" "$@"

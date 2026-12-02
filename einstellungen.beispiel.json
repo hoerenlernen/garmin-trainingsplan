@@ -1,0 +1,8 @@
+{
+ "_info": "Nach einstellungen.json kopieren und anpassen. Relative Pfade gelten relativ zu dieser Datei, ~ ist erlaubt. Beschreibung: docs/einrichtung.md",
+ "daten": "~/Trainingsplan/daten",
+ "kalender": "~/Trainingsplan/kalender",
+ "tagebuch": "~/Trainingsplan/tagebuch",
+ "kataloge": "~/Trainingsplan/daten",
+ "log": "~/Library/Logs/garmin_tageswerte.log"
+}
