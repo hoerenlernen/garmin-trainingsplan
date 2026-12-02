@@ -1,0 +1,118 @@
+{
+ "_hinweis": "Auszug für Tests und Beispiel. Vollständige Kataloge: python3 kataloge_laden.py",
+ "categories": {
+  "BANDED_EXERCISES": {
+   "exercises": {
+    "HAMSTRING_CURLS": {},
+    "PULL_APART": {}
+   }
+  },
+  "CALF_RAISE": {
+   "exercises": {
+    "SINGLE_LEG_STANDING_CALF_RAISE": {}
+   }
+  },
+  "CARDIO": {
+   "exercises": {
+    "JUMP_ROPE": {}
+   }
+  },
+  "CARRY": {
+   "exercises": {
+    "BAR_HOLDS": {}
+   }
+  },
+  "CHOP": {
+   "exercises": {
+    "STANDING_SPLIT_ROTATIONAL_CHOP": {}
+   }
+  },
+  "CORE": {
+   "exercises": {
+    "CABLE_CORE_PRESS": {},
+    "KNEELING_AB_WHEEL": {},
+    "L_SIT": {}
+   }
+  },
+  "DEADLIFT": {
+   "exercises": {
+    "DUMBBELL_DEADLIFT": {},
+    "SINGLE_LEG_ROMANIAN_DEADLIFT_WITH_DUMBBELL": {}
+   }
+  },
+  "HIP_RAISE": {
+   "exercises": {
+    "SINGLE_LEG_HIP_RAISE": {}
+   }
+  },
+  "HIP_STABILITY": {
+   "exercises": {
+    "HIP_CIRCLES": {}
+   }
+  },
+  "LATERAL_RAISE": {
+   "exercises": {
+    "RING_DIP": {}
+   }
+  },
+  "LEG_RAISE": {
+   "exercises": {
+    "LEG_RAISE": {}
+   }
+  },
+  "LUNGE": {
+   "exercises": {
+    "DUMBBELL_BULGARIAN_SPLIT_SQUAT": {},
+    "SIDE_LUNGE": {}
+   }
+  },
+  "PLANK": {
+   "exercises": {
+    "STRAIGHT_ARM_PLANK": {}
+   }
+  },
+  "PLYO": {
+   "exercises": {
+    "BOX_JUMP": {}
+   }
+  },
+  "PULL_UP": {
+   "exercises": {
+    "NEUTRAL_GRIP_PULL_UP": {},
+    "PULL_UP": {}
+   }
+  },
+  "PUSH_UP": {
+   "exercises": {
+    "HANDSTAND_PUSH_UP": {},
+    "PIKE_PUSH_UP": {},
+    "PUSH_UP": {},
+    "PUSH_UP_PLUS": {}
+   }
+  },
+  "ROW": {
+   "exercises": {
+    "BANDED_FACE_PULLS": {},
+    "ELEVATED_RING_ROW": {},
+    "RING_ROW": {}
+   }
+  },
+  "SHOULDER_STABILITY": {
+   "exercises": {
+    "BAND_EXTERNAL_ROTATION": {}
+   }
+  },
+  "SQUAT": {
+   "exercises": {
+    "AIR_SQUAT": {},
+    "DUMBBELL_STEP_UP": {},
+    "PISTOL_SQUAT": {}
+   }
+  },
+  "WARM_UP": {
+   "exercises": {
+    "STRETCH_90_90": {}
+   }
+  }
+ }
+}

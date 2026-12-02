@@ -1,0 +1,486 @@
+{
+ "_hinweis": "Beispiel – erzeugt mit ics_zu_wochen.py aus beispiel/phase1_beispiel.ics (Woche 1). Kein Trainingsplan für dich.",
+ "_info": "P1 Woche 1 (07.01.–13.01.2030), erzeugt von ics_zu_wochen.py aus phase1_beispiel.ics + uebungen.json. Nicht von Hand ändern, sondern ICS bzw. uebungen.json anpassen und neu erzeugen.",
+ "zeitraum": [
+  "2030-01-07",
+  "2030-01-13"
+ ],
+ "seitenpause": 15,
+ "workouts": [
+  {
+   "name": "P1 Skill Handstand",
+   "date": [
+    "2030-01-07",
+    "2030-01-10"
+   ],
+   "description": "Stufe: H1/H2. Protokoll: Median aus den Versuchen notieren, nicht den Bestwert. STOPP-Regel: Zwei Versuche in Folge schlechter als der Median → Schluss. Schmerz > 3/10: 48–72 h nur Linienhalten an der Wand.",
+   "warmup": {
+    "text": "Handgelenksroutine",
+    "time": 180
+   },
+   "blocks": [
+    {
+     "name": "Chest-to-Wall",
+     "sets": 3,
+     "hold": 45,
+     "rest": 60,
+     "note": "Schultern hoch, Rippen zu"
+    },
+    {
+     "name": "Ausstieg seitlich",
+     "sets": 3,
+     "lap": true,
+     "note": "Versuch läuft als Stoppuhr – Runden-Taste, wenn du rauskommst"
+    },
+    {
+     "name": "Toe-Pulls, Rücken zur Wand",
+     "sets": 5,
+     "lap": true,
+     "note": "Versuch läuft als Stoppuhr – Runden-Taste, wenn du rauskommst · Zehen lösen, Balance über Finger und Handballen · STOPP-Regel beachten"
+    }
+   ]
+  },
+  {
+   "name": "P1 Skill Handstand + L-Sit",
+   "date": "2030-01-12",
+   "description": "Stufe: H1/H2. Protokoll: Median aus den Versuchen notieren, nicht den Bestwert. STOPP-Regel: Zwei Versuche in Folge schlechter als der Median → Schluss. Schmerz > 3/10: 48–72 h nur Linienhalten an der Wand.",
+   "warmup": {
+    "text": "Handgelenksroutine",
+    "time": 180
+   },
+   "blocks": [
+    {
+     "name": "Chest-to-Wall",
+     "sets": 3,
+     "hold": 45,
+     "rest": 60,
+     "note": "Schultern hoch, Rippen zu"
+    },
+    {
+     "name": "Ausstieg seitlich",
+     "sets": 3,
+     "lap": true,
+     "note": "Versuch läuft als Stoppuhr – Runden-Taste, wenn du rauskommst"
+    },
+    {
+     "name": "Toe-Pulls, Rücken zur Wand",
+     "sets": 5,
+     "lap": true,
+     "note": "Versuch läuft als Stoppuhr – Runden-Taste, wenn du rauskommst · Zehen lösen, Balance über Finger und Handballen · STOPP-Regel beachten"
+    },
+    {
+     "name": "L-Sit Parallettes",
+     "sets": 3,
+     "hold": 8,
+     "rest": 60,
+     "note": "8–10 s, auf Parallettes",
+     "garmin": "CORE/L_SIT"
+    }
+   ]
+  },
+  {
+   "name": "P1 Gehen locker",
+   "in_garmin": false,
+   "sport": "cardio",
+   "date": "2030-01-08",
+   "description": "Zügiges Gehen 20–30 min, locker: ganze Sätze sprechen geht noch (Puls etwa 110–125). Alltagsbewegung.",
+   "blocks": [
+    {
+     "name": "Gehen locker",
+     "sets": 1,
+     "hold": 1200,
+     "note": "20–30 min"
+    }
+   ]
+  },
+  {
+   "name": "P1 Hatha stützarm",
+   "in_garmin": false,
+   "sport": "yoga",
+   "date": "2030-01-09",
+   "description": "Down Dog: Hatha 30–45 min. Fokus Hüfte, Vorbeugen, Drehungen, Standhaltungen mit 5–8 Atemzügen. Stützarm: kein Chaturanga, Hund nur kurz. Kein Kopfstand, kein Schulterstand. Lange Halte (> 60 s) nur hier, nicht vor Kraft oder Handstand.",
+   "blocks": [
+    {
+     "name": "Down Dog: Hatha",
+     "sets": 1,
+     "hold": 1800,
+     "note": "30–45 min · Fokus Hüfte, Vorbeugen, Drehungen, Standhaltungen mit 5–8 Atemzügen"
+    }
+   ]
+  },
+  {
+   "name": "P1 Vinyasa + Armbalancen",
+   "in_garmin": false,
+   "sport": "yoga",
+   "date": "2030-01-12",
+   "description": "Down Dog: Vinyasa 45–60 min. Höchstens 5 Chaturangas, danach Brett halten und über die Knie in den Hund. Unterarme senkrecht über den Handgelenken, nie tiefer als 90°. Chaturangas zählen als Druckvolumen. Kein Kopfstand, kein Schulterstand.",
+   "blocks": [
+    {
+     "name": "Down Dog: Vinyasa",
+     "sets": 1,
+     "hold": 2700,
+     "note": "45–60 min"
+    },
+    {
+     "name": "Krähe",
+     "sets": 3,
+     "hold": 20,
+     "rest": 60,
+     "note": "Ein- und Ausstieg ohne Hüpfen"
+    },
+    {
+     "name": "Kranich",
+     "sets": 1,
+     "reps": 3,
+     "note": "Arme gestreckt, Knie hoch in die Achseln"
+    }
+   ]
+  },
+  {
+   "name": "P1 W1 Oberkörper A",
+   "date": "2030-01-07",
+   "description": "Schmerz während der Übung höchstens 3/10, am nächsten Morgen wieder auf Ausgangsniveau. Sonst nächste Zugeinheit −1/3 Volumen. Gemeinsames Belastungsbudget: Klimmzug und Planche Lean werden im Wechsel gesteigert (Fokus steht oben). Ring Row, Archer Row und Pseudo-Planche steigen nur über ihre Bereichsregel, und nur wenn der Schmerz gering ist. Zugsätze höchstens +2 pro Woche. Griff locker. Satz endet, wenn die Technik bricht. Danach: Reha-Block, dann Yin Cool Down (Yoga-App).",
+   "warmup": "standard",
+   "blocks": [
+    {
+     "name": "Klimmzug Ringe/Neutralgriff",
+     "sets": 5,
+     "reps": [
+      4,
+      4,
+      4,
+      4,
+      4
+     ],
+     "rest": 120,
+     "note": "4-4-4-4-4 · Basis = halbe Maximalzahl aus dem letzten Test (angenommen 8) · RIR 3 · Tempo kontrolliert, voller Bewegungsumfang",
+     "garmin": "PULL_UP/NEUTRAL_GRIP_PULL_UP"
+    },
+    {
+     "name": "Ring-Dip",
+     "sets": 4,
+     "reps": 3,
+     "rest": 150,
+     "note": "RIR 2 · Tiefe: Oberarm etwa waagerecht",
+     "garmin": "LATERAL_RAISE/RING_DIP"
+    },
+    {
+     "name": "Ring Row, Füße erhöht",
+     "sets": 3,
+     "reps": 8,
+     "rest": 90,
+     "note": "8–12, bei 3×12 Körper flacher · RIR 1–2",
+     "garmin": "ROW/ELEVATED_RING_ROW"
+    },
+    {
+     "name": "L-Sit Parallettes",
+     "sets": 6,
+     "hold": 10,
+     "rest": 60,
+     "note": "nie bis zum Abbruch",
+     "garmin": "CORE/L_SIT"
+    },
+    {
+     "name": "Sitzende Beinheber, Beine gestreckt",
+     "sets": 3,
+     "reps": 8,
+     "rest": 60,
+     "note": "letzte Wiederholung 10 s halten · hart · Kompression: Hüftbeuger bei gestreckten Beinen",
+     "garmin": "LEG_RAISE/LEG_RAISE"
+    }
+   ]
+  },
+  {
+   "name": "P1 Unterkörper A",
+   "date": "2030-01-08",
+   "description": "Keine Arm- oder Stützlast an diesem Tag. Danach: Yin Cool Down (Yoga-App).",
+   "warmup": "standard",
+   "blocks": [
+    {
+     "name": "Bulgarian Split Squat",
+     "sets": 4,
+     "reps": 8,
+     "rest": 120,
+     "sides": [
+      "rechts",
+      "links"
+     ],
+     "note": "Weste · 8–12, bei 4×12 +2–4 kg Hanteln · RIR 1–2",
+     "garmin": "LUNGE/DUMBBELL_BULGARIAN_SPLIT_SQUAT"
+    },
+    {
+     "name": "Einbein. RDL",
+     "sets": 3,
+     "reps": 8,
+     "rest": 120,
+     "sides": [
+      "rechts",
+      "links"
+     ],
+     "note": "Weste · 8–12, bei 3×12 +2–4 kg Hanteln · RIR 2",
+     "garmin": "DEADLIFT/SINGLE_LEG_ROMANIAN_DEADLIFT_WITH_DUMBBELL"
+    },
+    {
+     "name": "Step-up, langsam absenken",
+     "sets": 3,
+     "reps": 8,
+     "rest": 90,
+     "sides": [
+      "rechts",
+      "links"
+     ],
+     "note": "8–12 · RIR 2",
+     "garmin": "SQUAT/DUMBBELL_STEP_UP"
+    },
+    {
+     "name": "Nordic Curl, nur absenken",
+     "sets": 3,
+     "reps": 5,
+     "rest": 120,
+     "note": "5 s absenken · kontrolliert",
+     "garmin": "BANDED_EXERCISES/HAMSTRING_CURLS"
+    },
+    {
+     "name": "Wadenheben einbeinig, Stufe",
+     "sets": 3,
+     "reps": 10,
+     "rest": 60,
+     "sides": [
+      "rechts",
+      "links"
+     ],
+     "note": "10–12, 4 s senken, 2 s unten · RIR 2",
+     "garmin": "CALF_RAISE/SINGLE_LEG_STANDING_CALF_RAISE"
+    }
+   ]
+  },
+  {
+   "name": "P1 W1 Oberkörper B",
+   "date": "2030-01-10",
+   "description": "Schmerz während der Übung höchstens 3/10, am nächsten Morgen wieder auf Ausgangsniveau. Sonst nächste Zugeinheit −1/3 Volumen. Gemeinsames Belastungsbudget: Klimmzug und Planche Lean werden im Wechsel gesteigert (Fokus steht oben). Ring Row, Archer Row und Pseudo-Planche steigen nur über ihre Bereichsregel, und nur wenn der Schmerz gering ist. Zugsätze höchstens +2 pro Woche. Griff locker. Satz endet, wenn die Technik bricht. Danach: Reha-Block, dann Yin Cool Down (Yoga-App).",
+   "warmup": "standard",
+   "blocks": [
+    {
+     "name": "Klimmzug Kraft, 1 s halten, 3 s ab",
+     "sets": 4,
+     "reps": 3,
+     "rest": 180,
+     "note": "RIR 2–3 · mit 1 s Halten oben, 3 s ablassen",
+     "garmin": "PULL_UP/PULL_UP"
+    },
+    {
+     "name": "Pike-Liegestütz, Füße Bank",
+     "sets": 3,
+     "reps": 5,
+     "rest": 120,
+     "note": "5–10, bei 3×10 Füße höher und Kopf vor die Hände · RIR 2",
+     "garmin": "PUSH_UP/PIKE_PUSH_UP"
+    },
+    {
+     "name": "Archer Row Ringe",
+     "sets": 3,
+     "reps": 5,
+     "rest": 120,
+     "sides": [
+      "rechts",
+      "links"
+     ],
+     "note": "Position aus dem letzten Test · RIR 2",
+     "garmin": "ROW/RING_ROW"
+    },
+    {
+     "name": "Pseudo-Planche-Liegestütz",
+     "sets": 3,
+     "reps": 6,
+     "rest": 120,
+     "note": "an der Markierung aus dem letzten Test · RIR 2",
+     "garmin": "PUSH_UP/PUSH_UP"
+    },
+    {
+     "name": "Planche Lean Parallettes",
+     "sets": 3,
+     "hold": 15,
+     "rest": 90,
+     "note": "an der Markierung aus dem letzten Test · deutlich · Arme gestreckt, Schulterblätter auseinander, Hüfte nicht über Schulterhöhe. Markierung erst versetzen, wenn 3×30 s sitzen – höchstens alle 4 Wochen",
+     "garmin": "PLANK/STRAIGHT_ARM_PLANK"
+    },
+    {
+     "name": "L-Sit Parallettes",
+     "sets": 6,
+     "hold": 10,
+     "rest": 60,
+     "note": "nie bis zum Abbruch",
+     "garmin": "CORE/L_SIT"
+    }
+   ]
+  },
+  {
+   "name": "P1 Unterkörper B",
+   "date": "2030-01-11",
+   "description": "Keine Arm-Zug- oder Stützlast außer dem Ab-Roller. Danach: Yin Cool Down (Yoga-App).",
+   "warmup": "standard",
+   "blocks": [
+    {
+     "name": "Kniebeuge einbeinig: Spanish Squat / Box-Pistol",
+     "sets": 3,
+     "reps": 8,
+     "rest": 120,
+     "sides": [
+      "rechts",
+      "links"
+     ],
+     "note": "8–12, Spanish Squat am Band oder Box-Pistol mit Halt an den Ringen, Box tiefer wenn leicht · RIR 1–2",
+     "garmin": "SQUAT/PISTOL_SQUAT"
+    },
+    {
+     "name": "Bulgarian Split Squat, 2 s Pause",
+     "sets": 3,
+     "reps": 8,
+     "rest": 120,
+     "sides": [
+      "rechts",
+      "links"
+     ],
+     "note": "8–12 · RIR 1–2",
+     "garmin": "LUNGE/DUMBBELL_BULGARIAN_SPLIT_SQUAT"
+    },
+    {
+     "name": "Einbein. Hüftheben, Schultern Bank",
+     "sets": 3,
+     "reps": 10,
+     "rest": 90,
+     "sides": [
+      "rechts",
+      "links"
+     ],
+     "note": "10–15, bei 3×15 Kurzhantel auf die Hüfte · RIR 1–2",
+     "garmin": "HIP_RAISE/SINGLE_LEG_HIP_RAISE"
+    },
+    {
+     "name": "Wadenheben einbeinig",
+     "sets": 3,
+     "reps": 12,
+     "rest": 60,
+     "sides": [
+      "rechts",
+      "links"
+     ],
+     "note": "12–20 · RIR 2",
+     "garmin": "CALF_RAISE/SINGLE_LEG_STANDING_CALF_RAISE"
+    },
+    {
+     "name": "Ab-Roller vom Knie",
+     "sets": 3,
+     "reps": 6,
+     "rest": 90,
+     "note": "6–10, Reichweite steigern · RIR 2 · Rippen unten, kein Hohlkreuz",
+     "garmin": "CORE/KNEELING_AB_WHEEL"
+    }
+   ]
+  },
+  {
+   "name": "P1 Reha-Block",
+   "date": [
+    "2030-01-07",
+    "2030-01-10",
+    "2030-01-12"
+   ],
+   "description": "Nach dem Oberkörper-Training bzw. allein, vorher Schultern aufwärmen. Schmerz höchstens 3/10, am nächsten Morgen wieder auf Ausgangsniveau – sonst Zugvolumen der nächsten Einheit um ein Drittel runter.",
+   "blocks": [
+    {
+     "name": "Face Pulls Band",
+     "sets": 2,
+     "reps": 15,
+     "rest": 45,
+     "garmin": "ROW/BANDED_FACE_PULLS"
+    },
+    {
+     "name": "Außenrotation Band",
+     "sets": 2,
+     "reps": 12,
+     "rest": 45,
+     "sides": [
+      "rechts",
+      "links"
+     ],
+     "garmin": "SHOULDER_STABILITY/BAND_EXTERNAL_ROTATION"
+    },
+    {
+     "name": "Schulterblatt-Liegestütz",
+     "sets": 2,
+     "reps": 10,
+     "rest": 45,
+     "garmin": "PUSH_UP/PUSH_UP_PLUS"
+    }
+   ],
+   "cooldown": "Schultern locker ausschütteln (Schmerz ≤ 3/10)"
+  },
+  {
+   "name": "P1 Yin Cool Down",
+   "in_garmin": false,
+   "sport": "yoga",
+   "date": [
+    "2030-01-07",
+    "2030-01-08",
+    "2030-01-10",
+    "2030-01-11"
+   ],
+   "description": "Yoga-App: Yin, Cool-Down-Block. Direkt nach dem Krafttraining (nach dem Reha-Block).",
+   "blocks": [
+    {
+     "name": "Down Dog: Yin Cool Down",
+     "sets": 1,
+     "hold": 600,
+     "note": "ca. 10 min · ruhig, nicht in den Schmerz dehnen"
+    }
+   ]
+  },
+  {
+   "name": "P1 W1 Ausdauer locker",
+   "sport": "rad_indoor",
+   "date": "2030-01-09",
+   "description": "Rad auf dem Smart-Trainer, auf der Uhr als Rad Indoor starten. Puls über Brustgurt. 35 min locker auf dem Rad oder zügig bergauf. Puls 110–125, ganze Sätze sprechen geht.",
+   "blocks": [
+    {
+     "name": "Ausdauer locker",
+     "sets": 1,
+     "hold": 2100,
+     "note": "35 min · Puls 110–125",
+     "puls": [
+      110,
+      125
+     ]
+    }
+   ]
+  },
+  {
+   "name": "P1 W1 Ausdauer locker (Sa)",
+   "sport": "cardio",
+   "date": "2030-01-12",
+   "description": "Lockere Ausdauer, Rad oder zügiges Gehen. Puls 110–125, ganze Sätze sprechen geht. Nach Lust: Fällt sie aus, ist das in Ordnung. Varianten: 1) Gehen mit Weste. 2) Rad draußen. 3) Rudern, max. 20 min locker, Griff locker.",
+   "blocks": [
+    {
+     "name": "Ausdauer locker",
+     "sets": 1,
+     "hold": 1800,
+     "note": "30–45 min · Puls 110–125"
+    }
+   ]
+  },
+  {
+   "name": "P1 Yin (optional)",
+   "in_garmin": false,
+   "sport": "yoga",
+   "date": "2030-01-13",
+   "description": "Freiwillig. Down Dog: Yin 20–40 min, Haltungen 2–4 min. Fokus Hüfte, Vorbeuge, Brustwirbelsäule. Kein Dehnen in den Schmerz. Abends, nicht vor Kraft- oder Handstandarbeit.",
+   "blocks": [
+    {
+     "name": "Down Dog: Yin",
+     "sets": 1,
+     "hold": 1200,
+     "note": "20–40 min · Fokus Hüfte, Vorbeuge, Brustwirbelsäule. Kein Dehnen in den Schmerz · Haltungen 2–4 min"
+    }
+   ]
+  }
+ ]
+}

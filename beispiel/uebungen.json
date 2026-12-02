@@ -1,0 +1,1042 @@
+{
+ "_hinweis": "Beispiel – Zuordnung für die Beispiel-ICS. Für deinen Plan eine eigene uebungen.json anlegen.",
+ "_info": "Zuordnung ICS → Plan-Format für ics_zu_wochen.py. Je Übung ein Eintrag, keine Wochenwerte. ics = Anfang des Übungsnamens in der ICS (längster Treffer gewinnt); abschnitt = nur in diesen ICS-Abschnitten (haupt, aufwaermen, athletik, springseil, block, test, funktionstest, standort, beschwerde, armbalancen, danach, frei, yoga, cardio, cardio_termin). name = Kurzname auf der Uhr (ohne Gewicht/Höhe – die stehen in der Notiz), immer_seiten = Seiten auch ohne 'je Seite', versuche = reps (Versuche als Wiederholungen statt lap), rest = Pause ohne Angabe in der ICS, note_vorn/note = feste Notiz vor/hinter dem ICS-Text. in_garmin false (Termin-Art bzw. Regel-Workout) = steht im Plan und im Tagebuch, kommt aber nicht nach Garmin (Uhr speichert nur ~24 Trainings; Yoga/Gehen laufen über eine Yoga-App bzw. frei).",
+ "seitenpause": 15,
+ "beschwerde": {
+  "wort": "Schmerz",
+  "block": "Reha-Block",
+  "tagebuch_feld": "Schmerz morgens",
+  "tageszustand": "nur bei geringem Schmerz"
+ },
+ "cooldown_anzeige": "Yin Cool Down (Yoga-App)",
+ "termine": [
+  {
+   "muster": "^(INFO|Ruhetag|Wochencheck|Maße \\+ Fotos)",
+   "kategorie": "nicht_in_garmin"
+  },
+  {
+   "muster": "^(Skill Handstand|TEST Handstand)",
+   "kategorie": "handstand"
+  },
+  {
+   "muster": "^Gehen",
+   "kategorie": "gehen",
+   "sport": "cardio",
+   "bloecke": "cardio",
+   "in_garmin": false
+  },
+  {
+   "muster": "^(Hatha|Vinyasa)",
+   "kategorie": "yoga",
+   "sport": "yoga",
+   "bloecke": "yoga",
+   "in_garmin": false
+  },
+  {
+   "muster": "^TEST Beweglichkeit",
+   "kategorie": "yoga",
+   "sport": "yoga"
+  },
+  {
+   "muster": "^(Oberkörper|Unterkörper|DELOAD (Oberkörper|Unterkörper)|TEST Zug|TEST Druck|Klimmzug-Leitern)",
+   "kategorie": "kraft"
+  },
+  {
+   "muster": "^Reha-Block$",
+   "kategorie": "beschwerde"
+  },
+  {
+   "muster": "^Ausdauer",
+   "kategorie": "ausdauer",
+   "sport": "cardio",
+   "bloecke": "cardio"
+  },
+  {
+   "muster": "^Yin \\(optional\\)$",
+   "kategorie": "yin",
+   "sport": "yoga",
+   "bloecke": "yoga",
+   "in_garmin": false
+  }
+ ],
+ "aufwaermen_ics": [
+  "Springseil locker 2 min",
+  "Handgelenksroutine",
+  "Band Pull-Aparts",
+  "Face Pulls",
+  "Außenrotation",
+  "2 ansteigende Sätze der ersten Übung",
+  "Hüftkreisen",
+  "90/90-Wechsel",
+  "10 Kniebeugen",
+  "Einbeinstand 2 × 30 s je Seite",
+  "1 leichter Satz der ersten Übung"
+ ],
+ "cardio": {
+  "einfahren": "Einfahren locker",
+  "ausfahren": "Ausfahren locker"
+ },
+ "ausdauer": {
+  "_info": "Ausdauer je Wochentag. Mi = Rad auf dem Smart-Trainer: Garmin-Sportart Radfahren (auf der Uhr als Rad Indoor starten), Puls-Ziel je Schritt: locker/Ein-/Ausfahren, hart, Referenz – Werte aus dem ICS-Text, sonst puls; zügig (nur RPE) und Sprints ohne Ziel. Sa = Varianten in der Beschreibung.",
+  "puls": {
+   "locker": "110–125",
+   "hart": "160–180"
+  },
+  "referenz_note": "nur diese 30 min zählen · immer dieselbe flache Strecke, Trainer gleich eingestellt · notieren: Strecke, Zeit, Ø Watt, Ø Puls",
+  "referenz_einfahren": 600,
+  "Mi": {
+   "sport": "rad_indoor",
+   "vorn": "Rad auf dem Smart-Trainer, auf der Uhr als Rad Indoor starten. Puls über Brustgurt."
+  },
+  "Sa": {
+   "hinten": "Varianten: 1) Gehen mit Weste. 2) Rad draußen. 3) Rudern, max. 20 min locker, Griff locker."
+  }
+ },
+ "tageszustand": {
+  "nur bei geringem Schmerz": "nur bei Schmerz ≤ 2/10"
+ },
+ "regel_workouts": {
+  "Yin Cool Down": {
+   "in_garmin": false,
+   "sport": "yoga",
+   "description": "Yoga-App: Yin, Cool-Down-Block. Direkt nach dem Krafttraining (nach dem Reha-Block).",
+   "blocks": [
+    {
+     "name": "Down Dog: Yin Cool Down",
+     "sets": 1,
+     "hold": 600,
+     "note": "ca. 10 min · ruhig, nicht in den Schmerz dehnen"
+    }
+   ]
+  },
+  "Reha-Block": {
+   "description": "Nach dem Oberkörper-Training bzw. allein, vorher Schultern aufwärmen. Schmerz höchstens 3/10, am nächsten Morgen wieder auf Ausgangsniveau – sonst Zugvolumen der nächsten Einheit um ein Drittel runter.",
+   "cooldown": "Schultern locker ausschütteln (Schmerz ≤ 3/10)"
+  }
+ },
+ "testwerte": {
+  "TEST Klimmzug Maximum": "klimmzug_max",
+  "TEST L-Sit Maximum": "lsit_max",
+  "TEST Ring-Dip Maximum": "dip_max",
+  "TEST Pike-/Kopfstand-Liegestütz Maximum": "pike_max",
+  "TEST Planche Lean Haltezeit": "lean_max",
+  "TEST Pseudo-Planche-Liegestütz Maximum": "pseudo_max",
+  "TEST Wand-Balance Median": "wandbalance_median"
+ },
+ "uebungen": [
+  {
+   "ics": [
+    "Chest-to-Wall"
+   ],
+   "abschnitt": [
+    "block"
+   ],
+   "name": "Chest-to-Wall",
+   "rest": 60,
+   "note": "Schultern hoch, Rippen zu"
+  },
+  {
+   "ics": [
+    "Chest-to-Wall"
+   ],
+   "abschnitt": [
+    "frei"
+   ],
+   "name": "Chest-to-Wall auf Zeit",
+   "art": "lap",
+   "rest": 120
+  },
+  {
+   "ics": [
+    "Ausstieg seitlich"
+   ],
+   "name": "Ausstieg seitlich",
+   "art": "lap",
+   "note_vorn": "Versuch läuft als Stoppuhr – Runden-Taste, wenn du rauskommst"
+  },
+  {
+   "ics": [
+    "Toe-Pulls (Rücken zur Wand)"
+   ],
+   "name": "Toe-Pulls, Rücken zur Wand",
+   "art": "lap",
+   "note_vorn": "Versuch läuft als Stoppuhr – Runden-Taste, wenn du rauskommst",
+   "note": "STOPP-Regel beachten"
+  },
+  {
+   "ics": [
+    "Toe-Pulls / Fuß-Ablösen"
+   ],
+   "name": "Toe-Pulls / Fuß-Ablösen",
+   "art": "lap",
+   "note_vorn": "Versuch läuft als Stoppuhr – Runden-Taste, wenn du rauskommst",
+   "note": "STOPP-Regel beachten"
+  },
+  {
+   "ics": [
+    "Wand-Balance bzw. frei"
+   ],
+   "name": "Wand-Balance bzw. frei",
+   "art": "lap",
+   "note_vorn": "Versuch läuft als Stoppuhr – Runden-Taste, wenn du rauskommst"
+  },
+  {
+   "ics": [
+    "Wand-Balance"
+   ],
+   "name": "Wand-Balance",
+   "art": "lap",
+   "note_vorn": "Versuch läuft als Stoppuhr – Runden-Taste, wenn du rauskommst"
+  },
+  {
+   "ics": [
+    "Aufschwingen Rücken zur Wand"
+   ],
+   "name": "Aufschwingen, Rücken zur Wand",
+   "art": "lap",
+   "note_vorn": "Versuch läuft als Stoppuhr – Runden-Taste, wenn du rauskommst"
+  },
+  {
+   "ics": [
+    "Frei aufschwingen"
+   ],
+   "name": "Frei aufschwingen",
+   "art": "lap",
+   "note_vorn": "Versuch läuft als Stoppuhr – Runden-Taste, wenn du rauskommst"
+  },
+  {
+   "ics": [
+    "Erste freie Versuche im Raum"
+   ],
+   "name": "Freie Versuche im Raum",
+   "art": "lap",
+   "note_vorn": "Versuch läuft als Stoppuhr – Runden-Taste, wenn du rauskommst"
+  },
+  {
+   "ics": [
+    "Wandhandstand mit Formwechsel"
+   ],
+   "name": "Wandhandstand Formwechsel"
+  },
+  {
+   "ics": [
+    "Tuck- und Grätschform"
+   ],
+   "name": "Tuck- und Grätschform",
+   "art": "lap",
+   "note_vorn": "Versuch läuft als Stoppuhr – Runden-Taste, wenn du rauskommst"
+  },
+  {
+   "ics": [
+    "Sommer-Press-Vorstufen: Plank Press"
+   ],
+   "name": "Plank Press",
+   "note_vorn": "Sommer-Press-Vorstufe"
+  },
+  {
+   "ics": [
+    "Kick-ups"
+   ],
+   "name": "Kick-ups",
+   "art": "lap",
+   "sets": 10,
+   "note_vorn": "Runden-Taste nach jedem Versuch"
+  },
+  {
+   "ics": [
+    "Down Dog: Hatha"
+   ],
+   "abschnitt": [
+    "yoga"
+   ],
+   "name": "Down Dog: Hatha"
+  },
+  {
+   "ics": [
+    "Down Dog: Vinyasa"
+   ],
+   "abschnitt": [
+    "yoga"
+   ],
+   "name": "Down Dog: Vinyasa"
+  },
+  {
+   "ics": [
+    "Down Dog: Yin"
+   ],
+   "abschnitt": [
+    "yoga"
+   ],
+   "name": "Down Dog: Yin"
+  },
+  {
+   "ics": [
+    "Krähe"
+   ],
+   "abschnitt": [
+    "armbalancen"
+   ],
+   "name": "Krähe",
+   "rest": 60
+  },
+  {
+   "ics": [
+    "Kranich"
+   ],
+   "abschnitt": [
+    "armbalancen"
+   ],
+   "name": "Kranich",
+   "versuche": "reps"
+  },
+  {
+   "ics": [
+    "Lolasana"
+   ],
+   "abschnitt": [
+    "armbalancen"
+   ],
+   "name": "Lolasana",
+   "rest": 60
+  },
+  {
+   "ics": [
+    "Bhujapidasana-Vorstufe"
+   ],
+   "abschnitt": [
+    "armbalancen"
+   ],
+   "name": "Bhujapidasana-Vorstufe",
+   "art": "lap",
+   "rest": 60
+  },
+  {
+   "ics": [
+    "Seitkrähe"
+   ],
+   "abschnitt": [
+    "armbalancen"
+   ],
+   "name": "Seitkrähe",
+   "rest": 60,
+   "sides": [
+    "rechts",
+    "links"
+   ]
+  },
+  {
+   "ics": [
+    "Eka Pada Koundinyasana"
+   ],
+   "abschnitt": [
+    "armbalancen"
+   ],
+   "name": "Eka Pada Koundinyasana",
+   "art": "lap",
+   "sets": 3,
+   "rest": 60
+  },
+  {
+   "ics": [
+    "Aus der Krähe Füße zurückschweben in Chaturanga"
+   ],
+   "abschnitt": [
+    "armbalancen"
+   ],
+   "name": "Krähe → Chaturanga zurückschweben",
+   "art": "lap",
+   "rest": 60
+  },
+  {
+   "ics": [
+    "Astavakrasana"
+   ],
+   "abschnitt": [
+    "armbalancen"
+   ],
+   "name": "Astavakrasana",
+   "rest": 60,
+   "sides": [
+    "rechts",
+    "links"
+   ]
+  },
+  {
+   "ics": [
+    "Gehen locker"
+   ],
+   "abschnitt": [
+    "cardio_termin"
+   ],
+   "name": "Gehen locker"
+  },
+  {
+   "ics": [
+    "Ausdauer locker"
+   ],
+   "abschnitt": [
+    "cardio_termin"
+   ],
+   "name": "Ausdauer locker",
+   "puls": true
+  },
+  {
+   "ics": [
+    "zügig"
+   ],
+   "abschnitt": [
+    "cardio"
+   ],
+   "name": "zügig",
+   "klammer_in_note": true,
+   "note": "Pause = locker weiter"
+  },
+  {
+   "ics": [
+    "hart"
+   ],
+   "abschnitt": [
+    "cardio"
+   ],
+   "name": "hart, Puls 160–180",
+   "note": "RPE 8 · Pause = locker weiter"
+  },
+  {
+   "ics": [
+    "maximal"
+   ],
+   "abschnitt": [
+    "cardio"
+   ],
+   "name": "Sprint maximal",
+   "note": "fester Widerstand, kein ERG · explosiv · Pause = locker"
+  },
+  {
+   "ics": [
+    "Klimmzug an Ringen oder im Neutralgriff"
+   ],
+   "name": "Klimmzug Ringe/Neutralgriff",
+   "garmin": "PULL_UP/NEUTRAL_GRIP_PULL_UP"
+  },
+  {
+   "ics": [
+    "Ring-Dip"
+   ],
+   "abschnitt": [
+    "haupt"
+   ],
+   "name": "Ring-Dip",
+   "garmin": "LATERAL_RAISE/RING_DIP"
+  },
+  {
+   "ics": [
+    "Ring Row, Füße erhöht"
+   ],
+   "name": "Ring Row, Füße erhöht",
+   "garmin": "ROW/ELEVATED_RING_ROW"
+  },
+  {
+   "ics": [
+    "Ring Row"
+   ],
+   "abschnitt": [
+    "danach"
+   ],
+   "name": "Ring Row, Füße erhöht",
+   "garmin": "ROW/ELEVATED_RING_ROW",
+   "rest": 90
+  },
+  {
+   "ics": [
+    "L-Sit auf Parallettes"
+   ],
+   "abschnitt": [
+    "haupt"
+   ],
+   "name": "L-Sit Parallettes",
+   "garmin": "CORE/L_SIT"
+  },
+  {
+   "ics": [
+    "L-Sit"
+   ],
+   "abschnitt": [
+    "danach"
+   ],
+   "name": "L-Sit Parallettes",
+   "garmin": "CORE/L_SIT",
+   "rest": 60
+  },
+  {
+   "ics": [
+    "Sitzende Beinheber mit gestreckten Beinen"
+   ],
+   "name": "Sitzende Beinheber, Beine gestreckt",
+   "garmin": "LEG_RAISE/LEG_RAISE"
+  },
+  {
+   "ics": [
+    "Klimmzug-Leitern"
+   ],
+   "abschnitt": [
+    "leiter"
+   ],
+   "name": "Klimmzug-Leiter",
+   "garmin": "PULL_UP/PULL_UP"
+  },
+  {
+   "ics": [
+    "Ring-Stütz mit ausgedrehten Ringen"
+   ],
+   "name": "Ring-Stütz ausgedreht",
+   "garmin": "CARRY/BAR_HOLDS"
+  },
+  {
+   "ics": [
+    "Straddle-L auf Parallettes"
+   ],
+   "abschnitt": [
+    "haupt"
+   ],
+   "name": "Straddle-L Parallettes",
+   "garmin": "CORE/L_SIT"
+  },
+  {
+   "ics": [
+    "Pike-Liegestütz hoch"
+   ],
+   "name": "Pike-Liegestütz hoch",
+   "garmin": "PUSH_UP/PIKE_PUSH_UP"
+  },
+  {
+   "ics": [
+    "Kopfstand-Liegestütz an der Wand nur ablassen"
+   ],
+   "name": "Kopfstand-Negative",
+   "garmin": "PUSH_UP/HANDSTAND_PUSH_UP"
+  },
+  {
+   "ics": [
+    "Kopfstand-Liegestütz an der Wand"
+   ],
+   "name": "Kopfstand-Liegestütz Wand",
+   "garmin": "PUSH_UP/HANDSTAND_PUSH_UP"
+  },
+  {
+   "ics": [
+    "False-Grip-Hang an Ringen mit Bodenkontakt"
+   ],
+   "name": "False-Grip-Hang, Bodenkontakt"
+  },
+  {
+   "ics": [
+    "Explosiv-Klimmzug"
+   ],
+   "name": "Explosiv-Klimmzug",
+   "garmin": "PULL_UP/PULL_UP"
+  },
+  {
+   "ics": [
+    "Klimmzug Kraft"
+   ],
+   "name": "Klimmzug Kraft, 1 s halten, 3 s ab",
+   "garmin": "PULL_UP/PULL_UP"
+  },
+  {
+   "ics": [
+    "Pike-Liegestütz, Füße auf der Bank"
+   ],
+   "name": "Pike-Liegestütz, Füße Bank",
+   "garmin": "PUSH_UP/PIKE_PUSH_UP"
+  },
+  {
+   "ics": [
+    "Archer Row an den Ringen"
+   ],
+   "name": "Archer Row Ringe",
+   "garmin": "ROW/RING_ROW",
+   "sides": [
+    "rechts",
+    "links"
+   ]
+  },
+  {
+   "ics": [
+    "Pseudo-Planche-Liegestütz auf Parallettes"
+   ],
+   "name": "Pseudo-Planche-Liegestütz",
+   "garmin": "PUSH_UP/PUSH_UP"
+  },
+  {
+   "ics": [
+    "Planche Lean auf Parallettes"
+   ],
+   "name": "Planche Lean Parallettes",
+   "garmin": "PLANK/STRAIGHT_ARM_PLANK"
+  },
+  {
+   "ics": [
+    "Bulgarian Split Squat"
+   ],
+   "name": "Bulgarian Split Squat",
+   "sides": [
+    "rechts",
+    "links"
+   ],
+   "garmin": "LUNGE/DUMBBELL_BULGARIAN_SPLIT_SQUAT"
+  },
+  {
+   "ics": [
+    "Bulgarian Split Squat mit 2 s Pause unten"
+   ],
+   "name": "Bulgarian Split Squat, 2 s Pause",
+   "sides": [
+    "rechts",
+    "links"
+   ],
+   "garmin": "LUNGE/DUMBBELL_BULGARIAN_SPLIT_SQUAT"
+  },
+  {
+   "ics": [
+    "Einbeiniges rumänisches Kreuzheben"
+   ],
+   "name": "Einbein. RDL",
+   "sides": [
+    "rechts",
+    "links"
+   ],
+   "garmin": "DEADLIFT/SINGLE_LEG_ROMANIAN_DEADLIFT_WITH_DUMBBELL"
+  },
+  {
+   "ics": [
+    "Step-up, langsam absenken"
+   ],
+   "name": "Step-up, langsam absenken",
+   "sides": [
+    "rechts",
+    "links"
+   ],
+   "garmin": "SQUAT/DUMBBELL_STEP_UP"
+  },
+  {
+   "ics": [
+    "Nordic Curl, nur absenken"
+   ],
+   "name": "Nordic Curl, nur absenken",
+   "garmin": "BANDED_EXERCISES/HAMSTRING_CURLS"
+  },
+  {
+   "ics": [
+    "Wadenheben einbeinig an der Stufe"
+   ],
+   "name": "Wadenheben einbeinig, Stufe",
+   "sides": [
+    "rechts",
+    "links"
+   ],
+   "immer_seiten": true,
+   "garmin": "CALF_RAISE/SINGLE_LEG_STANDING_CALF_RAISE"
+  },
+  {
+   "ics": [
+    "Kniebeuge einbeinig/kniedominant"
+   ],
+   "name": "Kniebeuge einbeinig: Spanish Squat / Box-Pistol",
+   "sides": [
+    "rechts",
+    "links"
+   ],
+   "immer_seiten": true,
+   "garmin": "SQUAT/PISTOL_SQUAT"
+  },
+  {
+   "ics": [
+    "Einbeiniges Hüftheben, Schultern auf der Bank"
+   ],
+   "name": "Einbein. Hüftheben, Schultern Bank",
+   "sides": [
+    "rechts",
+    "links"
+   ],
+   "garmin": "HIP_RAISE/SINGLE_LEG_HIP_RAISE"
+  },
+  {
+   "ics": [
+    "Wadenheben einbeinig"
+   ],
+   "name": "Wadenheben einbeinig",
+   "sides": [
+    "rechts",
+    "links"
+   ],
+   "immer_seiten": true,
+   "garmin": "CALF_RAISE/SINGLE_LEG_STANDING_CALF_RAISE"
+  },
+  {
+   "ics": [
+    "Jefferson Curl, 5 s Wirbel für Wirbel abrollen"
+   ],
+   "name": "Jefferson Curl",
+   "garmin": "DEADLIFT/DUMBBELL_DEADLIFT",
+   "note_vorn": "5 s Wirbel für Wirbel abrollen"
+  },
+  {
+   "ics": [
+    "Cossack Squat"
+   ],
+   "name": "Cossack Squat",
+   "sides": [
+    "rechts",
+    "links"
+   ],
+   "garmin": "LUNGE/SIDE_LUNGE"
+  },
+  {
+   "ics": [
+    "Ab-Roller vom Knie"
+   ],
+   "name": "Ab-Roller vom Knie",
+   "garmin": "CORE/KNEELING_AB_WHEEL"
+  },
+  {
+   "ics": [
+    "Box Jump beidbeinig"
+   ],
+   "abschnitt": [
+    "athletik"
+   ],
+   "name": "Box Jump",
+   "rest": 30,
+   "garmin": "PLYO/BOX_JUMP"
+  },
+  {
+   "ics": [
+    "Step-up-Sprung"
+   ],
+   "abschnitt": [
+    "athletik"
+   ],
+   "name": "Step-up-Sprung",
+   "rest": 30,
+   "garmin": "PLYO/BOX_JUMP"
+  },
+  {
+   "ics": [
+    "Einbeinstand auf weicher Matte mit geschlossenen Augen"
+   ],
+   "abschnitt": [
+    "athletik"
+   ],
+   "name": "Einbeinstand weiche Matte mit geschlossenen Augen",
+   "rest": 30,
+   "sides": [
+    "rechts",
+    "links"
+   ]
+  },
+  {
+   "ics": [
+    "Einbeinstand auf weicher Matte"
+   ],
+   "abschnitt": [
+    "athletik"
+   ],
+   "name": "Einbeinstand weiche Matte",
+   "rest": 30,
+   "sides": [
+    "rechts",
+    "links"
+   ]
+  },
+  {
+   "ics": [
+    "Pallof Press mit Band"
+   ],
+   "abschnitt": [
+    "athletik"
+   ],
+   "name": "Pallof Press Band",
+   "rest": 30,
+   "sides": [
+    "rechts",
+    "links"
+   ],
+   "garmin": "CORE/CABLE_CORE_PRESS"
+  },
+  {
+   "ics": [
+    "Holzhacker diagonal mit Band"
+   ],
+   "abschnitt": [
+    "athletik"
+   ],
+   "name": "Holzhacker diagonal Band",
+   "rest": 30,
+   "sides": [
+    "rechts",
+    "links"
+   ],
+   "garmin": "CHOP/STANDING_SPLIT_ROTATIONAL_CHOP"
+  },
+  {
+   "ics": [
+    "Springseil"
+   ],
+   "abschnitt": [
+    "springseil",
+    "aufwaermen"
+   ],
+   "name": "Springseil",
+   "rest": 60,
+   "garmin": "CARDIO/JUMP_ROPE"
+  },
+  {
+   "ics": [
+    "Klimmzug"
+   ],
+   "abschnitt": [
+    "standort"
+   ],
+   "name": "Standortbestimmung Klimmzug",
+   "art": "lap",
+   "garmin": "PULL_UP/NEUTRAL_GRIP_PULL_UP",
+   "note_vorn": "1 Satz mit 1 Wdh. Reserve"
+  },
+  {
+   "ics": [
+    "Ring-Dip"
+   ],
+   "abschnitt": [
+    "standort"
+   ],
+   "name": "Standortbestimmung Ring-Dip",
+   "art": "lap",
+   "garmin": "LATERAL_RAISE/RING_DIP",
+   "note_vorn": "1 Satz mit 1 Wdh. Reserve"
+  },
+  {
+   "ics": [
+    "L-Sit auf Parallettes"
+   ],
+   "abschnitt": [
+    "standort"
+   ],
+   "name": "Standortbestimmung L-Sit",
+   "art": "lap",
+   "garmin": "CORE/L_SIT",
+   "rampe": {
+    "hold": [
+     5,
+     10
+    ]
+   }
+  },
+  {
+   "ics": [
+    "Klimmzug Maximum"
+   ],
+   "abschnitt": [
+    "test"
+   ],
+   "name": "Klimmzug Maximum",
+   "art": "lap",
+   "garmin": "PULL_UP/PULL_UP"
+  },
+  {
+   "ics": [
+    "L-Sit auf Parallettes"
+   ],
+   "abschnitt": [
+    "test"
+   ],
+   "name": "L-Sit Parallettes auf Zeit",
+   "art": "lap",
+   "garmin": "CORE/L_SIT",
+   "rampe": {
+    "hold": [
+     5,
+     10
+    ]
+   }
+  },
+  {
+   "ics": [
+    "Straddle-L"
+   ],
+   "abschnitt": [
+    "test"
+   ],
+   "name": "Straddle-L auf Zeit",
+   "art": "lap",
+   "garmin": "CORE/L_SIT",
+   "rampe": {
+    "hold": [
+     5,
+     10
+    ]
+   }
+  },
+  {
+   "ics": [
+    "Ring-Dips Maximum"
+   ],
+   "abschnitt": [
+    "test"
+   ],
+   "name": "Ring-Dip Maximum",
+   "art": "lap",
+   "garmin": "LATERAL_RAISE/RING_DIP"
+  },
+  {
+   "ics": [
+    "Pike- bzw. Kopfstand-Liegestütz Maximum"
+   ],
+   "abschnitt": [
+    "test"
+   ],
+   "name": "Pike-/Kopfstand-Liegestütz Maximum",
+   "art": "lap",
+   "garmin": "PUSH_UP/PIKE_PUSH_UP"
+  },
+  {
+   "ics": [
+    "Planche Lean"
+   ],
+   "abschnitt": [
+    "test"
+   ],
+   "name": "Planche Lean an der Markierung",
+   "art": "lap",
+   "garmin": "PLANK/STRAIGHT_ARM_PLANK"
+  },
+  {
+   "ics": [
+    "Pseudo-Planche-Liegestütz Maximum"
+   ],
+   "abschnitt": [
+    "test"
+   ],
+   "name": "Pseudo-Planche-Liegestütz Maximum",
+   "art": "lap",
+   "garmin": "PUSH_UP/PUSH_UP"
+  },
+  {
+   "ics": [
+    "Seitenvideo Planche Lean"
+   ],
+   "abschnitt": [
+    "test"
+   ],
+   "name": "Seitenvideo Planche Lean",
+   "art": "lap",
+   "garmin": "PLANK/STRAIGHT_ARM_PLANK"
+  },
+  {
+   "ics": [
+    "Knie zur Wand"
+   ],
+   "abschnitt": [
+    "funktionstest"
+   ],
+   "name": "Knie zur Wand",
+   "art": "lap"
+  },
+  {
+   "ics": [
+    "Schulterbeugung an der Wand"
+   ],
+   "abschnitt": [
+    "funktionstest"
+   ],
+   "name": "Schulterbeugung an der Wand",
+   "art": "lap"
+  },
+  {
+   "ics": [
+    "Handgelenkstreckung im Vierfüßler"
+   ],
+   "abschnitt": [
+    "funktionstest"
+   ],
+   "name": "Handgelenkstreckung Vierfüßler",
+   "art": "lap"
+  },
+  {
+   "ics": [
+    "Vorbeuge auf der Stufe"
+   ],
+   "abschnitt": [
+    "funktionstest"
+   ],
+   "name": "Vorbeuge auf der Stufe",
+   "art": "lap"
+  },
+  {
+   "ics": [
+    "Kompression"
+   ],
+   "abschnitt": [
+    "funktionstest"
+   ],
+   "name": "Kompression sitzend",
+   "art": "lap"
+  },
+  {
+   "ics": [
+    "Tiefe Hocke 60 s, 90/90-Sitz ohne Hände"
+   ],
+   "abschnitt": [
+    "funktionstest"
+   ],
+   "name": "Tiefe Hocke 60 s, 90/90-Sitz ohne Hände",
+   "art": "lap"
+  },
+  {
+   "ics": [
+    "Aufstehen vom Boden"
+   ],
+   "abschnitt": [
+    "funktionstest"
+   ],
+   "name": "Aufstehen vom Boden / vom Stuhl",
+   "art": "lap"
+  },
+  {
+   "ics": [
+    "Face Pulls mit Band"
+   ],
+   "abschnitt": [
+    "beschwerde"
+   ],
+   "name": "Face Pulls Band",
+   "rest": 45,
+   "garmin": "ROW/BANDED_FACE_PULLS"
+  },
+  {
+   "ics": [
+    "Außenrotation mit Band"
+   ],
+   "abschnitt": [
+    "beschwerde"
+   ],
+   "name": "Außenrotation Band",
+   "rest": 45,
+   "sides": [
+    "rechts",
+    "links"
+   ],
+   "garmin": "SHOULDER_STABILITY/BAND_EXTERNAL_ROTATION"
+  },
+  {
+   "ics": [
+    "Schulterblatt-Liegestütz"
+   ],
+   "abschnitt": [
+    "beschwerde"
+   ],
+   "name": "Schulterblatt-Liegestütz",
+   "rest": 45,
+   "garmin": "PUSH_UP/PUSH_UP_PLUS"
+  }
+ ]
+}

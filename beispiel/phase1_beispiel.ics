@@ -1,0 +1,613 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//garmin-trainingsplan//Beispiel//DE
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Beispiel Phase 1
+X-WR-TIMEZONE:Europe/Berlin
+BEGIN:VTIMEZONE
+TZID:Europe/Berlin
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+TZNAME:CEST
+DTSTART:19700329T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+TZNAME:CET
+DTSTART:19701025T030000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:p1-info@garmin-trainingsplan-beispiel
+DTSTAMP:20300101T000000Z
+DTSTART;TZID=Europe/Berlin:20300107T080000
+DTEND;TZID=Europe/Berlin:20300107T081000
+SUMMARY:P1 INFO – einmal lesen | 10 min
+DESCRIPTION:BEISPIEL-PHASE 1 – WIEDERAUFBAU (13 Wochen)\n\nBEISPIEL – n
+ icht für dich angepasst. Erstelle deinen eigenen Plan\, am besten mit Tra
+ iner oder Arzt.\n\nWoche 1 ≈ 90 %\, volles Volumen ab Woche 2 (Standortb
+ estimmung). Neue Bausteine ab Woche 3: Athletik-Block\, Jefferson Curl\, S
+ pringseil.\nDeload Woche 6\, Deload + Tests Woche 13. Intervalle ab Woche 
+ 7 im Wechsel mit Sprints.\nArmlast nur Mo\, Do\, Sa (+ optional Mi-Handsta
+ nd). Di\, Fr\, So ohne Stütz und Zug.
+END:VEVENT
+BEGIN:VEVENT
+UID:p1-w1-mo-hs@garmin-trainingsplan-beispiel
+DTSTAMP:20300101T000000Z
+DTSTART;TZID=Europe/Berlin:20300107T090000
+DTEND;TZID=Europe/Berlin:20300107T091500
+SUMMARY:P1 W1 Skill Handstand | 15 min
+DESCRIPTION:BEISPIEL – nicht für dich angepasst. Erstelle deinen eigenen
+  Plan\, am besten mit Trainer oder Arzt.\nStufe: H1/H2\n\nAufwärmen 3 min
+ : Handgelenksroutine\n\nBlock 10 min:\n1) Chest-to-Wall 3 × 45 s\, Schult
+ ern hoch\, Rippen zu | Pause 60 s\n2) Ausstieg seitlich – 3 Versuche\n3)
+  Toe-Pulls (Rücken zur Wand): Zehen lösen\, Balance über Finger und Han
+ dballen – 5 Versuche\n\nProtokoll: Median aus den Versuchen notieren\, n
+ icht den Bestwert.\nSTOPP-Regel: Zwei Versuche in Folge schlechter als der
+  Median → Schluss.\nSchmerz > 3/10: 48–72 h nur Linienhalten an der Wa
+ nd.
+END:VEVENT
+BEGIN:VEVENT
+UID:p1-w1-mo-oka@garmin-trainingsplan-beispiel
+DTSTAMP:20300101T000000Z
+DTSTART;TZID=Europe/Berlin:20300107T170000
+DTEND;TZID=Europe/Berlin:20300107T180500
+SUMMARY:P1 W1 Oberkörper A | RIR 2-3 | 65 min
+DESCRIPTION:BEISPIEL – nicht für dich angepasst. Erstelle deinen eigenen
+  Plan\, am besten mit Trainer oder Arzt.\nAufwärmen ca. 15 min:\n- Spring
+ seil locker 2 min\, Schattenboxen 30 s (Arme nicht durchstrecken)\n- Handg
+ elenksroutine 3 Runden\n- Band Pull-Aparts 2 × 15\n- Face Pulls 2 × 15\n
+ - Außenrotation 2 × 12 je Seite\n- 2 ansteigende Sätze der ersten Übun
+ g: 1 Wdh.\, 60 s Pause\, 2 Wdh.\, danach höchstens 2 min Pause (vor einem
+  Test die volle Pause)\n\nHauptteil:\nA) Klimmzug an Ringen oder im Neutra
+ lgriff – 5 Sätze: 4-4-4-4-4 (Basis = halbe Maximalzahl aus dem letzten 
+ Test\, hier angenommen 8) | RIR 3 | Pause 2 min\n   Tempo kontrolliert\, v
+ oller Bewegungsumfang\nB) Ring-Dip – 4 × 3 | RIR 2 | Pause 2–3 min\n 
+   Tiefe: Oberarm etwa waagerecht\nC) Ring Row\, Füße erhöht – 3 × 8
+ –12\, bei 3 × 12 Körper flacher | RIR 1–2 | Pause 90 s\nD) L-Sit auf
+  Parallettes – 6 × 10 s | nie bis zum Abbruch | Pause 60 s\nE) Sitzende
+  Beinheber mit gestreckten Beinen – 3 × 8\, letzte Wiederholung 10 s ha
+ lten | hart | Pause 60 s\n   Kompression: Hüftbeuger bei gestreckten Bein
+ en\nF) Reha-Block (ca. 8 min):\n- Face Pulls mit Band: 2 × 15\n- Außenro
+ tation mit Band: 2 × 12 je Seite\n- Schulterblatt-Liegestütz: 2 × 10\n\
+ nCool-Down 5 min: Lat-Dehnung 2 × 45 s\, Brustwirbelsäule über Rolle 8 
+ Atemzüge\n\nRegeln:\n- Schmerz während der Übung höchstens 3/10\, am n
+ ächsten Morgen wieder auf Ausgangsniveau. Sonst nächste Zugeinheit −1/
+ 3 Volumen.\n- Gemeinsames Belastungsbudget: Klimmzug und Planche Lean werd
+ en im Wechsel gesteigert (Fokus steht oben). Ring Row\, Archer Row und Pse
+ udo-Planche steigen nur über ihre Bereichsregel\, und nur wenn der Schmer
+ z gering ist. Zugsätze höchstens +2 pro Woche.\n- Griff locker. Satz end
+ et\, wenn die Technik bricht.\n\nGarmin: Klimmzug · Ring-Dips · Ring Row
+ s mit erhöhten Füßen · Winkelstütz · Face Pulls · Außenrotation ·
+  Liegestütz plus
+END:VEVENT
+BEGIN:VEVENT
+UID:p1-w1-di-geh@garmin-trainingsplan-beispiel
+DTSTAMP:20300101T000000Z
+DTSTART;TZID=Europe/Berlin:20300108T123000
+DTEND;TZID=Europe/Berlin:20300108T125500
+SUMMARY:P1 W1 Gehen locker | 20-30 min
+DESCRIPTION:BEISPIEL – nicht für dich angepasst. Erstelle deinen eigenen
+  Plan\, am besten mit Trainer oder Arzt.\nZügiges Gehen 20–30 min\, loc
+ ker: ganze Sätze sprechen geht noch (Puls etwa 110–125). Alltagsbewegun
+ g.\n\nGarmin: Gehen
+END:VEVENT
+BEGIN:VEVENT
+UID:p1-w1-di-uka@garmin-trainingsplan-beispiel
+DTSTAMP:20300101T000000Z
+DTSTART;TZID=Europe/Berlin:20300108T170000
+DTEND;TZID=Europe/Berlin:20300108T180000
+SUMMARY:P1 W1 Unterkörper A | RIR 1-2 | 60 min
+DESCRIPTION:BEISPIEL – nicht für dich angepasst. Erstelle deinen eigenen
+  Plan\, am besten mit Trainer oder Arzt.\nAufwärmen ca. 12–13 min:\n- S
+ pringseil locker 2 min\, Schattenboxen 30 s (Arme nicht durchstrecken)\n- 
+ Hüftkreisen je Richtung 10\n- 90/90-Wechsel 8 je Seite\n- 10 Kniebeugen\n
+ - Einbeinstand 2 × 30 s je Seite\n- 1 leichter Satz der ersten Übung ohn
+ e Zusatzlast\, direkt vor Übung A (nach Athletik-Block und Springseil)\, 
+ danach deren Satzpause\n\nHauptteil:\nA) Bulgarian Split Squat – 4 × 8
+ –12 je Seite mit Weste\; bei 4 × 12 +2–4 kg Hanteln | RIR 1–2 | Pau
+ se 2 min\nB) Einbeiniges rumänisches Kreuzheben – 3 × 8–12 je Seite 
+ mit Weste\; bei 3 × 12 +2–4 kg Hanteln | RIR 2 | Pause 2 min\nC) Step-u
+ p\, langsam absenken – 3 × 8–12 je Seite | RIR 2 | Pause 90 s\nD) Nor
+ dic Curl\, nur absenken – 3 × 5\, 5 s absenken | kontrolliert | Pause 2
+  min\nE) Wadenheben einbeinig an der Stufe – 3 × 10–12\, 4 s senken\,
+  2 s unten | RIR 2 | Pause 60 s\n\nKeine Arm- oder Stützlast an diesem Ta
+ g.\n\nCool-Down 5 min: Hüftbeuger 2 × 45 s je Seite\, Vorbeuge 2 × 45 s
+ \, Knie-zur-Wand 2 × 10 je Seite\n\nGarmin: Bulgarische Split-Kniebeuge m
+ it Kurzhanteln · Einbeiniges Rumänisches Kreuzheben mit Kurzhantel · St
+ ep-Up mit Kurzhanteln · Hamstring-Curls mit Band (Notiz: Nordic) · Einbe
+ iniges stehendes Wadenheben
+END:VEVENT
+BEGIN:VEVENT
+UID:p1-w1-mi-hatha@garmin-trainingsplan-beispiel
+DTSTAMP:20300101T000000Z
+DTSTART;TZID=Europe/Berlin:20300109T100000
+DTEND;TZID=Europe/Berlin:20300109T104000
+SUMMARY:P1 W1 Hatha stützarm | 30-45 min
+DESCRIPTION:BEISPIEL – nicht für dich angepasst. Erstelle deinen eigenen
+  Plan\, am besten mit Trainer oder Arzt.\nDown Dog: Hatha 30–45 min.\nFo
+ kus Hüfte\, Vorbeugen\, Drehungen\, Standhaltungen mit 5–8 Atemzügen.\
+ nStützarm: kein Chaturanga\, Hund nur kurz. Kein Kopfstand\, kein Schulte
+ rstand.\n\nLange Halte (> 60 s) nur hier\, nicht vor Kraft oder Handstand.
+END:VEVENT
+BEGIN:VEVENT
+UID:p1-w1-mi-card@garmin-trainingsplan-beispiel
+DTSTAMP:20300101T000000Z
+DTSTART;TZID=Europe/Berlin:20300109T163000
+DTEND;TZID=Europe/Berlin:20300109T170500
+SUMMARY:P1 W1 Ausdauer locker | 35 min
+DESCRIPTION:BEISPIEL – nicht für dich angepasst. Erstelle deinen eigenen
+  Plan\, am besten mit Trainer oder Arzt.\n35 min locker auf dem Rad oder z
+ ügig bergauf. Puls 110–125\, ganze Sätze sprechen geht.\n\nGarmin: Rad
+ fahren / Gehen
+END:VEVENT
+BEGIN:VEVENT
+UID:p1-w1-do-hs@garmin-trainingsplan-beispiel
+DTSTAMP:20300101T000000Z
+DTSTART;TZID=Europe/Berlin:20300110T090000
+DTEND;TZID=Europe/Berlin:20300110T091500
+SUMMARY:P1 W1 Skill Handstand | 15 min
+DESCRIPTION:BEISPIEL – nicht für dich angepasst. Erstelle deinen eigenen
+  Plan\, am besten mit Trainer oder Arzt.\nStufe: H1/H2\n\nAufwärmen 3 min
+ : Handgelenksroutine\n\nBlock 10 min:\n1) Chest-to-Wall 3 × 45 s\, Schult
+ ern hoch\, Rippen zu | Pause 60 s\n2) Ausstieg seitlich – 3 Versuche\n3)
+  Toe-Pulls (Rücken zur Wand): Zehen lösen\, Balance über Finger und Han
+ dballen – 5 Versuche\n\nProtokoll: Median aus den Versuchen notieren\, n
+ icht den Bestwert.\nSTOPP-Regel: Zwei Versuche in Folge schlechter als der
+  Median → Schluss.\nSchmerz > 3/10: 48–72 h nur Linienhalten an der Wa
+ nd.
+END:VEVENT
+BEGIN:VEVENT
+UID:p1-w1-do-okb@garmin-trainingsplan-beispiel
+DTSTAMP:20300101T000000Z
+DTSTART;TZID=Europe/Berlin:20300110T170000
+DTEND;TZID=Europe/Berlin:20300110T180500
+SUMMARY:P1 W1 Oberkörper B | RIR 2-3 | 65 min
+DESCRIPTION:BEISPIEL – nicht für dich angepasst. Erstelle deinen eigenen
+  Plan\, am besten mit Trainer oder Arzt.\nAufwärmen ca. 15 min:\n- Spring
+ seil locker 2 min\, Schattenboxen 30 s (Arme nicht durchstrecken)\n- Handg
+ elenksroutine 3 Runden\n- Band Pull-Aparts 2 × 15\n- Face Pulls 2 × 15\n
+ - Außenrotation 2 × 12 je Seite\n- 2 ansteigende Sätze der ersten Übun
+ g: 1 Wdh.\, 60 s Pause\, 2 Wdh.\, danach höchstens 2 min Pause (vor einem
+  Test die volle Pause)\n\nHauptteil:\nA) Klimmzug Kraft – 4 × 3 | RIR 2
+ –3 | Pause 3 min\n   mit 1 s Halten oben\, 3 s ablassen\nB) Pike-Liegest
+ ütz\, Füße auf der Bank – 3 × 5–10\, bei 3 × 10 Füße höher und
+  Kopf vor die Hände | RIR 2 | Pause 2 min\nC) Archer Row an den Ringen 
+ – 3 × 5 je Seite\, Position aus dem letzten Test | RIR 2 | Pause 2 min\
+ nD) Pseudo-Planche-Liegestütz auf Parallettes – 3 × 6 an der Markierun
+ g aus dem letzten Test | RIR 2 | Pause 2 min\nE) Planche Lean auf Parallet
+ tes – 3 × 15 s an der Markierung aus dem letzten Test | deutlich | Paus
+ e 90 s\n   Arme gestreckt\, Schulterblätter auseinander\, Hüfte nicht ü
+ ber Schulterhöhe. Markierung erst versetzen\, wenn 3 × 30 s sitzen – h
+ öchstens alle 4 Wochen\nF) L-Sit auf Parallettes – 6 × 10 s | nie bis 
+ zum Abbruch | Pause 60 s\nG) Reha-Block (ca. 8 min):\n- Face Pulls mit Ban
+ d: 2 × 15\n- Außenrotation mit Band: 2 × 12 je Seite\n- Schulterblatt-L
+ iegestütz: 2 × 10\n\nCool-Down 5 min: Lat-Dehnung 2 × 45 s\, Brustwirbe
+ lsäule über Rolle 8 Atemzüge\n\nRegeln:\n- Schmerz während der Übung 
+ höchstens 3/10\, am nächsten Morgen wieder auf Ausgangsniveau. Sonst nä
+ chste Zugeinheit −1/3 Volumen.\n- Gemeinsames Belastungsbudget: Klimmzug
+  und Planche Lean werden im Wechsel gesteigert (Fokus steht oben). Ring Ro
+ w\, Archer Row und Pseudo-Planche steigen nur über ihre Bereichsregel\, u
+ nd nur wenn der Schmerz gering ist. Zugsätze höchstens +2 pro Woche.\n- 
+ Griff locker. Satz endet\, wenn die Technik bricht.\n\nGarmin: Klimmzug ·
+  Pike-Liegestütz · Ring Row (Notiz: Archer) · Liegestütze (Notiz: Pseu
+ do-Planche) · Gestreckter Frontstütz (Notiz: Planche Lean) · Winkelstü
+ tz · Face Pulls · Außenrotation · Liegestütz plus
+END:VEVENT
+BEGIN:VEVENT
+UID:p1-w1-fr-ukb@garmin-trainingsplan-beispiel
+DTSTAMP:20300101T000000Z
+DTSTART;TZID=Europe/Berlin:20300111T170000
+DTEND;TZID=Europe/Berlin:20300111T175500
+SUMMARY:P1 W1 Unterkörper B | RIR 1-2 | 55 min
+DESCRIPTION:BEISPIEL – nicht für dich angepasst. Erstelle deinen eigenen
+  Plan\, am besten mit Trainer oder Arzt.\nAufwärmen ca. 12–13 min:\n- S
+ pringseil locker 2 min\, Schattenboxen 30 s (Arme nicht durchstrecken)\n- 
+ Hüftkreisen je Richtung 10\n- 90/90-Wechsel 8 je Seite\n- 10 Kniebeugen\n
+ - Einbeinstand 2 × 30 s je Seite\n- 1 leichter Satz der ersten Übung ohn
+ e Zusatzlast\, direkt vor Übung A (nach Athletik-Block und Springseil)\, 
+ danach deren Satzpause\n\nHauptteil:\nA) Kniebeuge einbeinig/kniedominant 
+ – 3 × 8–12: Spanish Squat am Band oder Box-Pistol mit Halt an den Rin
+ gen\, Box tiefer wenn leicht | RIR 1–2 | Pause 2 min\nB) Bulgarian Split
+  Squat mit 2 s Pause unten – 3 × 8–12 je Seite | RIR 1–2 | Pause 2 
+ min\nC) Einbeiniges Hüftheben\, Schultern auf der Bank – 3 × 10–15 j
+ e Seite\; bei 3 × 15 Kurzhantel auf die Hüfte | RIR 1–2 | Pause 90 s\n
+ D) Wadenheben einbeinig – 3 × 12–20 | RIR 2 | Pause 60 s\nF) Ab-Rolle
+ r vom Knie – 3 × 6–10\, Reichweite steigern | RIR 2 | Pause 90 s\n   
+ Rippen unten\, kein Hohlkreuz\n\nKeine Arm-Zug- oder Stützlast außer dem
+  Ab-Roller.\n\nCool-Down 5 min: Hüftbeuger 2 × 45 s je Seite\, Vorbeuge 
+ 2 × 45 s\, Knie-zur-Wand 2 × 10 je Seite\n\nGarmin: Box-Step-Kniebeuge 
+ · Bulgarische Split-Kniebeuge mit Kurzhanteln · Einbeiniges Beckenheben 
+ mit Zusatzgewicht · Einbeiniges stehendes Wadenheben
+END:VEVENT
+BEGIN:VEVENT
+UID:p1-w1-sa-hs@garmin-trainingsplan-beispiel
+DTSTAMP:20300101T000000Z
+DTSTART;TZID=Europe/Berlin:20300112T090000
+DTEND;TZID=Europe/Berlin:20300112T091500
+SUMMARY:P1 W1 Skill Handstand + L-Sit | 15 min
+DESCRIPTION:BEISPIEL – nicht für dich angepasst. Erstelle deinen eigenen
+  Plan\, am besten mit Trainer oder Arzt.\nStufe: H1/H2\n\nAufwärmen 3 min
+ : Handgelenksroutine\n\nBlock 10 min:\n1) Chest-to-Wall 3 × 45 s\, Schult
+ ern hoch\, Rippen zu | Pause 60 s\n2) Ausstieg seitlich – 3 Versuche\n3)
+  Toe-Pulls (Rücken zur Wand): Zehen lösen\, Balance über Finger und Han
+ dballen – 5 Versuche\n\nProtokoll: Median aus den Versuchen notieren\, n
+ icht den Bestwert.\nSTOPP-Regel: Zwei Versuche in Folge schlechter als der
+  Median → Schluss.\nSchmerz > 3/10: 48–72 h nur Linienhalten an der Wa
+ nd.\n\nDanach L-Sit: 3 kurze Sätze à 8–10 s auf Parallettes.
+END:VEVENT
+BEGIN:VEVENT
+UID:p1-w1-sa-vin@garmin-trainingsplan-beispiel
+DTSTAMP:20300101T000000Z
+DTSTART;TZID=Europe/Berlin:20300112T100000
+DTEND;TZID=Europe/Berlin:20300112T110000
+SUMMARY:P1 W1 Vinyasa + Armbalancen | 60 min
+DESCRIPTION:BEISPIEL – nicht für dich angepasst. Erstelle deinen eigenen
+  Plan\, am besten mit Trainer oder Arzt.\nDown Dog: Vinyasa 45–60 min.\n
+ Höchstens 5 Chaturangas\, danach Brett halten und über die Knie in den H
+ und. Unterarme senkrecht über den Handgelenken\, nie tiefer als 90°. Cha
+ turangas zählen als Druckvolumen.\n\nDanach 8–10 min Armbalancen\, je 3
+ –5 Versuche:\n- Krähe 3 × 20 s\, Ein- und Ausstieg ohne Hüpfen\n- Kra
+ nich (Arme gestreckt\, Knie hoch in die Achseln) – 3 Versuche\n\nKein Ko
+ pfstand\, kein Schulterstand.
+END:VEVENT
+BEGIN:VEVENT
+UID:p1-w1-sa-ell@garmin-trainingsplan-beispiel
+DTSTAMP:20300101T000000Z
+DTSTART;TZID=Europe/Berlin:20300112T110000
+DTEND;TZID=Europe/Berlin:20300112T111000
+SUMMARY:P1 W1 Reha-Block | 10 min
+DESCRIPTION:BEISPIEL – nicht für dich angepasst. Erstelle deinen eigenen
+  Plan\, am besten mit Trainer oder Arzt.\nReha-Block (ca. 8 min):\n- Face 
+ Pulls mit Band: 2 × 15\n- Außenrotation mit Band: 2 × 12 je Seite\n- Sc
+ hulterblatt-Liegestütz: 2 × 10\n\nSchmerz höchstens 3/10.\n\nGarmin: Fa
+ ce Pulls · Außenrotation · Liegestütz plus
+END:VEVENT
+BEGIN:VEVENT
+UID:p1-w1-sa-card@garmin-trainingsplan-beispiel
+DTSTAMP:20300101T000000Z
+DTSTART;TZID=Europe/Berlin:20300112T160000
+DTEND;TZID=Europe/Berlin:20300112T164500
+SUMMARY:P1 W1 Ausdauer locker | 30–45 min
+DESCRIPTION:BEISPIEL – nicht für dich angepasst. Erstelle deinen eigenen
+  Plan\, am besten mit Trainer oder Arzt.\nLockere Ausdauer\, Rad oder züg
+ iges Gehen. Puls 110–125\, ganze Sätze sprechen geht.\nNach Lust: Fäll
+ t sie aus\, ist das in Ordnung.\n\nGarmin: Radfahren / Gehen
+END:VEVENT
+BEGIN:VEVENT
+UID:p1-w1-so-rest@garmin-trainingsplan-beispiel
+DTSTAMP:20300101T000000Z
+DTSTART;TZID=Europe/Berlin:20300113T100000
+DTEND;TZID=Europe/Berlin:20300113T101500
+SUMMARY:P1 W1 Ruhetag
+DESCRIPTION:BEISPIEL – nicht für dich angepasst. Erstelle deinen eigenen
+  Plan\, am besten mit Trainer oder Arzt.\nRuhetag: kein Stütz\, kein Zug\
+ , kein Training.
+END:VEVENT
+BEGIN:VEVENT
+UID:p1-w1-so-check@garmin-trainingsplan-beispiel
+DTSTAMP:20300101T000000Z
+DTSTART;TZID=Europe/Berlin:20300113T190000
+DTEND;TZID=Europe/Berlin:20300113T191000
+SUMMARY:P1 W1 Wochencheck | 10 min
+DESCRIPTION:BEISPIEL – nicht für dich angepasst. Erstelle deinen eigenen
+  Plan\, am besten mit Trainer oder Arzt.\nWOCHENCHECK (5 Zeilen):\n1) Einh
+ eiten geschafft (4 Kraft\, Handstand-Blöcke\, Ausdauer)?\n2) Schmerz 0–
+ 10\, morgens nach Zugtagen?\n3) Müdigkeit\, Schlaf\, Stimmung: besser\, g
+ leich\, schlechter?\n4) Gewicht: 7-Tage-Mittel und Veränderung zur Vorwoc
+ he\n\nZurücknehmen (eine Stufe\, 3–7 Tage)\, wenn: Müdigkeit zweimal i
+ n Folge stärker\, 3 schlechte Nächte\, Ruhepuls-Wochenmittel +5\, Kraft 
+ fällt in 2 Einheiten\, Beschwerden schlechter\, Gewicht fällt ungewollt 
+ > 0\,5 kg/Woche.
+END:VEVENT
+BEGIN:VEVENT
+UID:p1-w1-so-yin@garmin-trainingsplan-beispiel
+DTSTAMP:20300101T000000Z
+DTSTART;TZID=Europe/Berlin:20300113T200000
+DTEND;TZID=Europe/Berlin:20300113T203000
+SUMMARY:P1 W1 Yin (optional) | 20-40 min
+DESCRIPTION:BEISPIEL – nicht für dich angepasst. Erstelle deinen eigenen
+  Plan\, am besten mit Trainer oder Arzt.\nFreiwillig. Down Dog: Yin 20–4
+ 0 min\, Haltungen 2–4 min.\nFokus Hüfte\, Vorbeuge\, Brustwirbelsäule.
+  Kein Dehnen in den Schmerz.\nAbends\, nicht vor Kraft- oder Handstandarbe
+ it.
+END:VEVENT
+BEGIN:VEVENT
+UID:p1-w2-mo-hs@garmin-trainingsplan-beispiel
+DTSTAMP:20300101T000000Z
+DTSTART;TZID=Europe/Berlin:20300114T090000
+DTEND;TZID=Europe/Berlin:20300114T091500
+SUMMARY:P1 W2 Skill Handstand | 15 min
+DESCRIPTION:BEISPIEL – nicht für dich angepasst. Erstelle deinen eigenen
+  Plan\, am besten mit Trainer oder Arzt.\nStufe: H1/H2\n\nAufwärmen 3 min
+ : Handgelenksroutine\n\nBlock 10 min:\n1) Chest-to-Wall 3 × 45 s\, Schult
+ ern hoch\, Rippen zu | Pause 60 s\n2) Ausstieg seitlich – 3 Versuche\n3)
+  Toe-Pulls (Rücken zur Wand): Zehen lösen\, Balance über Finger und Han
+ dballen – 5 Versuche\n\nProtokoll: Median aus den Versuchen notieren\, n
+ icht den Bestwert.\nSTOPP-Regel: Zwei Versuche in Folge schlechter als der
+  Median → Schluss.\nSchmerz > 3/10: 48–72 h nur Linienhalten an der Wa
+ nd.
+END:VEVENT
+BEGIN:VEVENT
+UID:p1-w2-mo-oka@garmin-trainingsplan-beispiel
+DTSTAMP:20300101T000000Z
+DTSTART;TZID=Europe/Berlin:20300114T170000
+DTEND;TZID=Europe/Berlin:20300114T180500
+SUMMARY:P1 W2 Oberkörper A | RIR 2-3 | 65 min
+DESCRIPTION:BEISPIEL – nicht für dich angepasst. Erstelle deinen eigenen
+  Plan\, am besten mit Trainer oder Arzt.\nFOKUS dieser Woche: Klimmzug wir
+ d gesteigert. Klimmzug bzw. Planche Lean bleiben in der anderen Einheit au
+ f Vorwochenniveau.\n\nSTANDORTBESTIMMUNG vor dem Hauptteil:\n- Klimmzug: 1
+  Satz mit 1 Wiederholung Reserve. Zahl notieren. Satzgröße heute = halbe
+  Zahl.\n- Ring-Dip: 1 Satz mit 1 Wiederholung Reserve. Zahl notieren.\n10 
+ min Pause\, dann Hauptteil.\n\nAufwärmen ca. 15 min:\n- Springseil locker
+  2 min\, Schattenboxen 30 s (Arme nicht durchstrecken)\n- Handgelenksrouti
+ ne 3 Runden\n- Band Pull-Aparts 2 × 15\n- Face Pulls 2 × 15\n- Außenrot
+ ation 2 × 12 je Seite\n- 2 ansteigende Sätze der ersten Übung: 1 Wdh.\,
+  60 s Pause\, 2 Wdh.\, danach höchstens 2 min Pause (vor einem Test die v
+ olle Pause)\n\nHauptteil:\nA) Klimmzug an Ringen oder im Neutralgriff – 
+ 5 Sätze: 5-4-4-4-4 (Basis = halbe Maximalzahl aus dem letzten Test\, hier
+  angenommen 8) | RIR 3 | Pause 2 min\n   Tempo kontrolliert\, voller Beweg
+ ungsumfang\nB) Ring-Dip – 4 × 4 | RIR 2 | Pause 2–3 min\n   Tiefe: Ob
+ erarm etwa waagerecht\nC) Ring Row\, Füße erhöht – 3 × 8–12\, bei 
+ 3 × 12 Körper flacher | RIR 1–2 | Pause 90 s\nD) L-Sit auf Parallettes
+  – 6 × 10 s | nie bis zum Abbruch | Pause 60 s\nE) Sitzende Beinheber m
+ it gestreckten Beinen – 3 × 8\, letzte Wiederholung 10 s halten | hart 
+ | Pause 60 s\n   Kompression: Hüftbeuger bei gestreckten Beinen\nF) Reha-
+ Block (ca. 8 min):\n- Face Pulls mit Band: 2 × 15\n- Außenrotation mit B
+ and: 2 × 12 je Seite\n- Schulterblatt-Liegestütz: 2 × 10\n\nCool-Down 5
+  min: Lat-Dehnung 2 × 45 s\, Brustwirbelsäule über Rolle 8 Atemzüge\n\
+ nRegeln:\n- Schmerz während der Übung höchstens 3/10\, am nächsten Mor
+ gen wieder auf Ausgangsniveau. Sonst nächste Zugeinheit −1/3 Volumen.\n
+ - Gemeinsames Belastungsbudget: Klimmzug und Planche Lean werden im Wechse
+ l gesteigert (Fokus steht oben). Ring Row\, Archer Row und Pseudo-Planche 
+ steigen nur über ihre Bereichsregel\, und nur wenn der Schmerz gering ist
+ . Zugsätze höchstens +2 pro Woche.\n- Griff locker. Satz endet\, wenn di
+ e Technik bricht.\n\nGarmin: Klimmzug · Ring-Dips · Ring Rows mit erhöh
+ ten Füßen · Winkelstütz · Face Pulls · Außenrotation · Liegestütz
+  plus
+END:VEVENT
+BEGIN:VEVENT
+UID:p1-w2-di-geh@garmin-trainingsplan-beispiel
+DTSTAMP:20300101T000000Z
+DTSTART;TZID=Europe/Berlin:20300115T123000
+DTEND;TZID=Europe/Berlin:20300115T125500
+SUMMARY:P1 W2 Gehen locker | 20-30 min
+DESCRIPTION:BEISPIEL – nicht für dich angepasst. Erstelle deinen eigenen
+  Plan\, am besten mit Trainer oder Arzt.\nZügiges Gehen 20–30 min\, loc
+ ker: ganze Sätze sprechen geht noch (Puls etwa 110–125). Alltagsbewegun
+ g.\n\nGarmin: Gehen
+END:VEVENT
+BEGIN:VEVENT
+UID:p1-w2-di-uka@garmin-trainingsplan-beispiel
+DTSTAMP:20300101T000000Z
+DTSTART;TZID=Europe/Berlin:20300115T170000
+DTEND;TZID=Europe/Berlin:20300115T180000
+SUMMARY:P1 W2 Unterkörper A | RIR 1-2 | 60 min
+DESCRIPTION:BEISPIEL – nicht für dich angepasst. Erstelle deinen eigenen
+  Plan\, am besten mit Trainer oder Arzt.\nAufwärmen ca. 12–13 min:\n- S
+ pringseil locker 2 min\, Schattenboxen 30 s (Arme nicht durchstrecken)\n- 
+ Hüftkreisen je Richtung 10\n- 90/90-Wechsel 8 je Seite\n- 10 Kniebeugen\n
+ - Einbeinstand 2 × 30 s je Seite\n- 1 leichter Satz der ersten Übung ohn
+ e Zusatzlast\, direkt vor Übung A (nach Athletik-Block und Springseil)\, 
+ danach deren Satzpause\n\nHauptteil:\nA) Bulgarian Split Squat – 4 × 8
+ –12 je Seite mit Weste\; bei 4 × 12 +2–4 kg Hanteln | RIR 1–2 | Pau
+ se 2 min\nB) Einbeiniges rumänisches Kreuzheben – 3 × 8–12 je Seite 
+ mit Weste\; bei 3 × 12 +2–4 kg Hanteln | RIR 2 | Pause 2 min\nC) Step-u
+ p\, langsam absenken – 3 × 8–12 je Seite | RIR 2 | Pause 90 s\nD) Nor
+ dic Curl\, nur absenken – 3 × 5\, 5 s absenken | kontrolliert | Pause 2
+  min\nE) Wadenheben einbeinig an der Stufe – 3 × 10–12\, 4 s senken\,
+  2 s unten | RIR 2 | Pause 60 s\n\nKeine Arm- oder Stützlast an diesem Ta
+ g.\n\nCool-Down 5 min: Hüftbeuger 2 × 45 s je Seite\, Vorbeuge 2 × 45 s
+ \, Knie-zur-Wand 2 × 10 je Seite\n\nGarmin: Bulgarische Split-Kniebeuge m
+ it Kurzhanteln · Einbeiniges Rumänisches Kreuzheben mit Kurzhantel · St
+ ep-Up mit Kurzhanteln · Hamstring-Curls mit Band (Notiz: Nordic) · Einbe
+ iniges stehendes Wadenheben
+END:VEVENT
+BEGIN:VEVENT
+UID:p1-w2-mi-hatha@garmin-trainingsplan-beispiel
+DTSTAMP:20300101T000000Z
+DTSTART;TZID=Europe/Berlin:20300116T100000
+DTEND;TZID=Europe/Berlin:20300116T104000
+SUMMARY:P1 W2 Hatha stützarm | 30-45 min
+DESCRIPTION:BEISPIEL – nicht für dich angepasst. Erstelle deinen eigenen
+  Plan\, am besten mit Trainer oder Arzt.\nDown Dog: Hatha 30–45 min.\nFo
+ kus Hüfte\, Vorbeugen\, Drehungen\, Standhaltungen mit 5–8 Atemzügen.\
+ nStützarm: kein Chaturanga\, Hund nur kurz. Kein Kopfstand\, kein Schulte
+ rstand.\n\nLange Halte (> 60 s) nur hier\, nicht vor Kraft oder Handstand.
+END:VEVENT
+BEGIN:VEVENT
+UID:p1-w2-mi-card@garmin-trainingsplan-beispiel
+DTSTAMP:20300101T000000Z
+DTSTART;TZID=Europe/Berlin:20300116T163000
+DTEND;TZID=Europe/Berlin:20300116T171500
+SUMMARY:P1 W2 Ausdauer REFERENZ-TEST (Basis) | 45 min
+DESCRIPTION:BEISPIEL – nicht für dich angepasst. Erstelle deinen eigenen
+  Plan\, am besten mit Trainer oder Arzt.\nBasis-Referenz: Einfahren 10 min
+  locker (Puls 110–125). Dann 30 min bei festem Puls 118–123\, immer di
+ eselbe flache Strecke (Trainer jedes Mal gleich eingestellt). Gemessen wer
+ den nur die 30 min. Notieren: Strecke\, Zeit\, Ø Watt\, Ø Puls – Vergl
+ eichswert für jeden Referenz-Test (W13 und später\, gleiches Protokoll).
+ \n\nAnschließend 5 min locker.\n\nGarmin: Radfahren
+END:VEVENT
+BEGIN:VEVENT
+UID:p1-w2-do-hs@garmin-trainingsplan-beispiel
+DTSTAMP:20300101T000000Z
+DTSTART;TZID=Europe/Berlin:20300117T090000
+DTEND;TZID=Europe/Berlin:20300117T091500
+SUMMARY:P1 W2 Skill Handstand | 15 min
+DESCRIPTION:BEISPIEL – nicht für dich angepasst. Erstelle deinen eigenen
+  Plan\, am besten mit Trainer oder Arzt.\nStufe: H1/H2\n\nAufwärmen 3 min
+ : Handgelenksroutine\n\nBlock 10 min:\n1) Chest-to-Wall 3 × 45 s\, Schult
+ ern hoch\, Rippen zu | Pause 60 s\n2) Ausstieg seitlich – 3 Versuche\n3)
+  Toe-Pulls (Rücken zur Wand): Zehen lösen\, Balance über Finger und Han
+ dballen – 5 Versuche\n\nProtokoll: Median aus den Versuchen notieren\, n
+ icht den Bestwert.\nSTOPP-Regel: Zwei Versuche in Folge schlechter als der
+  Median → Schluss.\nSchmerz > 3/10: 48–72 h nur Linienhalten an der Wa
+ nd.
+END:VEVENT
+BEGIN:VEVENT
+UID:p1-w2-do-okb@garmin-trainingsplan-beispiel
+DTSTAMP:20300101T000000Z
+DTSTART;TZID=Europe/Berlin:20300117T170000
+DTEND;TZID=Europe/Berlin:20300117T180500
+SUMMARY:P1 W2 Oberkörper B | RIR 2-3 | 65 min
+DESCRIPTION:BEISPIEL – nicht für dich angepasst. Erstelle deinen eigenen
+  Plan\, am besten mit Trainer oder Arzt.\nFOKUS dieser Woche: Klimmzug wir
+ d gesteigert. Klimmzug bzw. Planche Lean bleiben in der anderen Einheit au
+ f Vorwochenniveau.\n\nSTANDORTBESTIMMUNG vor dem Hauptteil: L-Sit auf Para
+ llettes – 1 Versuch auf Zeit. Notieren. L-Sit-Sätze ab nächster Woche 
+ = zwei Drittel davon.\n\nAufwärmen ca. 15 min:\n- Springseil locker 2 min
+ \, Schattenboxen 30 s (Arme nicht durchstrecken)\n- Handgelenksroutine 3 R
+ unden\n- Band Pull-Aparts 2 × 15\n- Face Pulls 2 × 15\n- Außenrotation 
+ 2 × 12 je Seite\n- 2 ansteigende Sätze der ersten Übung: 1 Wdh.\, 60 s 
+ Pause\, 2 Wdh.\, danach höchstens 2 min Pause (vor einem Test die volle P
+ ause)\n\nHauptteil:\nA) Klimmzug Kraft – 4 × 3 | RIR 2–3 | Pause 3 mi
+ n\n   mit 1 s Halten oben\, 3 s ablassen\nB) Pike-Liegestütz\, Füße auf
+  der Bank – 3 × 5–10\, bei 3 × 10 Füße höher und Kopf vor die Hä
+ nde | RIR 2 | Pause 2 min\nC) Archer Row an den Ringen – 3 × 5 je Seite
+ \, Position aus dem letzten Test | RIR 2 | Pause 2 min\nD) Pseudo-Planche-
+ Liegestütz auf Parallettes – 3 × 6 an der Markierung aus dem letzten T
+ est | RIR 2 | Pause 2 min\nE) Planche Lean auf Parallettes – 3 × 15 s a
+ n der Markierung aus dem letzten Test | deutlich | Pause 90 s\n   Arme ges
+ treckt\, Schulterblätter auseinander\, Hüfte nicht über Schulterhöhe. 
+ Markierung erst versetzen\, wenn 3 × 30 s sitzen – höchstens alle 4 Wo
+ chen\nF) L-Sit auf Parallettes – 6 × 10 s | nie bis zum Abbruch | Pause
+  60 s\nG) Reha-Block (ca. 8 min):\n- Face Pulls mit Band: 2 × 15\n- Auße
+ nrotation mit Band: 2 × 12 je Seite\n- Schulterblatt-Liegestütz: 2 × 10
+ \n\nCool-Down 5 min: Lat-Dehnung 2 × 45 s\, Brustwirbelsäule über Rolle
+  8 Atemzüge\n\nRegeln:\n- Schmerz während der Übung höchstens 3/10\, a
+ m nächsten Morgen wieder auf Ausgangsniveau. Sonst nächste Zugeinheit 
+ −1/3 Volumen.\n- Gemeinsames Belastungsbudget: Klimmzug und Planche Lean
+  werden im Wechsel gesteigert (Fokus steht oben). Ring Row\, Archer Row un
+ d Pseudo-Planche steigen nur über ihre Bereichsregel\, und nur wenn der S
+ chmerz gering ist. Zugsätze höchstens +2 pro Woche.\n- Griff locker. Sat
+ z endet\, wenn die Technik bricht.\n\nGarmin: Klimmzug · Pike-Liegestütz
+  · Ring Row (Notiz: Archer) · Liegestütze (Notiz: Pseudo-Planche) · Ge
+ streckter Frontstütz (Notiz: Planche Lean) · Winkelstütz · Face Pulls 
+ · Außenrotation · Liegestütz plus
+END:VEVENT
+BEGIN:VEVENT
+UID:p1-w2-fr-ukb@garmin-trainingsplan-beispiel
+DTSTAMP:20300101T000000Z
+DTSTART;TZID=Europe/Berlin:20300118T170000
+DTEND;TZID=Europe/Berlin:20300118T175500
+SUMMARY:P1 W2 Unterkörper B | RIR 1-2 | 55 min
+DESCRIPTION:BEISPIEL – nicht für dich angepasst. Erstelle deinen eigenen
+  Plan\, am besten mit Trainer oder Arzt.\nAufwärmen ca. 12–13 min:\n- S
+ pringseil locker 2 min\, Schattenboxen 30 s (Arme nicht durchstrecken)\n- 
+ Hüftkreisen je Richtung 10\n- 90/90-Wechsel 8 je Seite\n- 10 Kniebeugen\n
+ - Einbeinstand 2 × 30 s je Seite\n- 1 leichter Satz der ersten Übung ohn
+ e Zusatzlast\, direkt vor Übung A (nach Athletik-Block und Springseil)\, 
+ danach deren Satzpause\n\nHauptteil:\nA) Kniebeuge einbeinig/kniedominant 
+ – 3 × 8–12: Spanish Squat am Band oder Box-Pistol mit Halt an den Rin
+ gen\, Box tiefer wenn leicht | RIR 1–2 | Pause 2 min\nB) Bulgarian Split
+  Squat mit 2 s Pause unten – 3 × 8–12 je Seite | RIR 1–2 | Pause 2 
+ min\nC) Einbeiniges Hüftheben\, Schultern auf der Bank – 3 × 10–15 j
+ e Seite\; bei 3 × 15 Kurzhantel auf die Hüfte | RIR 1–2 | Pause 90 s\n
+ D) Wadenheben einbeinig – 3 × 12–20 | RIR 2 | Pause 60 s\nF) Ab-Rolle
+ r vom Knie – 3 × 6–10\, Reichweite steigern | RIR 2 | Pause 90 s\n   
+ Rippen unten\, kein Hohlkreuz\n\nKeine Arm-Zug- oder Stützlast außer dem
+  Ab-Roller.\n\nCool-Down 5 min: Hüftbeuger 2 × 45 s je Seite\, Vorbeuge 
+ 2 × 45 s\, Knie-zur-Wand 2 × 10 je Seite\n\nGarmin: Box-Step-Kniebeuge 
+ · Bulgarische Split-Kniebeuge mit Kurzhanteln · Einbeiniges Beckenheben 
+ mit Zusatzgewicht · Einbeiniges stehendes Wadenheben
+END:VEVENT
+BEGIN:VEVENT
+UID:p1-w2-sa-hs@garmin-trainingsplan-beispiel
+DTSTAMP:20300101T000000Z
+DTSTART;TZID=Europe/Berlin:20300119T090000
+DTEND;TZID=Europe/Berlin:20300119T091500
+SUMMARY:P1 W2 Skill Handstand + L-Sit | 15 min
+DESCRIPTION:BEISPIEL – nicht für dich angepasst. Erstelle deinen eigenen
+  Plan\, am besten mit Trainer oder Arzt.\nStufe: H1/H2\n\nAufwärmen 3 min
+ : Handgelenksroutine\n\nBlock 10 min:\n1) Chest-to-Wall 3 × 45 s\, Schult
+ ern hoch\, Rippen zu | Pause 60 s\n2) Ausstieg seitlich – 3 Versuche\n3)
+  Toe-Pulls (Rücken zur Wand): Zehen lösen\, Balance über Finger und Han
+ dballen – 5 Versuche\n\nProtokoll: Median aus den Versuchen notieren\, n
+ icht den Bestwert.\nSTOPP-Regel: Zwei Versuche in Folge schlechter als der
+  Median → Schluss.\nSchmerz > 3/10: 48–72 h nur Linienhalten an der Wa
+ nd.\n\nDanach L-Sit: 3 kurze Sätze à 8–10 s auf Parallettes.
+END:VEVENT
+BEGIN:VEVENT
+UID:p1-w2-sa-vin@garmin-trainingsplan-beispiel
+DTSTAMP:20300101T000000Z
+DTSTART;TZID=Europe/Berlin:20300119T100000
+DTEND;TZID=Europe/Berlin:20300119T110000
+SUMMARY:P1 W2 Vinyasa + Armbalancen | 60 min
+DESCRIPTION:BEISPIEL – nicht für dich angepasst. Erstelle deinen eigenen
+  Plan\, am besten mit Trainer oder Arzt.\nDown Dog: Vinyasa 45–60 min.\n
+ Höchstens 5 Chaturangas\, danach Brett halten und über die Knie in den H
+ und. Unterarme senkrecht über den Handgelenken\, nie tiefer als 90°. Cha
+ turangas zählen als Druckvolumen.\n\nDanach 8–10 min Armbalancen\, je 3
+ –5 Versuche:\n- Krähe 3 × 20 s\, Ein- und Ausstieg ohne Hüpfen\n- Kra
+ nich (Arme gestreckt\, Knie hoch in die Achseln) – 3 Versuche\n\nKein Ko
+ pfstand\, kein Schulterstand.
+END:VEVENT
+BEGIN:VEVENT
+UID:p1-w2-sa-ell@garmin-trainingsplan-beispiel
+DTSTAMP:20300101T000000Z
+DTSTART;TZID=Europe/Berlin:20300119T110000
+DTEND;TZID=Europe/Berlin:20300119T111000
+SUMMARY:P1 W2 Reha-Block | 10 min
+DESCRIPTION:BEISPIEL – nicht für dich angepasst. Erstelle deinen eigenen
+  Plan\, am besten mit Trainer oder Arzt.\nReha-Block (ca. 8 min):\n- Face 
+ Pulls mit Band: 2 × 15\n- Außenrotation mit Band: 2 × 12 je Seite\n- Sc
+ hulterblatt-Liegestütz: 2 × 10\n\nSchmerz höchstens 3/10.\n\nGarmin: Fa
+ ce Pulls · Außenrotation · Liegestütz plus
+END:VEVENT
+BEGIN:VEVENT
+UID:p1-w2-sa-card@garmin-trainingsplan-beispiel
+DTSTAMP:20300101T000000Z
+DTSTART;TZID=Europe/Berlin:20300119T160000
+DTEND;TZID=Europe/Berlin:20300119T164500
+SUMMARY:P1 W2 Ausdauer locker | 30–45 min
+DESCRIPTION:BEISPIEL – nicht für dich angepasst. Erstelle deinen eigenen
+  Plan\, am besten mit Trainer oder Arzt.\nLockere Ausdauer\, Rad oder züg
+ iges Gehen. Puls 110–125\, ganze Sätze sprechen geht.\nNach Lust: Fäll
+ t sie aus\, ist das in Ordnung.\n\nGarmin: Radfahren / Gehen
+END:VEVENT
+BEGIN:VEVENT
+UID:p1-w2-so-rest@garmin-trainingsplan-beispiel
+DTSTAMP:20300101T000000Z
+DTSTART;TZID=Europe/Berlin:20300120T100000
+DTEND;TZID=Europe/Berlin:20300120T101500
+SUMMARY:P1 W2 Ruhetag
+DESCRIPTION:BEISPIEL – nicht für dich angepasst. Erstelle deinen eigenen
+  Plan\, am besten mit Trainer oder Arzt.\nRuhetag: kein Stütz\, kein Zug\
+ , kein Training.
+END:VEVENT
+BEGIN:VEVENT
+UID:p1-w2-so-check@garmin-trainingsplan-beispiel
+DTSTAMP:20300101T000000Z
+DTSTART;TZID=Europe/Berlin:20300120T190000
+DTEND;TZID=Europe/Berlin:20300120T191000
+SUMMARY:P1 W2 Wochencheck | 10 min
+DESCRIPTION:BEISPIEL – nicht für dich angepasst. Erstelle deinen eigenen
+  Plan\, am besten mit Trainer oder Arzt.\nWOCHENCHECK (5 Zeilen):\n1) Einh
+ eiten geschafft (4 Kraft\, Handstand-Blöcke\, Ausdauer)?\n2) Schmerz 0–
+ 10\, morgens nach Zugtagen?\n3) Müdigkeit\, Schlaf\, Stimmung: besser\, g
+ leich\, schlechter?\n4) Gewicht: 7-Tage-Mittel und Veränderung zur Vorwoc
+ he\n\nZurücknehmen (eine Stufe\, 3–7 Tage)\, wenn: Müdigkeit zweimal i
+ n Folge stärker\, 3 schlechte Nächte\, Ruhepuls-Wochenmittel +5\, Kraft 
+ fällt in 2 Einheiten\, Beschwerden schlechter\, Gewicht fällt ungewollt 
+ > 0\,5 kg/Woche.
+END:VEVENT
+BEGIN:VEVENT
+UID:p1-w2-so-yin@garmin-trainingsplan-beispiel
+DTSTAMP:20300101T000000Z
+DTSTART;TZID=Europe/Berlin:20300120T200000
+DTEND;TZID=Europe/Berlin:20300120T203000
+SUMMARY:P1 W2 Yin (optional) | 20-40 min
+DESCRIPTION:BEISPIEL – nicht für dich angepasst. Erstelle deinen eigenen
+  Plan\, am besten mit Trainer oder Arzt.\nFreiwillig. Down Dog: Yin 20–4
+ 0 min\, Haltungen 2–4 min.\nFokus Hüfte\, Vorbeuge\, Brustwirbelsäule.
+  Kein Dehnen in den Schmerz.\nAbends\, nicht vor Kraft- oder Handstandarbe
+ it.
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,506 @@
+{
+ "_hinweis": "Beispiel – Tagebuch-Konfiguration mit erfundenen Werten. Kopiere sie in deinen Datenordner und passe sie an.",
+ "_info": "Steuert tagebuch.py (welche Zeilen je Woche) und garmin_tageswerte.py (automatische Felder, Regeln). Beschreibung: docs/tagebuch.md",
+ "tagescheck": [
+  [
+   "Frische morgens",
+   "1-5 (1 = platt, 3 = normal, 5 = sehr frisch)"
+  ],
+  [
+   "Schlaf",
+   "1-5 (1 = schlecht, 5 = sehr gut)"
+  ],
+  [
+   "Stimmung",
+   "1-5 (1 = schlecht, 5 = sehr gut)"
+  ],
+  [
+   "Schmerz morgens",
+   "0-10 (0 = nichts, 10 = stark)"
+  ],
+  [
+   "Protein",
+   "g"
+  ],
+  [
+   "Tagesnotiz",
+   "frei"
+  ]
+ ],
+ "schlaf_feld": "Schlaf",
+ "automatisch": {
+  "gewicht": [
+   "Gewicht",
+   "kg"
+  ],
+  "koerper": [
+   "Körper (Waage)",
+   "KFA · Fett · Muskel · Wasser · Knochen · BMI (automatisch)"
+  ],
+  "ruhepuls": [
+   "Ruhepuls (Garmin)",
+   "Schläge pro Minute"
+  ],
+  "hrv": [
+   "HRV nachts (Garmin)",
+   "ms · Band · Status (automatisch)"
+  ],
+  "schlaf": [
+   "Schlaf (Garmin)",
+   "h:mm · Score 0-100 (automatisch)"
+  ],
+  "weitere": [
+   "Weitere (Garmin)",
+   "Stress · Intensität · Last · Zustand · SpO2 · Fitnessalter (automatisch)"
+  ]
+ },
+ "kfa_ziel": null,
+ "basislinie": {
+  "bis": null,
+  "notiz": "Basislinie, nicht bewertet",
+  "chart": "Basislinie, nicht bewertet"
+ },
+ "regeln": {
+  "gewicht_minus": 0.5,
+  "ruhepuls_plus": 5,
+  "hrv_naechte": 3,
+  "schlaf_naechte": 3,
+  "schlaf_hand_max": 2,
+  "schlaf_score_minus": 10
+ },
+ "quellen": {},
+ "garmin_wochencheck": {
+  "kfa": [
+   "KFA Wochenmittel",
+   "Trend über 4 Wochen",
+   "% (Veränderung zur Vorwoche)"
+  ],
+  "fett": [
+   "Fettmasse Wochenmittel",
+   "sinkt",
+   "kg (Veränderung zur Vorwoche)"
+  ],
+  "muskel": [
+   "Muskelmasse Wochenmittel",
+   "hält oder steigt",
+   "kg (Veränderung zur Vorwoche)"
+  ],
+  "ruhepuls": [
+   "Ruhepuls Wochenmittel",
+   "nicht +5 zum Mittel der 4 Wochen davor",
+   "Schläge pro Minute"
+  ],
+  "hrv": [
+   "HRV Nächte unter Band (in Folge)",
+   "weniger als 3",
+   "Nächte in Folge"
+  ],
+  "schlaf": [
+   "Schlaf Garmin Wochenmittel",
+   "keine 3 schlechten Nächte in Folge",
+   "h:mm · Score"
+  ],
+  "intensitaet": [
+   "Intensitätsminuten Woche",
+   "Summe, hoch zählt doppelt",
+   "min"
+  ],
+  "chart": [
+   "Chart der letzten 4 Wochen",
+   "",
+   "Bild im Ordner Charts"
+  ]
+ },
+ "wochencheck_reihenfolge": [
+  "Krafteinheiten geschafft",
+  "Handstand-Blöcke geschafft",
+  "Ausdauer-Einheiten geschafft",
+  "Schmerz morgens nach Zugtagen",
+  "Müdigkeit zur Vorwoche",
+  "Protein: Tage",
+  "Zurücknehmen nötig",
+  "Was lief gut",
+  "Was war schwierig",
+  "Fragen"
+ ],
+ "kraft_praefixe": [
+  "Oberkörper",
+  "Unterkörper",
+  "DELOAD"
+ ],
+ "masse": {
+  "felder": [
+   "Taille",
+   "Hüfte",
+   "Brust",
+   "Oberarm",
+   "Oberschenkel"
+  ],
+  "soll": "3 Messungen, Mittelwert",
+  "einheit": "cm",
+  "foto": [
+   "Fotos vorn, seitlich, hinten",
+   "morgens, gleiche Stelle und Licht",
+   "ja / nein"
+  ]
+ },
+ "ruhetag": [
+  "Ruhetag",
+  "kein Stütz, kein Zug, kein Training"
+ ],
+ "training_soll": [
+  {
+   "enthaelt": "Reha-Block",
+   "soll": "Garmin-Workout, direkt nach Oberkörper",
+   "soll_wochentag": {
+    "5": "Garmin-Workout, allein"
+   }
+  },
+  {
+   "enthaelt": "Yin Cool Down",
+   "soll": "Garmin-Kalender, nach Kraft",
+   "soll_nicht_in_garmin": "Yoga-App, nach Kraft"
+  },
+  {
+   "enthaelt": "Oberkörper",
+   "soll": "laut Kalender, ohne Reha-Block (eigene Zeile)"
+  }
+ ],
+ "training_soll_standard": {
+  "nicht_in_garmin_yoga": "Yoga-App (nicht in Garmin)",
+  "nicht_in_garmin": "laut Plan (nicht in Garmin)",
+  "sonst": "laut Kalender"
+ },
+ "phasen": {
+  "1": {
+   "masse_wochen": [
+    2,
+    4,
+    8,
+    12,
+    13
+   ],
+   "tageszeilen": [
+    {
+     "woche": 2,
+     "tag": 0,
+     "bereich": "Test",
+     "feld": "Standortbestimmung Klimmzug",
+     "soll": "1 Satz, 1 Wdh. Reserve",
+     "einheit": "Wiederholungen"
+    },
+    {
+     "woche": 2,
+     "tag": 0,
+     "bereich": "Test",
+     "feld": "Standortbestimmung Ring-Dip",
+     "soll": "1 Satz, 1 Wdh. Reserve",
+     "einheit": "Wiederholungen"
+    },
+    {
+     "woche": 2,
+     "tag": 3,
+     "bereich": "Test",
+     "feld": "Standortbestimmung L-Sit",
+     "soll": "1 Versuch auf Zeit",
+     "einheit": "s"
+    }
+   ],
+   "workout_zeilen": [
+    {
+     "woche": null,
+     "muster": {
+      "REFERENZ-TEST": [
+       [
+        "Referenz Rad Strecke",
+        "30 min bei festem Puls, immer dieselbe Strecke, Trainer gleich eingestellt",
+        "km"
+       ],
+       [
+        "Referenz Rad Zeit",
+        "30 min (Abweichung in die Notiz)",
+        "min"
+       ],
+       [
+        "Referenz Rad Ø Watt",
+        "Vergleich mit der letzten Referenz",
+        "W"
+       ],
+       [
+        "Referenz Rad Ø Puls",
+        "fester Bereich laut Plan",
+        "Schläge pro Minute"
+       ]
+      ]
+     }
+    },
+    {
+     "woche": 13,
+     "muster": {
+      "TEST Zug": [
+       [
+        "TEST Klimmzug Maximum",
+        "strikt, Kinn über Stange, ohne Schwung",
+        "Wiederholungen"
+       ],
+       [
+        "TEST L-Sit Maximum",
+        "Parallettes, 1 Versuch auf Zeit",
+        "s"
+       ]
+      ],
+      "TEST Druck": [
+       [
+        "TEST Ring-Dip Maximum",
+        "saubere Tiefe",
+        "Wiederholungen"
+       ],
+       [
+        "TEST Planche Lean Haltezeit",
+        "an der Markierung",
+        "s"
+       ]
+      ],
+      "TEST Handstand": [
+       [
+        "TEST Wand-Balance Median",
+        "10 Versuche, Median",
+        "s"
+       ]
+      ]
+     }
+    }
+   ],
+   "wochencheck": [
+    {
+     "feld": "Krafteinheiten geschafft",
+     "soll": "4",
+     "einheit": "Anzahl",
+     "soll_woche": {
+      "6": "4, leichter (Deload)"
+     }
+    },
+    {
+     "feld": "Handstand-Blöcke geschafft",
+     "soll": "3",
+     "einheit": "Anzahl"
+    },
+    {
+     "feld": "Ausdauer-Einheiten geschafft",
+     "soll": "2",
+     "einheit": "Anzahl"
+    },
+    {
+     "feld": "Schmerz morgens nach Zugtagen",
+     "soll": "Ausgangsniveau",
+     "einheit": "0-10"
+    },
+    {
+     "feld": "Müdigkeit zur Vorwoche",
+     "soll": "nicht stärker",
+     "einheit": "besser / gleich / schlechter"
+    },
+    {
+     "feld": "Gewicht 7-Tage-Mittel",
+     "einheit": "kg",
+     "stufen": [
+      {
+       "ab": null,
+       "soll": "stabil"
+      }
+     ]
+    },
+    {
+     "feld": "Gewicht Veränderung zur Vorwoche",
+     "einheit": "kg",
+     "stufen": [
+      {
+       "ab": null,
+       "soll": "stabil"
+      }
+     ]
+    },
+    {
+     "garmin_wochencheck": true
+    },
+    {
+     "feld": "Protein: Tage mit Ziel erreicht",
+     "soll": "mindestens 5 von 7",
+     "einheit": "Anzahl Tage"
+    },
+    {
+     "feld": "Zurücknehmen nötig",
+     "soll": "nein",
+     "einheit": "ja / nein (ja = eine Stufe zurück, 3–7 Tage)"
+    },
+    {
+     "feld": "Was lief gut",
+     "soll": "",
+     "einheit": "frei"
+    },
+    {
+     "feld": "Was war schwierig",
+     "soll": "",
+     "einheit": "frei"
+    },
+    {
+     "feld": "Fragen",
+     "soll": "",
+     "einheit": "frei"
+    }
+   ]
+  },
+  "2": {
+   "masse_wochen": [
+    4,
+    8,
+    12,
+    13
+   ],
+   "tageszeilen": [],
+   "workout_zeilen": [
+    {
+     "woche": null,
+     "muster": {
+      "REFERENZ-TEST": [
+       [
+        "Referenz Rad Strecke",
+        "30 min bei festem Puls, immer dieselbe Strecke, Trainer gleich eingestellt",
+        "km"
+       ],
+       [
+        "Referenz Rad Zeit",
+        "30 min (Abweichung in die Notiz)",
+        "min"
+       ],
+       [
+        "Referenz Rad Ø Watt",
+        "Vergleich mit der letzten Referenz",
+        "W"
+       ],
+       [
+        "Referenz Rad Ø Puls",
+        "fester Bereich laut Plan",
+        "Schläge pro Minute"
+       ]
+      ]
+     }
+    },
+    {
+     "woche": 13,
+     "muster": {
+      "TEST Zug": [
+       [
+        "TEST Klimmzug Maximum",
+        "strikt, Kinn über Stange, ohne Schwung",
+        "Wiederholungen"
+       ],
+       [
+        "TEST L-Sit Maximum",
+        "Parallettes, 1 Versuch auf Zeit",
+        "s"
+       ]
+      ],
+      "TEST Druck": [
+       [
+        "TEST Ring-Dip Maximum",
+        "saubere Tiefe",
+        "Wiederholungen"
+       ],
+       [
+        "TEST Planche Lean Haltezeit",
+        "an der Markierung",
+        "s"
+       ]
+      ],
+      "TEST Handstand": [
+       [
+        "TEST Wand-Balance Median",
+        "10 Versuche, Median",
+        "s"
+       ]
+      ]
+     }
+    }
+   ],
+   "wochencheck": [
+    {
+     "feld": "Krafteinheiten geschafft",
+     "soll": "4",
+     "einheit": "Anzahl",
+     "soll_woche": {
+      "6": "4, leichter (Deload)"
+     }
+    },
+    {
+     "feld": "Handstand-Blöcke geschafft",
+     "soll": "3",
+     "einheit": "Anzahl"
+    },
+    {
+     "feld": "Ausdauer-Einheiten geschafft",
+     "soll": "2",
+     "einheit": "Anzahl"
+    },
+    {
+     "feld": "Schmerz morgens nach Zugtagen",
+     "soll": "Ausgangsniveau",
+     "einheit": "0-10"
+    },
+    {
+     "feld": "Müdigkeit zur Vorwoche",
+     "soll": "nicht stärker",
+     "einheit": "besser / gleich / schlechter"
+    },
+    {
+     "feld": "Gewicht 7-Tage-Mittel",
+     "einheit": "kg",
+     "stufen": [
+      {
+       "ab": null,
+       "soll": "stabil"
+      }
+     ]
+    },
+    {
+     "feld": "Gewicht Veränderung zur Vorwoche",
+     "einheit": "kg",
+     "stufen": [
+      {
+       "ab": null,
+       "soll": "stabil"
+      }
+     ]
+    },
+    {
+     "garmin_wochencheck": true
+    },
+    {
+     "feld": "Protein: Tage mit Ziel erreicht",
+     "soll": "mindestens 5 von 7",
+     "einheit": "Anzahl Tage"
+    },
+    {
+     "feld": "Zurücknehmen nötig",
+     "soll": "nein",
+     "einheit": "ja / nein (ja = eine Stufe zurück, 3–7 Tage)"
+    },
+    {
+     "feld": "Was lief gut",
+     "soll": "",
+     "einheit": "frei"
+    },
+    {
+     "feld": "Was war schwierig",
+     "soll": "",
+     "einheit": "frei"
+    },
+    {
+     "feld": "Fragen",
+     "soll": "",
+     "einheit": "frei"
+    }
+   ]
+  }
+ }
+}
