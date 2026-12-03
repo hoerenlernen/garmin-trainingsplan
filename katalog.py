@@ -210,7 +210,7 @@ def main():
     pfade.hinweis()
     idx = Index()
     for e in idx.finde(" ".join(sys.argv[1:]), 15):
-        print(f"{e.anzeige():45} {e.schluessel:45} {muskeln_text(e.muskeln['primaer'])}")
+        print(f"{e.anzeige():45} {e.katalog:9}  {e.schluessel:45} {muskeln_text(e.muskeln['primaer'])}")
 
 
 if __name__ == "__main__":
