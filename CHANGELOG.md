@@ -1,5 +1,19 @@
 # Änderungen
 
+## 1.1.0
+
+- **Assistent** (`assistent.py`): Plan im Terminal zusammenstellen, Übungssuche über Garmins deutsche Namen,
+  Prüfung jeder Eingabe, Vorschau, danach Erzeugen, Trockenlauf oder Upload. Optional `questionary`.
+- **Kurzplan** (`kurzplan.py`, `docs/kurzplan.md`): Plan als Textdatei, eine Zeile je Übung, deutsch oder englisch,
+  Progression (+kg/+Wdh/+s/+Satz, bis) und Deload (-%, Sätze -N), Vorschau mit Muskelgruppen je Woche.
+  Eigener Namensraum `K<N> W<W>` mit hartem Abbruch, wenn Namen einem anderen Plan gehören.
+- **Übungsnamen und Muskelgruppen** (`katalog.py`): `kataloge_laden.py` lädt Garmins deutsche und englische
+  Übungsnamen; `garmin_upload.py --suche` findet auch darüber.
+- `garmin_upload.py`: Prüfen, Vorbereiten, Trockenlauf und Hochladen als Funktionen (Verhalten unverändert);
+  `erstellt.json` vermerkt bei Kurzplänen die Herkunft (`quelle`). Plan-Dateien kennen `_quelle`.
+- `tagebuch.py --phase K<N>` für Kurzpläne.
+- `werkzeuge/pre-push`: Datenschutz-Prüfung der ganzen History vor jedem Push.
+
 ## 1.0.1
 
 - Doku: erster eigener Plan, Fehlerbehebung (de/en), Grenzen (en), Weitere Uhren (en, mit Schrittfolge),

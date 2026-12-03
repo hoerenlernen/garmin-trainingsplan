@@ -3,10 +3,12 @@
 *[English version](README.en.md)*
 
 Trainings am Mac oder PC schreiben und ohne Klickerei auf die Uhr bringen.
-Du beschreibst deinen Plan als Kalender (ICS) oder direkt als JSON. Die Skripte machen daraus strukturierte
-Workouts in Garmin Connect, tragen sie in den Garmin-Kalender ein, und die Uhr holt sie sich beim Synchronisieren.
+Du stellst deinen Plan im Assistenten zusammen, schreibst ihn als kurze Textdatei, als Kalender (ICS) oder direkt
+als JSON. Die Skripte machen daraus strukturierte Workouts in Garmin Connect, tragen sie in den Garmin-Kalender ein,
+und die Uhr holt sie sich beim Synchronisieren.
 
 ```
+Assistent / Kurzplan ──kurzplan.py──┐
 Plan als ICS  ──ics_zu_wochen.py──▶  Plan-JSON je Woche  ──garmin_upload.py──▶  Garmin Connect + Kalender  ──▶  Uhr
                                             │
                                             └──tagebuch.py──▶  Trainingstagebuch (CSV)  ◀──garmin_tageswerte.py── Nachtwerte, Waage
@@ -21,6 +23,10 @@ eigenen Plan, am besten mit einem Trainer, einer Physiotherapeutin oder deinem A
 
 ## Was es kann
 
+- **Plan eintippen** (`assistent.py`, `kurzplan.py`): Der Assistent fragt Tage, Wochen und Übungen ab und sucht die
+  Übung über Garmins deutsche Namen („kniebeuge“ → Goblet-Kniebeuge …). Ergebnis ist ein Kurzplan, eine Zeile je
+  Übung wie `Goblet-Kniebeuge 3x10 @16kg P90 | +2,5kg/Woche`, mit Progression, Deload und einer Vorschau der
+  Muskelgruppen je Woche. Daraus entstehen die Wochen-Dateien, die `garmin_upload.py` hochlädt.
 - **Workouts hochladen** (`garmin_upload.py`): Kraft mit Sätzen, Wiederholungen, Pyramiden, Haltezeiten, Stoppuhr-Versuchen,
   Seiten (rechts/links), Gewicht je Satz. Dazu Yoga, Cardio und Rad mit Puls-Ziel je Schritt.
   Erneutes Hochladen aktualisiert statt Dubletten anzulegen. Termine werden Tag für Tag in der Reihenfolge der Datei
@@ -48,11 +54,13 @@ pip install -r requirements.txt
 # Ausprobieren ohne Konto und ohne eigene Daten (Beispielmodus, schreibt nur ins Temp-Verzeichnis)
 python3 ics_zu_wochen.py beispiel/phase1_beispiel.ics --ueberschreiben   # → <tmp>/garmin-trainingsplan-beispiel/plaene/
 python3 garmin_upload.py beispiel/plan_beispiel.json --trocken            # offline, ohne Login
+python3 kurzplan.py beispiel/kurzplan_beispiel.plan.txt --vorschau  # Kurzplan: Werte je Woche, Muskelgruppen
 python3 -m unittest discover -s tests
 
 # Eigene Daten
 cp einstellungen.beispiel.json einstellungen.json     # Pfade anpassen (Datenordner außerhalb des Repos)
-python3 kataloge_laden.py                             # Garmins Übungskataloge, Pflicht vor dem ersten --trocken
+python3 kataloge_laden.py                             # Garmins Übungskataloge und -namen, Pflicht vor dem ersten --trocken
+python3 assistent.py                                  # Plan zusammenstellen (oder mein_plan.json von Hand)
 python3 garmin_upload.py mein_plan.json --trocken     # prüfen
 python3 garmin_upload.py mein_plan.json --planen      # hochladen + in den Kalender (fragt beim ersten Mal nach Login und MFA)
 ```
@@ -67,7 +75,8 @@ Ausführlich: [docs/einrichtung.md](docs/einrichtung.md).
 
 | Dokument | Inhalt |
 | --- | --- |
-| [docs/erster-plan.md](docs/erster-plan.md) | Erster eigener Plan von Hand, ohne ICS |
+| [docs/kurzplan.md](docs/kurzplan.md) ([English](docs/kurzplan.en.md)) | Assistent und Kurzplan: Schreibweise, Progression, Deload, Muskelgruppen |
+| [docs/erster-plan.md](docs/erster-plan.md) | Erster eigener Plan von Hand als JSON, ohne ICS |
 | [docs/einrichtung.md](docs/einrichtung.md) | Installation, Einstellungen, Datenordner, Login/MFA, täglicher Lauf (macOS/Linux) |
 | [docs/plan-format.md](docs/plan-format.md) ([English](docs/plan-format.en.md)) | Das Plan-JSON: die Schnittstelle zwischen Plan und Uhr |
 | [docs/ics-format.md](docs/ics-format.md) | Wie die ICS aussehen muss, `uebungen.json`, Regeln und Bedingungen des Konverters |

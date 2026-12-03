@@ -36,6 +36,10 @@ Messages from the scripts are in German. The German text is quoted so you can se
 | `Plan-Datei fehlerhaft` ("plan file invalid") | List of field errors, e.g. `reps` and `hold` together, pyramid length ≠ `sets`, `"warmup": "standard"` without `aufwaermen.json`, `puls` not two integers 40–220. |
 | `Nichts gefunden für '…'` | `--suche` found nothing. Example mode only has a tiny catalog excerpt. |
 | `uebungen.json fehlt` / `tagebuch.json fehlt` | Copy the template from `beispiel/` into your data folder and adapt it. |
+| `'…' ist mehrdeutig` (short plan, "ambiguous") | Several Garmin exercises match. Be more specific or add `[CAT/NAME]`. |
+| `… nicht im Katalog – wird reiner Textschritt` | No match: plain text step without Garmin exercise and muscle groups. Search with `python3 katalog.py TERM`. |
+| `Abbruch, nichts geschrieben: … stammt aus …` / `… gibt es schon in Garmin` | Another short plan uses the same plan number. Choose a different `Plan:` in the header. |
+| `Zeile N: …` (short plan, "line N") | The line does not match the syntax in [kurzplan.en.md](kurzplan.en.md). |
 | `Termin-Art unbekannt` | The converter does not know this event name: add an entry to `termine` in `uebungen.json`. |
 | `… Meldungen (diese Workouts fehlen)` | The converter did not understand some lines; those workouts are missing from the output. |
 | `… Dateien gibt es schon …` | Output files exist; use `--ueberschreiben` (overwrite). |

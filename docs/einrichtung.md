@@ -10,6 +10,7 @@ cd garmin-trainingsplan
 python3 -m venv .venv
 . .venv/bin/activate              # Windows: .venv\Scripts\activate
 pip install -r requirements.txt   # garminconnect, matplotlib (Wochen-Chart von garmin_tageswerte.py)
+pip install questionary           # optional: Vorschläge beim Tippen im Assistenten
 python3 -m unittest discover -s tests
 ```
 
@@ -64,6 +65,7 @@ Lege deine Daten **außerhalb** des Repos ab. Was im Datenordner liegen muss, h�
 | Du willst … | Pflicht im Datenordner bzw. Katalog-Ordner |
 | --- | --- |
 | Plan-Dateien von Hand schreiben und hochladen | Kataloge (Schritt 4); `aufwaermen.json` nur, wenn ein Workout `"warmup": "standard"` nutzt |
+| Pläne mit Assistent oder Kurzplan | Kataloge; `aufwaermen.json` nur bei `Aufwärmen: standard` |
 | Pläne aus einer ICS erzeugen | dazu `uebungen.json` (Vorlage `beispiel/uebungen.json`), meist auch `aufwaermen.json` |
 | Tagebücher anlegen oder Nachtwerte holen | dazu `tagebuch.json` (Vorlage `beispiel/tagebuch.json`) |
 
@@ -78,7 +80,9 @@ python3 kataloge_laden.py --ziel ORDNER   # woandershin (im Beispielmodus Pflich
 ```
 
 Lädt `Exercises.json`, `Yoga.json`, `Mobility.json` und `Pilates.json` von `connect.garmin.com/web-data/exercises/`
-(öffentlich, ohne Anmeldung). **Pflicht vor dem ersten `--trocken` mit eigenen Daten:** `garmin_upload.py` prüft
+und Garmins Übungsnamen auf Deutsch und Englisch (`exercise_types_de.properties`, `exercise_types.properties` von
+`connect.garmin.com/web-translations/exercise_types/`), alles öffentlich und ohne Anmeldung. Mit den Namen sucht der
+Assistent auf Deutsch; die Kataloge liefern die Muskelgruppen für die Vorschau. **Pflicht vor dem ersten `--trocken` mit eigenen Daten:** `garmin_upload.py` prüft
 jeden Übungsschlüssel (`KATEGORIE/NAME`) gegen `Exercises.json` (bei `"sport": "yoga"` gegen `Yoga.json`) und bricht
 sonst mit „Katalog fehlt“ ab. `python3 garmin_upload.py --suche SQUAT` durchsucht alle vier Kataloge. Schlüssel aus
 Mobility und Pilates werden zwar gefunden, im Plan aber nicht angenommen.

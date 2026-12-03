@@ -1,0 +1,8 @@
+#!/bin/sh
+# pre-push-Hook: Arbeitsstand und ganze History gegen die eigene Sperrliste prüfen, bevor etwas veröffentlicht wird
+# (Einrichtung: werkzeuge/privat_pruefen.py, Kopf). Ohne git config privat.sperrliste passiert nichts.
+liste=$(git config --get privat.sperrliste) || exit 0
+ausnahmen=$(git config --get privat.ausnahmen)
+set -- "$liste" --historie
+[ -n "$ausnahmen" ] && set -- "$@" --ausnahmen "$ausnahmen"
+exec python3 "$(git rev-parse --show-toplevel)/werkzeuge/privat_pruefen.py" "$@"

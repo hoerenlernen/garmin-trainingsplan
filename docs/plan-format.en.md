@@ -8,7 +8,8 @@ A plan file describes the workouts of one week (or any period). It is the **inte
 - `tagebuch.py` builds the diary from it.
 
 An uploader for another platform reads the same files (see [weitere-uhren.md](weitere-uhren.md); the field table there
-is bilingual). You can also write plan files by hand. Full example: [beispiel/plan_beispiel.json](../beispiel/plan_beispiel.json).
+is bilingual). You can also write plan files by hand, or more comfortably with the assistant / as a short plan
+([kurzplan.en.md](kurzplan.en.md)). Full example: [beispiel/plan_beispiel.json](../beispiel/plan_beispiel.json).
 
 Field names and some values are German. They are explained below.
 
@@ -52,6 +53,7 @@ Field names and some values are German. They are explained below.
 | `zeitraum` ("period") | `[from, to]`. `garmin_upload.py --planen` only touches calendar entries inside this period. Default: first to last date in the file |
 | `seitenpause` ("side rest") | seconds of rest between the sides of a block with `sides` (per block: `side_rest`) |
 | `_info`, `_hinweis` | free text, ignored |
+| `_quelle` ("source") | short-plan file the plan was generated from (overwrite protection, [kurzplan.en.md](kurzplan.en.md)) |
 
 ## Workout
 
@@ -102,4 +104,5 @@ that text. Order in the workout: warm-up → blocks with `vor_hauptteil` → war
 - End condition: reps, time or lap button.
 - Heart-rate target as Garmin target type "heart rate" with a custom range (no zone).
 - Calendar entries are created day by day in file order. Garmin shows a day's entries in scheduling order.
-- `erstellt.json` (in the data folder) stores ID, calendar entries and a content hash per workout. Do not edit it by hand.
+- `erstellt.json` (in the data folder) stores ID, calendar entries and a content hash per workout, for short plans
+  also the origin (`quelle`). Do not edit it by hand.

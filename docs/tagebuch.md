@@ -23,7 +23,9 @@ automatischen Werte. Ein Filter auf „Tagescheck“ oder „Wochencheck“ zeig
 python3 tagebuch.py --phase 1 1 2 3 4
 ```
 
-Liest `p<Phase>_w<Woche>.json` aus dem Datenordner (oder `--plaene`) und legt die Datei an. Eine vorhandene Datei
+Liest `p<Phase>_w<Woche>.json` aus dem Datenordner (oder `--plaene`) und legt die Datei an. Für einen Kurzplan
+`--phase K1`: liest `k1_w<Woche>.json` und schreibt `…_k1-woche<n>.csv`; `phasen` → `"K1"` ist dann optional.
+Laufen in einer Kalenderwoche ein P- und ein K-Tagebuch, trägt `garmin_tageswerte.py` die Nachtwerte in beide ein. Eine vorhandene Datei
 überschreibt es nie. Workouts ohne `date` kommen nicht ins Tagebuch. Was hineinkommt, steht in **`tagebuch.json`**
 im Datenordner (Vorlage: [beispiel/tagebuch.json](../beispiel/tagebuch.json)). Mit eigenen Einstellungen ist die
 Datei Pflicht, auch für `garmin_tageswerte.py`; nur im Beispielmodus wird die Vorlage genommen.

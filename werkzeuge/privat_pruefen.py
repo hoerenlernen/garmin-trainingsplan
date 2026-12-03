@@ -17,6 +17,8 @@ pre-commit-Hook (einmal je Klon, Pfad zur eigenen Sperrliste):
   git config privat.sperrliste /pfad/sperrliste.txt
   git config privat.ausnahmen /pfad/ausnahmen.txt        # optional
   cp werkzeuge/pre-commit .git/hooks/pre-commit && chmod +x .git/hooks/pre-commit
+pre-push-Hook (prüft vor jedem Push zusätzlich die ganze History):
+  cp werkzeuge/pre-push .git/hooks/pre-push && chmod +x .git/hooks/pre-push
 """
 import argparse, fnmatch, re, subprocess, sys
 from pathlib import Path

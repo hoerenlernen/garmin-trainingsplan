@@ -38,7 +38,8 @@ comments in new files are fine. Glossary:
   personal values. `.gitignore` covers the usual files, but check `git status` before committing.
 - Changes to `beispiel/` must stay neutral, invented example data.
 - Optional: `werkzeuge/privat_pruefen.py` scans staged files (or the whole history) against your own blocklist,
-  also as a pre-commit hook. Instructions are at the top of the file.
+  as a pre-commit hook (`werkzeuge/pre-commit`) and before every push (`werkzeuge/pre-push`, whole history).
+  Instructions are at the top of the file.
 
 ---
 
@@ -51,5 +52,5 @@ Issues und Pull Requests sind willkommen, auf Deutsch oder Englisch, besonders U
 2. Plan-Format abwärtskompatibel halten; ein Bruch braucht einen Eintrag in `CHANGELOG.md`.
 3. `python3 -m unittest discover -s tests` muss durchlaufen (offline, Beispielmodus).
 4. Doku nachziehen; Plan-Format und Weitere-Uhren gibt es deutsch und englisch.
-5. **Keine persönlichen Daten** committen (Einstellungen, Pläne, Tagebücher, Tokens, Gesundheitswerte). Optional
-   `werkzeuge/privat_pruefen.py` als pre-commit-Hook mit eigener Sperrliste.
+5. **Keine persönlichen Daten** committen (Einstellungen, Pläne, Kurzpläne, Tagebücher, Tokens, Gesundheitswerte).
+   Optional `werkzeuge/privat_pruefen.py` mit eigener Sperrliste als pre-commit- und pre-push-Hook.

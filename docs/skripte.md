@@ -18,6 +18,16 @@ python3 tagebuch.py --phase 1 1
 python3 handstand_auswertung.py --tagebuch
 ```
 
+## assistent.py und kurzplan.py: Plan eintippen
+
+```sh
+python3 assistent.py [--laden DATEI] [--englisch] [--beispiel]
+python3 kurzplan.py DATEI.plan.txt [--vorschau] [--trocken | --planen] [--ziel ORDNER] [--ueberschreiben] [--eintragen] [--wochen 1,2]
+python3 katalog.py kniebeuge             # Übungssuche über Garmins Namen, mit Muskelgruppen
+```
+
+Siehe [kurzplan.md](kurzplan.md).
+
 ## garmin_upload.py: Plan-Datei → Garmin Connect
 
 ```sh
@@ -26,7 +36,7 @@ python3 garmin_upload.py PLAN.json                    # Workouts anlegen bzw. ak
 python3 garmin_upload.py PLAN.json --planen           # dazu Kalendertermine
 python3 garmin_upload.py PLAN.json --planen --neu-planen   # alle Termine der Datei neu setzen (--neu-planen nur mit --planen)
 python3 garmin_upload.py PLAN.json --nur "Oberkörper A"    # nur Workouts mit diesem Text im Namen
-python3 garmin_upload.py --suche PULL_UP              # Übungskataloge durchsuchen
+python3 garmin_upload.py --suche PULL_UP              # Übungskataloge durchsuchen (auch über deutsche Namen: --suche kniebeuge)
 python3 garmin_upload.py --aufraeumen p1_w*[0-9].json --trocken   # verwaiste Workouts zeigen, dann ohne --trocken löschen
 python3 garmin_upload.py --loeschen                   # ALLES löschen, was in erstellt.json steht (ohne Trockenlauf, Vorsicht)
 ```
@@ -65,6 +75,7 @@ Werten. Fehlercode 1 bei Abweichungen. Nützlich nach Änderungen an `uebungen.j
 ```sh
 python3 tagebuch.py --phase 1 1 2 3      # Phase 1, Wochen 1–3
 python3 tagebuch.py --phase 2 1 --ziel /tmp/test --plaene /tmp/p2
+python3 tagebuch.py --phase K1 1 2       # Kurzplan 1 (k1_w*.json)
 ```
 
 Siehe [tagebuch.md](tagebuch.md).
@@ -106,7 +117,8 @@ gefunden, Aufwärmschritte zählen nicht.
 
 ## kataloge_laden.py
 
-Lädt Garmins Übungskataloge, siehe [einrichtung.md](einrichtung.md#4-garmins-übungskataloge).
+Lädt Garmins Übungskataloge und die deutschen und englischen Übungsnamen, siehe
+[einrichtung.md](einrichtung.md#4-garmins-übungskataloge).
 
 ## werkzeuge/privat_pruefen.py
 

@@ -34,6 +34,10 @@
 | `Plan-Datei fehlerhaft: …` | Liste der Feldfehler (z. B. `reps` und `hold` zugleich, Pyramide passt nicht zu `sets`, `warmup 'standard'` ohne `aufwaermen.json`, Puls nicht `[unten, oben]` als ganze Zahlen 40–220). |
 | `Nichts gefunden für '…'` | `--suche` ohne Treffer. Im Beispielmodus gibt es nur einen kleinen Katalogauszug. |
 | `uebungen.json fehlt` / `tagebuch.json fehlt` | Vorlage aus `beispiel/` in den Datenordner kopieren und anpassen. |
+| `'…' ist mehrdeutig: …` (Kurzplan) | Mehrere Garmin-Übungen passen. Genauer schreiben (Vorschlag übernehmen) oder `[KAT/NAME]` angeben. |
+| `… nicht im Katalog – wird reiner Textschritt` | Kein Treffer: Der Schritt kommt ohne Garmin-Übung und ohne Muskelgruppen auf die Uhr. `python3 katalog.py BEGRIFF` sucht. |
+| `Abbruch, nichts geschrieben: … stammt aus …` / `… gibt es schon in Garmin` | Ein anderer Kurzplan nutzt dieselbe Plan-Nummer. Im Kopf eine andere `Phase:` wählen. |
+| `Zeile N: …` (Kurzplan) | Die Zeile passt nicht zur Schreibweise in [kurzplan.md](kurzplan.md). |
 | `Termin-Art unbekannt (uebungen.json 'termine')` | Der Konverter kennt den Termin-Namen nicht: Eintrag in `termine` ergänzen ([ics-format.md](ics-format.md)). |
 | `… Meldungen (diese Workouts fehlen)` | Der Konverter hat Zeilen nicht verstanden; diese Workouts fehlen in der Ausgabe. Zeilen anpassen oder `uebungen.json` ergänzen. |
 | `… Dateien gibt es schon …, nicht überschrieben` | Mit `--ueberschreiben` ersetzen. |

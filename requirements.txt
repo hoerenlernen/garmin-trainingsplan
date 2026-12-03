@@ -1,3 +1,4 @@
 # Python 3.12 oder neuer (garminconnect 0.3.20 verlangt 3.12, matplotlib 3.11 verlangt 3.11)
 garminconnect==0.3.20   # inoffizielle Garmin-Connect-Schnittstelle (Login, Workouts, Kalender, Tageswerte)
 matplotlib==3.11.2      # nur garmin_tageswerte.py (Wochen-Chart)
+# optional für assistent.py (Vorschläge beim Tippen):  pip install questionary

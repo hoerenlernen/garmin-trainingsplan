@@ -5,7 +5,8 @@
 Eine Plan-Datei beschreibt die Workouts einer Woche (oder eines beliebigen Zeitraums). Sie ist die **Schnittstelle**
 zwischen Plan und Uhr: `ics_zu_wochen.py` erzeugt sie, `garmin_upload.py` lädt sie zu Garmin, `tagebuch.py` baut
 daraus das Tagebuch. Ein Uploader für eine andere Plattform liest dieselben Dateien (siehe [weitere-uhren.md](weitere-uhren.md)).
-Du kannst Plan-Dateien auch von Hand schreiben. Ein vollständiges Beispiel: [beispiel/plan_beispiel.json](../beispiel/plan_beispiel.json).
+Du kannst Plan-Dateien auch von Hand schreiben, bequemer mit dem Assistenten bzw. als Kurzplan
+([kurzplan.md](kurzplan.md)). Ein vollständiges Beispiel: [beispiel/plan_beispiel.json](../beispiel/plan_beispiel.json).
 
 ```json
 {
@@ -47,6 +48,7 @@ Du kannst Plan-Dateien auch von Hand schreiben. Ein vollständiges Beispiel: [be
 | `zeitraum` | `[von, bis]`: Nur in diesem Zeitraum fasst `garmin_upload.py --planen` Termine an. Ohne Angabe gilt erstes bis letztes Datum der Datei |
 | `seitenpause` | Sekunden Pause zwischen den Seiten eines Blocks mit `sides` (je Block mit `side_rest` überschreibbar) |
 | `_info`, `_hinweis` | freier Text, wird nicht ausgewertet |
+| `_quelle` | Name der Kurzplan-Datei, aus der die Datei erzeugt wurde (Schutz vor Überschreiben, [kurzplan.md](kurzplan.md)) |
 
 ## Workout
 
@@ -98,4 +100,5 @@ Reihenfolge im Workout: Aufwärmen → Blöcke mit `vor_hauptteil` → Aufwärms
 - Puls-Ziel als Garmin-Zieltyp „Herzfrequenz“ mit eigenem Bereich (keine Zone).
 - Termine Tag für Tag in der Reihenfolge der Datei. Garmin zeigt die Einträge eines Tages in der Reihenfolge des
   Einplanens.
-- `erstellt.json` (im Datenordner) merkt sich ID, Termine und einen Hash des Inhalts je Workout. Nicht von Hand ändern.
+- `erstellt.json` (im Datenordner) merkt sich ID, Termine und einen Hash des Inhalts je Workout, bei Kurzplänen auch
+  die Herkunft (`quelle`). Nicht von Hand ändern.
