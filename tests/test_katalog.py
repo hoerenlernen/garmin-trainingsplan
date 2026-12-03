@@ -68,6 +68,17 @@ class IndexAufloesen(unittest.TestCase):
             self.assertIsNone(e)
             self.assertEqual({k.schluessel for k in kand}, {"A/X", "B/Y"})
 
+    def test_gleicher_schluessel_in_kraft_und_yoga(self):
+        with tempfile.TemporaryDirectory() as t:
+            t = Path(t)
+            for datei in ("Exercises.json", "Yoga.json"):
+                (t / datei).write_text(json.dumps({"categories": {"PLANK": {"exercises": {"PLANK": {}}}}}))
+            (t / "exercise_types_de.properties").write_text("PLANK_PLANK=Unterarmstütz\n", encoding="utf-8")
+            idx = katalog.Index(t, t / "keine.json")
+            self.assertEqual(len(idx), 2)
+            self.assertEqual(idx.aufloesen("Unterarmstütz", "Exercises")[0].katalog, "Exercises")
+            self.assertEqual(idx.aufloesen("Unterarmstütz", "Yoga")[0].katalog, "Yoga")
+
     def test_ohne_namensdateien(self):
         with tempfile.TemporaryDirectory() as t:
             t = Path(t)

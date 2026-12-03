@@ -27,7 +27,7 @@ Aufwärmen: standard
 Goblet-Kniebeuge [SQUAT/GOBLET_SQUAT] 3x10 @16kg P90 | +2,5kg/Woche bis 24
 Liegestütze 3x8-12 P60 | +1 Wdh/Woche
 Unterarmstütz 3x45s P30 | +5s/Woche
-Bulgarische Split-Kniebeuge 3x8 @2x10kg P90 je Seite "langsam runter" | +1kg/2 Wochen
+Bulgarische Split-Kniebeuge mit Kurzhanteln 3x8 @2x10kg P90 je Seite "langsam runter" | +1kg/2 Wochen
 
 ## Ausdauer locker (Mi) [cardio]
 Locker 1x30min Puls 110-125
@@ -53,7 +53,8 @@ Deload in Prozent:
 - **Stoppuhr:** bleibt.
 - **Pyramide:** jede Stufe einzeln.
 
-Die Progression zählt die Deload-Woche nicht mit: Nach dem Deload geht es dort weiter, wo der Plan ohne Deload stünde.
+Deload gilt nur für Kraft-Workouts (Cardio, Rad und Yoga bleiben). Die Deload-Woche zählt nicht als
+Progressionswoche: Danach geht es einen Schritt über der Woche vor dem Deload weiter (die Progression pausiert).
 
 ## Workouts
 
@@ -81,14 +82,16 @@ Name [KAT/NAME] Dosis Zusätze "Notiz" | Progression | Progression
 | Name | `Goblet-Kniebeuge` | Name auf der Uhr; über ihn wird die Garmin-Übung gesucht |
 | `[KAT/NAME]` | `[SQUAT/GOBLET_SQUAT]` | Garmin-Schlüssel ausdrücklich (hat Vorrang) |
 | Dosis | `3x10`, `3x8-12`, `3x45s`, `2x1:30`, `1x30min`, `3xStoppuhr`, `5-4-4-4-4` | Sätze × Wdh. (Spanne: unterer Wert, Spanne in die Notiz), Haltezeit, Stoppuhr, Pyramide |
-| Gewicht | `@16kg`, `@2,5kg`, `@2x10kg`, `@Weste` | Gewicht; `2x10kg` = zwei Hanteln (Garmin bekommt 20 kg, Notiz „2 × 10 kg“); anderes nur als Notiz |
+| Gewicht | `@16kg`, `@2,5kg`, `@2x10kg`, `@Weste` | Gewicht (auch `@16 kg`); `2x10kg` = zwei Hanteln (Garmin bekommt 20 kg, Notiz „2 × 10 kg“); Text wie `@Weste` nur als Notiz |
 | Pause | `P90`, `P2min` | Pause nach jedem Satz |
 | Seiten | `je Seite`, `Seitenpause 20s` | je Satz rechts und links, Wdh. gelten je Seite |
 | Puls | `Puls 110-125` | Puls-Ziel des Schritts |
 | `vorab` | | Block vor die Aufwärmsätze (z. B. Athletik) |
 | `"Notiz"` | `"langsam runter"` | erscheint auf der Uhr; darf `|` und `@` enthalten, `\"` für ein Anführungszeichen |
 
-Ein Name, der auf eine Ziffer endet, braucht einen Doppelpunkt vor der Dosis: `90/90 Wechsel: 2x6`.
+Die Zusätze stehen **hinter** der Dosis; `Kniebeuge @16kg 3x10` ist ein Fehler. Ein Name, der auf eine Ziffer
+endet, braucht einen Doppelpunkt vor der Dosis: `90/90 Wechsel: 2x6`. Werte müssen mindestens 1 sein, `bis` darf
+nicht unter dem Startwert liegen. Kommentare: Zeilen, die mit `# ` beginnen.
 
 ### Progression
 
@@ -123,10 +126,12 @@ Haupt- und Hilfsmuskeln getrennt (aus Garmins Katalog). Ein Satz „je Seite“ 
 Kurzpläne heißen `K<N> W<W> …`, ICS-Phasen `P<N> W<W> …`. Beide stören sich nicht.
 - **Abbruch bei Fremdnamen:** `kurzplan.py` bricht ab, bevor es etwas schreibt, wenn eine `k<N>_w*.json` oder ein
   Workout mit gleichem Namen in Garmin (`erstellt.json`) aus einer **anderen** Kurzplan-Datei stammt. Die Herkunft
-  steht in `_quelle` bzw. `quelle`. Dann eine andere Plan-Nummer wählen.
-- **Gleiche Datei:** braucht `--ueberschreiben`.
+  ist der vollständige Pfad der Datei (`_quelle` bzw. `quelle`). Dann eine andere Plan-Nummer wählen. Wer die
+  eigene Datei verschoben oder umbenannt hat: `--uebernehmen`.
+- **Gleiche Datei:** braucht `--ueberschreiben`. `--wochen 1,2` erzeugt nur diese Wochen.
 - **Tagebuch:** `python3 tagebuch.py --phase K1 1 2` (Einträge unter `phasen` → `"K1"` sind optional).
-- **Aufräumen:** `garmin_upload.py --aufraeumen <alle k1_w*.json>` räumt nur `K1 …` auf.
+- **Aufräumen:** `garmin_upload.py --aufraeumen k1_w*[0-9].json --trocken` löscht nur Workouts derselben
+  Kurzplan-Datei und nur aus den Wochen, deren Dateien übergeben sind.
 
 ## Assistent
 

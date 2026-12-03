@@ -34,6 +34,11 @@ T = {
         "hochladen": "Hochladen und in den Garmin-Kalender eintragen?", "ja": "j", "fertig": "Gespeichert:",
         "muskeln": "Muskeln", "bestehend": "Geladen:", "wohin": "Übungen zu welchem Workout (Nummer, leer = neues)",
         "fehler": "Nicht verstanden:",
+        "doppelt": "Ein Workout mit diesem Namen gibt es schon.", "ueberschreiben": "Datei gibt es schon. Überschreiben?",
+        "abbruch": "Abgebrochen, nichts gespeichert.", "abbruch2": "Abgebrochen.", "unvollstaendig": "Plan unvollständig:",
+        "ohne_namen": "Hinweis: keine Übungsnamen gefunden – python3 kataloge_laden.py lädt sie (Suche dann auf Deutsch).",
+        "name_zeichen": "Name ohne | \" [ ] @ und nicht leer.", "zusatz": "Zusätze (@, P, Seite …) hinter die Dosis schreiben.",
+        "kopie": "Beispielmodus: speichere die Änderung als Kopie",
     },
     "en": {
         "titel": "New training plan (short plan). Empty input accepts the suggestion in [brackets].",
@@ -50,6 +55,11 @@ T = {
         "hochladen": "Upload and schedule in the Garmin calendar?", "ja": "y", "fertig": "Saved:",
         "muskeln": "Muscles", "bestehend": "Loaded:", "wohin": "Add exercises to which workout (number, empty = new)",
         "fehler": "Not understood:",
+        "doppelt": "A workout with this name already exists.", "ueberschreiben": "File exists. Overwrite?",
+        "abbruch": "Cancelled, nothing saved.", "abbruch2": "Cancelled.", "unvollstaendig": "Plan incomplete:",
+        "ohne_namen": "Note: no exercise names found – python3 kataloge_laden.py downloads them.",
+        "name_zeichen": "Name without | \" [ ] @ and not empty.", "zusatz": "Write extras (@, rest, side …) after the dose.",
+        "kopie": "Example mode: saving the change as a copy",
     },
 }
 SPORTARTEN = ["kraft", "yoga", "cardio", "rad_indoor"]
@@ -89,7 +99,7 @@ class Frager:
             return a
         j = T[self.s]["ja"]
         a = self.text(f"{frage} ({j.upper() if vorschlag else j}/{'n' if vorschlag else 'N'})", "").casefold()
-        return vorschlag if not a else a.startswith(j)
+        return vorschlag if not a else a[0] in ("j", "y")
 
     def auswahl(self, frage, optionen, vorschlag=0):
         if self.q:
@@ -143,8 +153,18 @@ def naechster_montag(heute):
 
 
 def freie_nummer(ordner):
+    """Kleinste Plan-Nummer ohne k<N>_w*.json im Ordner und ohne K<N>-Workouts in erstellt.json."""
     belegt = {int(m.group(1)) for p in Path(ordner).glob("k*_w*.json") if (m := re.match(r"k(\d+)_w\d+\.json$", p.name))}
+    if pfade.ERSTELLT.exists():
+        import json
+        belegt |= {int(m.group(1)) for e in json.loads(pfade.ERSTELLT.read_text(encoding="utf-8"))
+                   if (m := re.match(r"K(\d+) W\d+ ", e.get("name", "")))}
     return next(n for n in range(1, 1000) if n not in belegt)
+
+
+def sauberer_name(name):
+    """Name für die Kurzplan-Zeile: ohne Zeichen, die die Schreibweise braucht."""
+    return " ".join(name.replace('"', "").replace("|", "/").replace("[", "(").replace("]", ")").replace("@", "").split())
 
 
 def kopf_fragen(f, ordner):
@@ -190,9 +210,13 @@ def _zahl_fragen(f, frage, vorschlag):
 
 def workout_fragen(f, kp):
     t, s = T[f.s], f.s
-    name = f.text(t["workout"], "")
-    if not name:
-        return None
+    while True:
+        name = sauberer_name(f.text(t["workout"], ""))
+        if not name:
+            return None
+        if name not in {w.name for w in kp.workouts}:
+            break
+        print(t["doppelt"])
     vorschlag = ",".join(kp_mod.TAGE[s][i] for i in kp.tage)
     while True:
         fehler = []
@@ -218,13 +242,16 @@ def uebungen_fragen(f, w, idx):
             if e is None:
                 return
             name, key = (e[1], None) if isinstance(e, tuple) else (e.anzeige(f.s), e.schluessel)
+            name = sauberer_name(name)
         else:
-            name, key = f.text(t["uebung"], ""), None
+            name, key = sauberer_name(f.text(t["uebung"], "")), None
             if not name:
                 return
         while True:
             fehler = []
             u = kp_mod.uebung_lesen(f"{name}: {f.text(t['dosis'], '3x10')}", 0, fehler)
+            if u and not fehler and u.name != name:
+                fehler = [t["zusatz"]]
             if u and not fehler:
                 u.name, u.garmin = name, key
                 pr = []
@@ -250,12 +277,18 @@ def main():
         sys.stdout.reconfigure(encoding="utf-8")
     ordner = pfade.SCHREIBEN / "plaene" if pfade.BEISPIELMODUS else pfade.DATEN
     idx = katalog.Index()
+    gespeichert = False
     try:
         if a.laden:
             datei = Path(a.laden)
             kp = kp_mod.parse(datei.read_text(encoding="utf-8"), datei.name)
             f = Frager(kp.sprache)
             print(T[f.s]["bestehend"], datei)
+            for w in kp.workouts:               # Tage ausdrücklich, damit neue Workouts eigene Tage haben dürfen
+                w.tage = kp_mod.tage_von(kp, w)
+            if pfade.BEISPIELMODUS and pfade.BEISPIEL in datei.resolve().parents:
+                datei = pfade.SCHREIBEN / datei.name
+                print(T[f.s]["kopie"], datei)
             for i, w in enumerate(kp.workouts, 1):
                 print(f"  {i}) {w.name} ({len(w.uebungen)})")
             nr = f.text(T[f.s]["wohin"], "")
@@ -265,7 +298,7 @@ def main():
             f = Frager("en" if a.englisch else "de")
             print(T[f.s]["titel"])
             if not idx.mit_namen:
-                print("Hinweis: keine Übungsnamen gefunden – python3 kataloge_laden.py lädt sie (Suche dann auf Deutsch).")
+                print(T[f.s]["ohne_namen"])
             kp = kopf_fragen(f, ordner)
             datei = None
         while True:
@@ -278,14 +311,19 @@ def main():
         fehler = []
         kp_mod.pruefen(kp, fehler)
         if fehler:
-            sys.exit("Plan unvollständig:\n  " + "\n  ".join(fehler))
+            sys.exit(T[f.s]["unvollstaendig"] + "\n  " + "\n  ".join(fehler))
         print()
         kp_mod.vorschau(kp, idx)
         if datei is None:
             ordner.mkdir(parents=True, exist_ok=True)
             vorschlag = ordner / f"k{kp.phase}.plan.txt"
-            datei = Path(f.text(T[f.s]["datei"], vorschlag))
+            while True:
+                datei = Path(f.text(T[f.s]["datei"], vorschlag))
+                if not datei.exists() or f.ja(T[f.s]["ueberschreiben"], False):
+                    break
+        datei.parent.mkdir(parents=True, exist_ok=True)
         datei.write_text(kp_mod.schreibe(kp), encoding="utf-8")
+        gespeichert = True
         print(T[f.s]["fertig"], datei)
         if f.ja(T[f.s]["erzeugen"], True):
             r = subprocess.run([sys.executable, str(Path(__file__).with_name("kurzplan.py")), str(datei), "--ueberschreiben", "--trocken"])
@@ -293,7 +331,7 @@ def main():
                 subprocess.run([sys.executable, str(Path(__file__).with_name("kurzplan.py")), str(datei), "--ueberschreiben",
                                 "--planen"] + (["--beispiel"] if a.beispiel else []))
     except KeyboardInterrupt:
-        print("\nAbgebrochen, nichts gespeichert." if "datei" not in dir() or not datei else "\nAbgebrochen.")
+        print("\n" + T["en" if a.englisch else "de"]["abbruch2" if gespeichert else "abbruch"])
         sys.exit(1)
     except kp_mod.KurzplanFehler as e:
         sys.exit("\n".join(e.fehler))

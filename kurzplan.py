@@ -176,7 +176,7 @@ def parse(text, quelle="Kurzplan"):
     deloads = []
     for nr, roh in enumerate(text.splitlines(), 1):
         z = roh.strip()
-        if not z or (z.startswith("#") and not z.startswith("##")):
+        if not z or z == "#" or z.startswith("# "):
             continue
         if kp is None:
             kp = _kopf(z, nr, fehler)
@@ -255,6 +255,8 @@ def _kopf(z, nr, fehler):
         return None
     if kp.wochen < 1:
         fehler.append(f"Zeile {nr}: Wochen muss mindestens 1 sein")
+    if kp.phase < 1:
+        fehler.append(f"Zeile {nr}: Phase/Plan muss mindestens 1 sein")
     return kp
 
 
@@ -334,7 +336,7 @@ DOSIS = [
     ("pyramide", r"\s+(\d+(?:\s*-\s*\d+)+)$"),
 ]
 PROG = re.compile(rf"(?i)\+\s*({ZAHL})\s*(kg|wdh|reps?|s|sek|satz|sätze|saetze|sets?)\s*/\s*(?:(\d+)\s*)?"
-                  rf"(?:woche|wochen|weeks?)(?:\s+(?:bis|until|to)\s+({ZAHL})\s*(?:kg|s)?)?")
+                  rf"(?:woche|wochen|weeks?)(?:\s+(?:bis|until|to)\s+({ZAHL})\s*(kg|s|wdh|reps?|sätze|saetze|sets?)?)?")
 
 
 def uebung_lesen(z, nr, fehler):
@@ -348,11 +350,13 @@ def uebung_lesen(z, nr, fehler):
     teile = [t.strip() for t in rest.split("|")]
     haupt, progs = teile[0], teile[1:]
     u = KUebung(name="", zeile=nr, notiz=" · ".join(n.strip() for n in notizen if n.strip()) or None)
-    m = re.search(r"\s*\[([A-Z0-9_]+/[A-Z0-9_]+)\]", haupt)
+    m = re.search(r"\s*\[([A-Za-z0-9_]+/[A-Za-z0-9_]+)\]", haupt)
     if m:
-        u.garmin = m.group(1)
+        u.garmin = m.group(1).upper()
         haupt = haupt[:m.start()] + haupt[m.end():]
     haupt = " " + " ".join(haupt.split())
+    haupt = re.sub(rf"@\s*(?:(\d+)\s*[x×]\s*)?({ZAHL})\s*kg\b", lambda m: "@" + (m.group(1) + "x" if m.group(1) else "") + m.group(2) + "kg",
+                   haupt, flags=re.I)
     gefunden = True
     while gefunden:
         gefunden = False
@@ -374,7 +378,8 @@ def uebung_lesen(z, nr, fehler):
                 elif art == "rest":
                     u.rest = sekunden(m.group(1))
                 elif art == "last":
-                    _last(u, m.group(1))
+                    if (f := _last(u, m.group(1))):
+                        fehler.append(f"Zeile {nr}: {f}")
             except ValueError:
                 fehler.append(f"Zeile {nr}: '{m.group(0).strip()}' nicht verstanden")
     for art, muster in DOSIS:
@@ -402,13 +407,23 @@ def uebung_lesen(z, nr, fehler):
     u.name = haupt.strip().rstrip(":").strip()
     if not u.name:
         fehler.append(f"Zeile {nr}: Übungsname fehlt")
+    elif (m := re.search(r"(?i)(?:^|\s)(@\S*|P\d\S*|rest\s+\d|(?:Puls|HR)\s+\d|je\s+Seite|each\s+side|per\s+side|vorab|before|"
+                         r"Seitenpause|side\s+rest|\[|\]|\||\")", u.name)):
+        fehler.append(f"Zeile {nr}: '{m.group(1)}' steht im Namen – Zusätze (@, P, Seite, Puls …) gehören hinter die Dosis")
     for p in progs:
         m = PROG.fullmatch(p)
         if not m:
             fehler.append(f"Zeile {nr}: Progression '{p}' nicht verstanden – z. B. '+2,5kg/Woche', '+1 Wdh/Woche bis 12', '+5s/2 Wochen'")
             continue
         art = {"kg": "kg", "wdh": "wdh", "rep": "wdh", "reps": "wdh", "s": "s", "sek": "s"}.get(m.group(2).casefold(), "satz")
-        u.progression.append(Progression(art, zahl(m.group(1)), int(m.group(3) or 1), zahl(m.group(4)) if m.group(4) else None))
+        einheit_bis = {"kg": "kg", "s": "s", "wdh": "wdh", "rep": "wdh", "reps": "wdh"}.get((m.group(5) or "").casefold(),
+                                                                                          "satz" if m.group(5) else art)
+        if einheit_bis != art:
+            fehler.append(f"Zeile {nr}: '{p}': Einheit hinter 'bis' passt nicht zur Progression")
+        bis = zahl(m.group(4)) if m.group(4) else None
+        if bis is not None and art in ("wdh", "satz") and bis != int(bis):
+            fehler.append(f"Zeile {nr}: '{p}': Wiederholungen und Sätze nur ganzzahlig")
+        u.progression.append(Progression(art, zahl(m.group(1)), int(m.group(3) or 1), bis))
     return u
 
 
@@ -417,8 +432,11 @@ def _last(u, text):
     if m:
         u.hanteln = int(m.group(1)) if m.group(1) else None
         u.kg = zahl(m.group(2))
+    elif re.match(r"[-+]?\d", text):
+        return f"Gewicht '@{text}' nicht verstanden – z. B. @16kg, @2,5kg, @2x10kg"
     else:
         u.last_text = text
+    return None
 
 
 def pruefen(kp, fehler):
@@ -438,6 +456,21 @@ def pruefen(kp, fehler):
         if not w.uebungen:
             fehler.append(f"Zeile {w.zeile}: Workout '{w.name}' ohne Übungen")
         for u in w.uebungen:
+            z = f"Zeile {u.zeile}: "
+            if u.sets < 1 or (u.reps is not None and u.reps < 1) or (u.hold is not None and u.hold < 1) \
+                    or any(r < 1 for r in u.reps_liste or []):
+                fehler.append(z + "Sätze, Wiederholungen und Zeiten müssen mindestens 1 sein")
+            if (u.rest is not None and u.rest < 1) or (u.side_rest is not None and u.side_rest < 1):
+                fehler.append(z + "Pause mindestens 1 s (oder weglassen)")
+            if u.kg is not None and u.kg <= 0 or (u.hanteln is not None and u.hanteln < 1):
+                fehler.append(z + "Gewicht muss größer 0 sein")
+            for p in u.progression:
+                start = {"kg": u.kg, "wdh": u.reps if u.reps is not None else min(u.reps_liste or [0]),
+                         "s": u.hold, "satz": u.sets}[p.art]
+                if p.alle_n < 1 or p.wert <= 0:
+                    fehler.append(z + "Progression: Schritt und Wochen müssen größer 0 sein")
+                elif p.bis is not None and start is not None and p.bis < start:
+                    fehler.append(z + f"Progression 'bis {fmt_zahl(p.bis, kp.sprache)}' liegt unter dem Startwert")
             if u.puls and not (40 <= u.puls[0] < u.puls[1] <= 220):
                 fehler.append(f"Zeile {u.zeile}: Puls {u.puls[0]}-{u.puls[1]} außerhalb 40–220 oder unten ≥ oben")
             for p in u.progression:
@@ -453,6 +486,10 @@ def pruefen(kp, fehler):
         for n in d.wochen:
             if not 1 <= n <= kp.wochen:
                 fehler.append(f"Deload W{n}: nur {kp.wochen} Wochen")
+        if d.prozent is not None and not 0 < d.prozent < 100:
+            fehler.append(f"Deload -{d.prozent}%: zwischen 0 und 100 %")
+        if d.saetze_minus is not None and d.saetze_minus < 1:
+            fehler.append("Deload: Sätze -N mit N ≥ 1")
 
 
 # ---------------- Serializer (Normalform) ----------------
@@ -555,6 +592,7 @@ def uebung_text(u, s):
 # ---------------- Namen auflösen ----------------
 def aufloesen(kp, idx):
     """Garmin-Schlüssel ergänzen (Kraft/Yoga). Liefert (neu_eingetragen, warnungen); mehrdeutig → KurzplanFehler."""
+    import katalog as katalog_mod
     fehler, warn, neu = [], [], []
     for w in kp.workouts:
         if w.sport not in ("kraft", "yoga"):
@@ -562,13 +600,15 @@ def aufloesen(kp, idx):
         katalog = "Yoga" if w.sport == "yoga" else "Exercises"
         for u in w.uebungen:
             if u.garmin:
-                if idx.get(u.garmin) is None or idx.get(u.garmin).katalog != katalog:
+                if idx.get(u.garmin, katalog) is None:
                     fehler.append(f"Zeile {u.zeile}: [{u.garmin}] gibt es nicht im Katalog {katalog}")
                 continue
             e, kand = idx.aufloesen(u.name, katalog)
             if e:
                 u.garmin = e.schluessel
-                neu.append(f"{u.name} → {e.schluessel}")
+                genau = katalog_mod.normiere(u.name) in [katalog_mod.normiere(x) for x in e.namen()]
+                neu.append(f"Zeile {u.zeile}: {u.name} → {e.anzeige(kp.sprache)} [{e.schluessel}]"
+                           + ("" if genau else "  (nur Wortanfang – prüfen!)"))
             elif kand:
                 fehler.append(f"Zeile {u.zeile}: '{u.name}' ist mehrdeutig: " + "; ".join(
                     f"{k.anzeige(kp.sprache)} [{k.schluessel}]" for k in kand) + " – genauer schreiben oder [KAT/NAME] angeben")
@@ -591,8 +631,8 @@ def schritte(kp, n, p):
     return len([w for w in range(1, bezug) if w not in deload]) // p.alle_n
 
 
-def werte(kp, u, n):
-    """sets, reps|reps_liste, hold, kg (je Hantel bzw. gesamt) der Woche n."""
+def werte(kp, u, n, deload=True):
+    """sets, reps|reps_liste, hold, kg (je Hantel bzw. gesamt) der Woche n. deload=False: ohne Deload (Cardio)."""
     v = {"sets": u.sets, "reps": u.reps, "reps_liste": list(u.reps_liste) if u.reps_liste else None, "hold": u.hold, "kg": u.kg}
     for p in u.progression:
         k = schritte(kp, n, p)
@@ -610,7 +650,7 @@ def werte(kp, u, n):
             v["hold"] = int(min(u.hold + k * p.wert, p.bis) if p.bis is not None else u.hold + k * p.wert)
         else:
             v["sets"] = int(min(u.sets + k * p.wert, p.bis) if p.bis is not None else u.sets + k * p.wert)
-    for d in kp.deloads:
+    for d in kp.deloads if deload else []:
         if n not in d.wochen:
             continue
         if d.prozent is not None:
@@ -638,9 +678,9 @@ def tage_von(kp, wk):
     return [kp.tage[kp.workouts.index(wk)]]
 
 
-def block(kp, u, n):
+def block(kp, u, n, sport="kraft"):
     s = kp.sprache
-    v = werte(kp, u, n)
+    v = werte(kp, u, n, sport == "kraft")
     b = {"name": u.name, "sets": v["sets"]}
     if v["reps_liste"]:
         b["reps"] = v["reps_liste"]
@@ -680,6 +720,7 @@ def block(kp, u, n):
 
 
 def woche(kp, n, quelle, beispiel=False):
+    """Plan-JSON der Woche n. quelle = Pfad der Kurzplan-Datei (Herkunft, Schutz vor fremden Namen)."""
     mo = kp.start + datetime.timedelta(days=7 * (n - 1))
     so = mo + datetime.timedelta(days=6)
     ws = []
@@ -695,7 +736,7 @@ def woche(kp, n, quelle, beispiel=False):
             w["warmup"] = wk.warmup
         if wk.rampe is not None:
             w["rampe"] = wk.rampe
-        w["blocks"] = [block(kp, u, n) for u in wk.uebungen]
+        w["blocks"] = [block(kp, u, n, wk.sport) for u in wk.uebungen]
         if wk.cooldown:
             w["cooldown"] = wk.cooldown
         ws.append(w)
@@ -704,7 +745,7 @@ def woche(kp, n, quelle, beispiel=False):
         plan["_hinweis"] = "Beispiel – erzeugt aus einem Beispiel-Kurzplan, kein Trainingsplan für dich."
     deload = any(n in d.wochen for d in kp.deloads)
     plan["_info"] = (f"K{kp.phase} Woche {n}{' (Deload)' if deload else ''} ({mo:%d.%m.}–{so:%d.%m.%Y}), erzeugt von kurzplan.py "
-                     f"aus {quelle}. Nicht von Hand ändern, sondern die Kurzplan-Datei anpassen und neu erzeugen.")
+                     f"aus {Path(quelle).name}. Nicht von Hand ändern, sondern die Kurzplan-Datei anpassen und neu erzeugen.")
     plan["_quelle"] = quelle
     plan["zeitraum"] = [mo.isoformat(), so.isoformat()]
     plan["seitenpause"] = kp.seitenpause
@@ -726,7 +767,7 @@ def vorschau(kp, idx=None, aus=print):
         for u in wk.uebungen:
             zellen = []
             for n in range(1, kp.wochen + 1):
-                v = werte(kp, u, n)
+                v = werte(kp, u, n, wk.sport == "kraft")
                 z = dosis_text(u, s, v["sets"], v["reps_liste"] if v["reps_liste"] else v["reps"], v["hold"])
                 if v["kg"] is not None:
                     z += f"@{fmt_zahl(v['kg'], s)}"
@@ -742,10 +783,10 @@ def vorschau(kp, idx=None, aus=print):
         for wk in kp.workouts:
             mal = len(tage_von(kp, wk))
             for u in wk.uebungen:
-                e = idx.get(u.garmin) if u.garmin else None
+                e = idx.get(u.garmin, "Yoga" if wk.sport == "yoga" else "Exercises") if u.garmin else None
                 if not e:
                     continue
-                saetze = werte(kp, u, n)["sets"] * mal
+                saetze = werte(kp, u, n, wk.sport == "kraft")["sets"] * mal
                 for m in e.muskeln["primaer"]:
                     haupt[m] = haupt.get(m, 0) + saetze
                 for m in e.muskeln["sekundaer"]:
@@ -763,8 +804,11 @@ def zielordner(arg):
     return pfade.SCHREIBEN / "plaene" if pfade.BEISPIELMODUS else pfade.DATEN
 
 
-def kollisionen(kp, ziel, quelle, log_datei):
-    """Harter Abbruch, wenn Namen oder Dateien dieses Kurzplans schon einem anderen Plan gehören."""
+def kollisionen(kp, ziel, quelle, log_datei, uebernehmen=False):
+    """Harter Abbruch, wenn Namen oder Dateien dieses Kurzplans schon einem anderen Plan gehören (andere Datei bzw.
+    anderer Pfad). uebernehmen=True: ausdrücklich gewollt, z. B. nach Umbenennen der Datei."""
+    if uebernehmen:
+        return
     fehler = []
     for f in sorted(ziel.glob(f"k{kp.phase}_w*.json")):
         if not re.fullmatch(rf"k{kp.phase}_w\d+\.json", f.name):
@@ -774,13 +818,14 @@ def kollisionen(kp, ziel, quelle, log_datei):
         except (ValueError, OSError):
             q = None
         if q != quelle:
-            fehler.append(f"{f} stammt aus '{q or 'unbekannt'}', nicht aus {quelle} – andere Plan-Nummer wählen (Phase: …)")
+            fehler.append(f"{f.name} stammt aus '{q or 'unbekannt'}', nicht aus {quelle} – andere Plan-Nummer wählen "
+                          "(Phase: …); nach Umbenennen der eigenen Datei: --uebernehmen")
     if log_datei.exists():
         namen = {f"K{kp.phase} W{n} {wk.name} ·S" for n in range(1, kp.wochen + 1) for wk in kp.workouts}
         for e in json.loads(log_datei.read_text(encoding="utf-8")):
             if e["name"] in namen and e.get("quelle") != quelle:
                 fehler.append(f"Workout '{e['name']}' gibt es schon in Garmin (aus '{e.get('quelle') or 'anderem Plan'}') – "
-                              "andere Plan-Nummer wählen")
+                              "andere Plan-Nummer wählen; nach Umbenennen der eigenen Datei: --uebernehmen")
     if fehler:
         raise KurzplanFehler(fehler)
 
@@ -805,11 +850,13 @@ def main():
     ap.add_argument("--trocken", action="store_true", help="nach dem Erzeugen Garmin-Trockenlauf je Woche")
     ap.add_argument("--planen", action="store_true", help="nach dem Erzeugen hochladen und einplanen")
     ap.add_argument("--wochen", help="nur diese Wochen, z. B. 1,2")
+    ap.add_argument("--uebernehmen", action="store_true",
+                    help="Dateien/Workouts dieser Plan-Nummer aus einer anderen Kurzplan-Datei übernehmen (z. B. nach Umbenennen)")
     ap.add_argument("--beispiel", action="store_true", help="im Beispielmodus trotzdem mit dem Garmin-Konto arbeiten")
     a = ap.parse_args()
     pfade.hinweis()
     datei = Path(a.datei)
-    quelle = datei.name
+    quelle = str(datei.resolve())
     beispiel = pfade.BEISPIEL in datei.resolve().parents
     try:
         kp = parse(datei.read_text(encoding="utf-8"), quelle)
@@ -825,16 +872,26 @@ def main():
     if a.vorschau:
         vorschau(kp, idx)
         return
+    for x in neu:
+        print("Zugeordnet:", x)
     if neu and a.eintragen:
+        if pfade.BEISPIELMODUS and beispiel:
+            sys.exit("Beispielmodus: beispiel/ bleibt unverändert – Datei erst kopieren, dann --eintragen.")
         datei.write_text(schreibe(kp), encoding="utf-8")
         print(f"{datei.name}: Schlüssel eingetragen ({len(neu)})")
     elif neu:
-        print(f"{len(neu)} Übungen zugeordnet ({'; '.join(neu[:3])}{' …' if len(neu) > 3 else ''}); "
-              "--eintragen schreibt die Schlüssel in die Datei.")
+        print("--eintragen schreibt die Schlüssel in die Datei (Normalform, Kommentare entfallen).")
     ziel = zielordner(a.ziel)
-    wochen = [int(x) for x in a.wochen.split(",")] if a.wochen else list(range(1, kp.wochen + 1))
+    wochen = list(range(1, kp.wochen + 1))
+    if a.wochen:
+        try:
+            wochen = sorted({int(x) for x in a.wochen.split(",") if x.strip()})
+        except ValueError:
+            sys.exit(f"--wochen: Zahlen mit Komma, z. B. 1,2 – nicht '{a.wochen}'")
+        if not wochen or not all(1 <= n <= kp.wochen for n in wochen):
+            sys.exit(f"--wochen: nur 1 bis {kp.wochen}")
     try:
-        kollisionen(kp, ziel, quelle, pfade.ERSTELLT)
+        kollisionen(kp, ziel, quelle, pfade.ERSTELLT, a.uebernehmen)
     except KurzplanFehler as e:
         sys.exit("Abbruch, nichts geschrieben:\n  " + "\n  ".join(e.fehler))
     vorhanden = [n for n in wochen if (ziel / f"k{kp.phase}_w{n}.json").exists()]

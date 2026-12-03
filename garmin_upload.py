@@ -39,7 +39,7 @@ Plan-Format (ausführlich mit allen Feldern: docs/plan-format.md):
 Die Garmin-Anmeldung bleibt auf deinem Rechner (Token unter ~/.garminconnect-trainingsplan).
 Die Schnittstelle ist inoffiziell und kann sich ändern.
 """
-import argparse, datetime, hashlib, json, os, sys, getpass
+import argparse, datetime, hashlib, json, os, re, sys, getpass
 from pathlib import Path
 
 import pfade
@@ -335,9 +335,13 @@ def aufraeumen(dateien, trocken):
     plaene = [json.loads(Path(f).read_text(encoding="utf-8")) for f in dateien]
     soll = {w["name"] + SUFFIX for p in plaene for w in p["workouts"] if w.get("in_garmin") is not False}
     phasen = {w["name"].split(" ")[0] + " " for p in plaene for w in p["workouts"]}
+    # Kurzpläne (mit Herkunft): nur Workouts derselben Kurzplan-Datei und nur der Wochen, deren Dateien übergeben sind
+    quellen = {p.get("_quelle") for p in plaene}
+    wochen = {m.group(1) for p in plaene for w in p["workouts"] if (m := re.match(r"K\d+ (W\d+) ", w["name"]))}
     log = json.loads(LOG.read_text(encoding="utf-8")) if LOG.exists() else []
     alt = [e for e in log if e["name"].endswith(SUFFIX) and any(e["name"].startswith(x) for x in phasen)
-           and e["name"] not in soll]
+           and e["name"] not in soll and e.get("quelle") in quellen
+           and (e.get("quelle") is None or (re.match(r"K\d+ (W\d+) ", e["name"]) or [None, None])[1] in wochen)]
     print(f"{len(alt)} Workouts ohne Platz im Plan ({', '.join(sorted(phasen))}):")
     for e in alt:
         print(f"  {e['name']}  ({len(e.get('termine', {}))} Termine)")
@@ -589,7 +593,7 @@ def main():
     if a.trocken:
         trocken_schreiben(payloads, a.plan)
         return
-    hochladen(weg, payloads, zeitraum, a.planen, a.neu_planen, BEISPIEL_FLAG)
+    hochladen(weg, payloads, zeitraum, a.planen, a.neu_planen, BEISPIEL_FLAG, plan.get("_quelle"))
 
 
 if __name__ == "__main__":

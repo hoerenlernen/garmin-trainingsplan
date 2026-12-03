@@ -24,9 +24,9 @@ Deload: W4 -10%
 ## Strength A (Mon,Fri)
 Warm-up: standard
 Goblet squat [SQUAT/GOBLET_SQUAT] 3x10 @16kg P90 | +2.5kg/week until 24
-Push-up 3x8-12 rest 60 | +1 rep/week
-Plank 3x45s P30 | +5s/week
-Bulgarian split squat 3x8 @2x10kg P90 each side "slow down" | +1kg/2 weeks
+Push-up [PUSH_UP/PUSH_UP] 3x8-12 rest 60 | +1 rep/week
+Plank [PLANK/PLANK] 3x45s P30 | +5s/week
+Dumbbell Bulgarian split squat 3x8 @2x10kg P90 each side "slow down" | +1kg/2 weeks
 
 ## Easy cardio (Wed) [cardio]
 Easy 1x30min HR 110-125
@@ -52,7 +52,8 @@ Percentage deload:
 - **Stopwatch:** unchanged.
 - **Pyramid:** each step separately.
 
-Progression does not count deload weeks.
+Deload applies to strength workouts only (cardio, cycling and yoga stay unchanged). Deload weeks do not count as
+progression weeks: progression pauses and continues one step above the week before the deload.
 
 ## Workouts
 
@@ -82,9 +83,11 @@ Name [CAT/NAME] dose extras "note" | progression | progression
 | Sides | `each side`, `Side rest 20s` | right and left per set; reps are per side |
 | HR | `HR 110-125` | heart-rate target |
 | `before` | | block goes before the warm-up sets |
-| `"note"` | `"slow down"` | shown on the watch; may contain `|` and `@` |
+| `"note"` | `"slow down"` | shown on the watch; may contain `|` and `@`; `\"` for a quote |
 
-A name ending in a digit needs a colon before the dose: `90/90 switch: 2x6`.
+Extras go **after** the dose (`Squat @16kg 3x10` is an error). A name ending in a digit needs a colon before the
+dose: `90/90 switch: 2x6`. Values must be at least 1, `until` must not be below the start value. `@16 kg` works too.
+Comment lines start with `# `.
 
 Progression: `+2.5kg/week` (per dumbbell with `@2x…`), `… until 30`, `+1 rep/week` (stops at the top of a range
 like `8-12`), `+5s/week`, `+1 set/2 weeks`.
@@ -106,7 +109,14 @@ the keys found into the file.
   primary and secondary muscles separately.
 - **Namespace:** short plans use `K<N> …`, ICS phases `P<N> …`.
   - `kurzplan.py` aborts before writing anything if files or Garmin workouts with the same names come from a
-    **different** short-plan file. The origin is stored as `_quelle` / `quelle`.
-  - The same file needs `--ueberschreiben`.
+    **different** short-plan file. The origin is the file's full path, stored as `_quelle` / `quelle`. After moving
+    or renaming your own file: `--uebernehmen` ("take over").
+  - The same file needs `--ueberschreiben` (overwrite). `--wochen 1,2` creates only these weeks.
+  - `garmin_upload.py --aufraeumen k1_w*[0-9].json --trocken` only removes workouts of the same short-plan file and
+    only from the weeks whose files are given.
 - **Diary:** `python3 tagebuch.py --phase K1 1 2`.
 - **Assistant:** `pip install questionary` gives suggestions while typing; without it you get numbered lists.
+  Script messages from `kurzplan.py` are German.
+- **Language:** the first header keyword (`Days` or `Tage`) decides the language the file is written back in.
+- **Normal form:** `--eintragen` and the assistant rewrite the file in a fixed form (days in week order, decimal
+  point, `x` instead of `×`, extras in the order `@`, rest, side, side rest, HR, before, note). Comments are dropped.

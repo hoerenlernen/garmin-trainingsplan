@@ -208,6 +208,14 @@
   },
   "PLANK": {
    "exercises": {
+    "PLANK": {
+     "primaryMuscles": [
+      "ABS"
+     ],
+     "secondaryMuscles": [
+      "SHOULDERS"
+     ]
+    },
     "STRAIGHT_ARM_PLANK": {
      "primaryMuscles": [
       "ABS"
@@ -362,6 +370,16 @@
       "HAMSTRINGS",
       "CALVES",
       "HIPS"
+     ]
+    },
+    "GOBLET_SQUAT": {
+     "primaryMuscles": [
+      "GLUTES",
+      "QUADS"
+     ],
+     "secondaryMuscles": [
+      "ABS",
+      "HAMSTRINGS"
      ]
     },
     "PISTOL_SQUAT": {

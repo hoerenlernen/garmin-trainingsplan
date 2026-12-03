@@ -10,7 +10,7 @@ Fehlen die Namensdateien, gibt es nur die Schlüssel als Text ("GOBLET_SQUAT" �
 
   python3 katalog.py kniebeuge            # Suche wie im Assistenten
 """
-import codecs, difflib, json, re, sys
+import difflib, json, re, sys
 from pathlib import Path
 
 import pfade
@@ -49,10 +49,22 @@ def lies_properties(daten):
         m = re.match(r"((?:\\.|[^=:\s\\])+)\s*[=:\s]\s*(.*)$", z)
         if not m:
             continue
-        schluessel, wert = (codecs.decode(x.encode("latin-1", "backslashreplace"), "unicode_escape")
-                            if "\\" in x else x for x in m.groups())
+        schluessel, wert = (_unescape(x) for x in m.groups())
         out[schluessel] = wert
     return out
+
+
+def _unescape(text):
+    """Escapes wie Java: \\uXXXX, \\t \\n \\r \\f, sonst \\x → x (z. B. \\: \\= \\#)."""
+    ersatz = {"t": "\t", "n": "\n", "r": "\r", "f": "\f"}
+    return re.sub(r"\\(u[0-9a-fA-F]{4}|.)",
+                  lambda m: chr(int(m.group(1)[1:], 16)) if len(m.group(1)) == 5 else ersatz.get(m.group(1), m.group(1)), text)
+
+
+def wortanfang(woerter, name):
+    """Jedes Suchwort ist der Anfang eines Wortes im Namen ("kniebe" passt zu "goblet kniebeuge", "arm" nicht zu "plank")."""
+    teile = name.split()
+    return all(any(t.startswith(w) for t in teile) for w in woerter)
 
 
 def normiere(text):
@@ -116,13 +128,14 @@ class Index:
                 continue
             details = lade_details(ordner / datei)
             de_n, en_n = uebersetzungen(de, details), uebersetzungen(en, details)
+            kat = Path(datei).stem             # gleiche Schlüssel gibt es in Exercises und Yoga (z. B. PLANK/PLANK)
             for (c, n), m in details.items():
                 k = f"{c}/{n}"
-                self.eintraege[k] = Eintrag(k, Path(datei).stem, de_n.get((c, n)), en_n.get((c, n)), m)
+                self.eintraege[(kat, k)] = Eintrag(k, kat, de_n.get((c, n)), en_n.get((c, n)), m)
         uebungen = Path(uebungen) if uebungen else pfade.UEBUNGEN
         if uebungen.exists():
             for u in json.loads(uebungen.read_text(encoding="utf-8")).get("uebungen", []):
-                e = self.eintraege.get(u.get("garmin") or "")
+                e = self.get(u.get("garmin") or "", "Yoga" if u.get("sport") == "yoga" else "Exercises")
                 if e:
                     e.eigen += [u["name"], *u.get("ics", [])]
         self._norm = {k: [normiere(x) for x in e.namen()] for k, e in self.eintraege.items()}
@@ -134,8 +147,12 @@ class Index:
     def __len__(self):
         return len(self.eintraege)
 
-    def get(self, schluessel):
-        return self.eintraege.get(schluessel)
+    def get(self, schluessel, katalog=None):
+        """Eintrag zum Schlüssel KAT/NAME; ohne katalog zuerst Exercises, dann Yoga."""
+        for kat in ([katalog] if katalog else ["Exercises", "Yoga"]):
+            if (kat, schluessel) in self.eintraege:
+                return self.eintraege[(kat, schluessel)]
+        return None
 
     def _auswahl(self, katalog):
         """Namen je Schlüssel, optional nur aus einem Katalog ("Exercises" oder "Yoga")."""
@@ -147,7 +164,7 @@ class Index:
         if not q:
             return []
         norm = self._auswahl(katalog)
-        direkt = [k for k in norm if k == text.strip().upper() or k.split("/")[1] == q.upper().replace(" ", "_")]
+        direkt = [k for k in norm if k[1] == text.strip().upper() or k[1].split("/")[1] == q.upper().replace(" ", "_")]
         if direkt:
             return [self.eintraege[k] for k in direkt[:n]]
         genau = [k for k, ns in norm.items() if q in ns]
@@ -162,12 +179,12 @@ class Index:
 
     def aufloesen(self, text, katalog=None):
         """(Eintrag, []) bei eindeutiger Zuordnung, sonst (None, Kandidaten). Reihenfolge:
-        [KAT/NAME] → genauer Name → eindeutiges Teilwort → mehrdeutig (Kandidaten) bzw. unbekannt ([])."""
+        [KAT/NAME] → genauer Name → eindeutiger Wortanfang → mehrdeutig (Kandidaten) bzw. unbekannt ([])."""
         t = text.strip()
-        m = re.fullmatch(r"\[?([A-Z0-9_]+/[A-Z0-9_]+)\]?", t)
+        m = re.fullmatch(r"\[?([A-Za-z0-9_]+/[A-Za-z0-9_]+)\]?", t)
         if m:
-            e = self.eintraege.get(m.group(1))
-            return (e, []) if e and (not katalog or e.katalog == katalog) else (None, [])
+            e = self.get(m.group(1).upper(), katalog)
+            return (e, []) if e else (None, [])
         norm = self._auswahl(katalog)
         q = normiere(t)
         genau = [k for k, ns in norm.items() if q in ns]
@@ -176,7 +193,7 @@ class Index:
         if genau:
             return None, [self.eintraege[k] for k in genau[:3]]
         woerter = q.split()
-        teil = [k for k, ns in norm.items() if any(all(w in x for w in woerter) for x in ns)]
+        teil = [k for k, ns in norm.items() if any(wortanfang(woerter, x) for x in ns)]
         if len(teil) == 1:
             return self.eintraege[teil[0]], []
         return None, self.finde(t, 3, katalog) if teil else []

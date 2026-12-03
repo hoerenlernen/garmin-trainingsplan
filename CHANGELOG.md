@@ -6,7 +6,9 @@
   Prüfung jeder Eingabe, Vorschau, danach Erzeugen, Trockenlauf oder Upload. Optional `questionary`.
 - **Kurzplan** (`kurzplan.py`, `docs/kurzplan.md`): Plan als Textdatei, eine Zeile je Übung, deutsch oder englisch,
   Progression (+kg/+Wdh/+s/+Satz, bis) und Deload (-%, Sätze -N), Vorschau mit Muskelgruppen je Woche.
-  Eigener Namensraum `K<N> W<W>` mit hartem Abbruch, wenn Namen einem anderen Plan gehören.
+  Eigener Namensraum `K<N> W<W>` mit hartem Abbruch, wenn Namen einem anderen Plan gehören (Herkunft = Pfad der
+  Datei, `--uebernehmen` nach Umbenennen). `--aufraeumen` löscht bei Kurzplänen nur Workouts derselben Datei und der
+  übergebenen Wochen.
 - **Übungsnamen und Muskelgruppen** (`katalog.py`): `kataloge_laden.py` lädt Garmins deutsche und englische
   Übungsnamen; `garmin_upload.py --suche` findet auch darüber.
 - `garmin_upload.py`: Prüfen, Vorbereiten, Trockenlauf und Hochladen als Funktionen (Verhalten unverändert);

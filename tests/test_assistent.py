@@ -49,6 +49,19 @@ class Assistent(unittest.TestCase):
         self.assertEqual([u.garmin for u in kp.workouts[0].uebungen], ["SQUAT/AIR_SQUAT", "PUSH_UP/PUSH_UP"])
         self.assertEqual(kp.phase, 3)
 
+    def test_laden_ohne_tage_und_sonderzeichen(self):
+        datei = self.t / "d.plan.txt"
+        datei.write_text("Tage: Mo,Mi | Wochen: 2 | Start: 2030-01-07 | Phase: 4\n\n## A\nKniebeuge [SQUAT/AIR_SQUAT] 3x10\n"
+                         "## B\nLiegestütze [PUSH_UP/PUSH_UP] 3x10\n", encoding="utf-8")
+        r = self.lauf(["", "A", "Neu", "Mo", "1", "4",                        # doppelter Name, dann neues Workout am Mo
+                       "xyzzy | +1 Wdh/Woche", "t", "@16kg 3x10", "3x10 @16kg", "", "", "n"], "--laden", str(datei))
+        self.assertIn("gibt es schon", r.stdout)
+        self.assertIn("hinter die Dosis", r.stdout)
+        kp = k.parse(datei.read_text(encoding="utf-8"))
+        self.assertEqual([w.tage for w in kp.workouts], [[0], [2], [0]])
+        u = kp.workouts[2].uebungen[0]
+        self.assertEqual((u.name, u.kg, u.progression), ("xyzzy / +1 Wdh/Woche", 16, []))
+
     def test_englisch(self):
         datei = self.t / "c.plan.txt"
         self.lauf(["Mon", "2", "2030-01-07", "", "", "A", "", "1", "1", "push up", "1", "3x10 | +1 rep/week", "", "",

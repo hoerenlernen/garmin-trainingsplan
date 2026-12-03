@@ -104,6 +104,56 @@ class Pruefungen(unittest.TestCase):
         self.assertIn("Dosis", self.fehler(KOPF + "## A (Mo)\nX 3x5-4-4\n"))
 
 
+class Review(unittest.TestCase):
+    """Fälle aus der Prüfung 1.1.0."""
+    def fehler(self, text):
+        with self.assertRaises(k.KurzplanFehler) as c:
+            k.parse(text)
+        return "\n".join(c.exception.fehler)
+
+    def test_zusaetze_vor_der_dosis(self):
+        self.assertIn("hinter die Dosis", self.fehler(KOPF + "## A (Mo)\nKniebeuge @16kg 3x10\n"))
+        self.assertIn("hinter die Dosis", self.fehler(KOPF + "## A (Mo)\nKniebeuge P90 3x10\n"))
+
+    def test_wertebereiche(self):
+        for zeile, text in [("X 0x10", "mindestens 1"), ("X 3x0", "mindestens 1"), ("X 3x5 P0", "Pause"),
+                            ("X 3x5 @16kg | +2,5kg/Woche bis 10", "unter dem Startwert"),
+                            ("X 3x5 | +1 Satz/0 Wochen", "größer 0"), ("X 3x5 @16", "Gewicht"), ("X 3x5 @-5kg", "Gewicht"),
+                            ("X 3x5 | +1 Wdh/Woche bis 12 kg", "Einheit"), ("X 3x5 | +1 Wdh/Woche bis 12,5", "ganzzahlig")]:
+            self.assertIn(text, self.fehler(KOPF + f"## A (Mo)\n{zeile}\n"), zeile)
+        self.assertIn("zwischen 0 und 100", self.fehler(KOPF + "Deload: W2 -150%\n## A (Mo)\nX 3x5\n"))
+        self.assertIn("mindestens 1", self.fehler("Tage: Mo | Wochen: 2 | Start: 2030-01-07 | Phase: 0\n## A\nX 3x5\n"))
+
+    def test_schreibweisen(self):
+        u, f = eine("X 3x5 @16 kg")
+        self.assertEqual((u.kg, f), (16, []))
+        u, f = eine("X 3x5 @2 x 10 kg")
+        self.assertEqual((u.hanteln, u.kg, f), (2, 10, []))
+        u, f = eine("X [squat/air_squat] 3x5")
+        self.assertEqual(u.name, "X")                                      # Schlüssel in Kleinschreibung wird erkannt
+        kp = k.parse(KOPF + "## A (Mo)\n#1 Übung 3x10\n# Kommentar\n")
+        self.assertEqual(kp.workouts[0].uebungen[0].name, "#1 Übung")     # nur "# " ist Kommentar
+
+    def test_deload_nur_kraft(self):
+        kp = k.parse(KOPF + "Deload: W2 -10%\n## A (Mo)\nX 3x10\n## B (Mi) [cardio]\nLocker 1x30min\n## C (Fr)\nY 3x10\n")
+        self.assertEqual(k.woche(kp, 2, "q")["workouts"][1]["blocks"][0]["hold"], 1800)
+        self.assertEqual(k.woche(kp, 2, "q")["workouts"][0]["blocks"][0]["reps"], 9)
+
+
+class DokuBeispiele(unittest.TestCase):
+    """Die Beispiele in docs/kurzplan*.md müssen im Beispielmodus parsen, zuordnen und rund laufen."""
+    def test_doku(self):
+        import re
+        idx = katalog.Index(BEISPIEL / "katalog_auszug", BEISPIEL / "uebungen.json")
+        for datei in ("docs/kurzplan.md", "docs/kurzplan.en.md"):
+            text = (REPO / datei).read_text(encoding="utf-8")
+            block = re.search(r"```\n((?:Tage|Days):.*?)```", text, re.S).group(1)
+            kp = k.parse(block)
+            neu, warn = k.aufloesen(kp, idx)
+            self.assertFalse(warn, datei)
+            self.assertEqual(k.parse(k.schreibe(kp)), kp)
+
+
 class Werte(unittest.TestCase):
     def setUp(self):
         self.kp = k.parse(KOPF + "Deload: W4 -10%\n## A (Mo)\nG 3x10 @20kg | +2,5kg/Woche bis 25\n"
@@ -202,6 +252,35 @@ class Erzeugen(unittest.TestCase):
         r = self.lauf("kurzplan.py", BEISPIEL / "kurzplan_beispiel.plan.txt", ok=False)
         self.assertIn("gibt es schon in Garmin", r.stderr)
         self.assertFalse(self.plaene.exists())
+
+    def test_wochen_bereich(self):
+        r = self.lauf("kurzplan.py", BEISPIEL / "kurzplan_beispiel.plan.txt", "--wochen", "9,0", ok=False)
+        self.assertIn("nur 1 bis 6", r.stderr)
+        self.lauf("kurzplan.py", BEISPIEL / "kurzplan_beispiel.plan.txt", "--wochen", "1,,2")
+        self.assertEqual(sorted(p.name for p in self.plaene.glob("k1_w*.json")), ["k1_w1.json", "k1_w2.json"])
+
+    def test_gleicher_dateiname_anderer_ordner(self):
+        text = (BEISPIEL / "kurzplan_beispiel.plan.txt").read_text(encoding="utf-8")
+        for d in ("a", "b"):
+            (self.t / d).mkdir()
+            (self.t / d / "mein.plan.txt").write_text(text, encoding="utf-8")
+        self.lauf("kurzplan.py", self.t / "a" / "mein.plan.txt")
+        r = self.lauf("kurzplan.py", self.t / "b" / "mein.plan.txt", "--ueberschreiben", ok=False)
+        self.assertIn("--uebernehmen", r.stderr)
+        self.lauf("kurzplan.py", self.t / "b" / "mein.plan.txt", "--ueberschreiben", "--uebernehmen")
+
+    def test_aufraeumen_nur_eigene_quelle_und_wochen(self):
+        self.lauf("kurzplan.py", BEISPIEL / "kurzplan_beispiel.plan.txt")
+        quelle = json.loads((self.plaene / "k1_w1.json").read_text(encoding="utf-8"))["_quelle"]
+        log = [{"id": i, "name": f"K1 W{w} Alt ·S", "quelle": quelle} for i, w in enumerate((1, 2), 1)]
+        log += [{"id": 9, "name": "K1 W1 Fremd ·S", "quelle": "/anderswo/fremd.plan.txt"},
+                {"id": 10, "name": "P1 W1 Alt ·S"}]
+        (self.t / "garmin-trainingsplan-beispiel" / "erstellt.json").write_text(json.dumps(log), encoding="utf-8")
+        r = self.lauf("garmin_upload.py", "--aufraeumen", self.plaene / "k1_w1.json", "--trocken")
+        self.assertIn("1 Workouts ohne Platz", r.stdout)
+        self.assertIn("K1 W1 Alt", r.stdout)
+        self.assertNotIn("Fremd", r.stdout)
+        self.assertNotIn("K1 W2 Alt", r.stdout)                         # Woche 2 nicht übergeben
 
     def test_planen_ohne_beispiel_flag_verweigert(self):
         r = self.lauf("kurzplan.py", BEISPIEL / "kurzplan_beispiel.plan.txt", "--planen", ok=False)
