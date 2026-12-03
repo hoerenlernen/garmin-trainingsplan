@@ -7,7 +7,8 @@ liest dort den Text, und der Konverter baut daraus die Workouts für die Uhr.
 Der Konverter versteht eine **bestimmte Schreibweise**, keinen beliebigen Freitext, und ist auf einen bestimmten
 Plan-Aufbau zugeschnitten (was fest ist und was sich abschalten lässt: [grenzen.md](grenzen.md)). Was er nicht kennt,
 meldet er mit Datum, Termin und Zeile. Er rät nicht, das Workout fehlt dann, und das Skript endet mit Fehlercode 2.
-Wer neu anfängt, schreibt Plan-Dateien besser erst von Hand ([erster-plan.md](erster-plan.md)). Die
+Wer neu anfängt, nimmt besser den Assistenten bzw. einen Kurzplan ([kurzplan.md](kurzplan.md)) oder schreibt
+Plan-Dateien von Hand ([erster-plan.md](erster-plan.md)). Die
 Schreibweise zeigen [beispiel/phase1_beispiel.ics](../beispiel/phase1_beispiel.ics) und `phase2_beispiel.ics` am besten.
 
 ```sh

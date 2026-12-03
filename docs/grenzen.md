@@ -34,7 +34,8 @@ von Garmin Connect anspricht. Folgen:
 ## Der ICS-Konverter ist auf ein Plan-Schema zugeschnitten
 
 `ics_zu_wochen.py` entstand für einen bestimmten Plan und setzt dessen Aufbau um. Wer einen anders aufgebauten Plan
-hat, schreibt Plan-Dateien besser von Hand ([erster-plan.md](erster-plan.md)) oder passt `uebungen.json` an.
+hat, nimmt besser den Assistenten bzw. einen Kurzplan ([kurzplan.md](kurzplan.md)), schreibt Plan-Dateien von Hand
+([erster-plan.md](erster-plan.md)) oder passt `uebungen.json` an.
 
 | Annahme | Anpassen |
 | --- | --- |

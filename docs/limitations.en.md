@@ -31,7 +31,8 @@ Garmin offers no official API for private users to create workouts. The scripts 
 ## The ICS converter is built around one plan layout
 
 `ics_zu_wochen.py` was written for one specific plan and implements its structure. If your plan is organised
-differently, write plan files by hand (see [plan-format.en.md](plan-format.en.md)) or adapt `uebungen.json`.
+differently, use the assistant / a short plan ([kurzplan.en.md](kurzplan.en.md)), write plan files by hand (see
+[plan-format.en.md](plan-format.en.md)) or adapt `uebungen.json`.
 
 | Assumption | How to change |
 | --- | --- |

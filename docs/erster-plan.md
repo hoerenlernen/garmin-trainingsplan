@@ -1,6 +1,7 @@
 # Erster eigener Plan
 
-Du brauchst **keine ICS-Datei** und keinen Konverter. Der kürzeste Weg ist eine Plan-Datei von Hand.
+Du brauchst **keine ICS-Datei** und keinen Konverter. Am bequemsten ist der Assistent (`python3 assistent.py`), der
+einen Kurzplan schreibt ([kurzplan.md](kurzplan.md)). Diese Seite zeigt den Weg von Hand über eine Plan-Datei (JSON).
 
 ## 1. Einrichten
 
@@ -59,6 +60,7 @@ mit geändertem Inhalt werden neu gesetzt, damit die Uhr die neue Fassung lädt.
 - Eine Datei je Woche (`p1_w1.json`, `p1_w2.json` …) und Namen mit Phase und Woche (`P1 W1 Kraft A`) machen
   `--aufraeumen` und das Tagebuch einfach.
 - Wiederkehrendes Aufwärmen: `aufwaermen.json` und `"warmup": "standard"`.
+- Mehrere Wochen mit Progression und Deload ohne JSON: Kurzplan bzw. Assistent ([kurzplan.md](kurzplan.md)).
 - Ganzer Plan aus einem Kalender: [ics-format.md](ics-format.md). Der Konverter ist auf eine bestimmte Schreibweise
   und Planstruktur zugeschnitten ([grenzen.md](grenzen.md)), für Einsteiger ist die Plan-Datei von Hand einfacher.
 - Tagebuch: [tagebuch.md](tagebuch.md).
