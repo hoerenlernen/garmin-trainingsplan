@@ -105,6 +105,7 @@ def gueltiger_puls(p):
 
 
 def pruefe_plan(plan):
+    """Fehlerliste des Plans (leer = in Ordnung). Fehlt ein Katalog, endet es mit sys.exit (lade_katalog)."""
     fehler = []
     kataloge = {}
     for w in plan["workouts"]:
@@ -127,8 +128,7 @@ def pruefe_plan(plan):
                 fehler.append(f"{w['name']} / {b['name']}: 'puls' muss [unten, oben] sein (Schläge, unten < oben)")
             if isinstance(b.get("reps"), list) and len(b["reps"]) != b["sets"]:
                 fehler.append(f"{w['name']} / {b['name']}: 'reps' als Liste braucht genau 'sets' Einträge")
-    if fehler:
-        sys.exit("Plan-Datei fehlerhaft:\n  " + "\n  ".join(fehler))
+    return fehler
 
 
 KG = {"unitId": 8, "unitKey": "kilogram", "factor": 1000.0}
@@ -294,6 +294,20 @@ def uebersicht(w):
 
 
 # ---------------- Garmin ----------------
+def suche(begriff):
+    """Alle Katalogschlüssel, deren Kategorie oder Name den Begriff enthält: [(Katalog, Kategorie, Name)]."""
+    t = begriff.upper()
+    treffer = []
+    for datei in (KATALOG, KATALOG_YOGA, pfade.KATALOGE / "Mobility.json", pfade.KATALOGE / "Pilates.json"):
+        if not datei.exists():
+            continue
+        for c, ns in sorted(lade_katalog(datei).items()):
+            for n in sorted(ns):
+                if t in n or t in c:
+                    treffer.append((datei.stem, c, n))
+    return treffer
+
+
 def anmelden(interaktiv=True):
     """Token-Login; ohne Tokens fragt es nach Passwort und MFA. interaktiv=False (launchd): Ausnahme statt Abfrage."""
     from garminconnect import Garmin
@@ -351,9 +365,9 @@ def aufraeumen(dateien, trocken):
 BEISPIEL_FLAG = False
 
 
-def anmelden_erlaubt():
+def anmelden_erlaubt(beispiel=None):
     """Anmelden für eine Aktion gegen das Konto; im Beispielmodus nur mit --beispiel."""
-    pfade.garmin_erlaubt(BEISPIEL_FLAG)
+    pfade.garmin_erlaubt(BEISPIEL_FLAG if beispiel is None else beispiel)
     return anmelden()
 
 
@@ -369,96 +383,45 @@ def termin_id(g, wid, datum, antwort):
     return None
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("plan", nargs="*")
-    ap.add_argument("--trocken", action="store_true", help="nichts hochladen, nur prüfen und JSON schreiben")
-    ap.add_argument("--planen", action="store_true", help="Workouts am Datum in den Kalender eintragen")
-    ap.add_argument("--loeschen", action="store_true", help="vom Skript angelegte Workouts entfernen")
-    ap.add_argument("--suche", help="Übungskatalog nach Begriff durchsuchen")
-    ap.add_argument("--nur", help="nur Workouts, deren Name diesen Text enthält")
-    ap.add_argument("--neu-planen", action="store_true",
-                    help="mit --planen: Termine erst entfernen, dann in der Reihenfolge der Plan-Datei neu setzen")
-    ap.add_argument("--aufraeumen", action="store_true",
-                    help="Skript-Workouts der Phasen dieser Dateien löschen, die in keiner Datei mehr vorkommen")
-    ap.add_argument("--beispiel", action="store_true",
-                    help="ohne einstellungen.json trotzdem mit dem Garmin-Konto arbeiten (Beispielmodus)")
-    a = ap.parse_args()
-    global BEISPIEL_FLAG
-    BEISPIEL_FLAG = a.beispiel
-    pfade.hinweis()
-
-    if a.suche:
-        t = a.suche.upper()
-        treffer = 0
-        for datei in (KATALOG, KATALOG_YOGA, pfade.KATALOGE / "Mobility.json", pfade.KATALOGE / "Pilates.json"):
-            if not datei.exists():
-                continue
-            for c, ns in sorted(lade_katalog(datei).items()):
-                for n in sorted(ns):
-                    if t in n or t in c:
-                        print(f"{datei.stem:9}  {c}/{n}")
-                        treffer += 1
-        if not treffer:
-            print(f"Nichts gefunden für '{a.suche}' in {pfade.KATALOGE}"
-                  + (" (Beispielmodus: nur ein Auszug; voller Katalog nach 'python3 kataloge_laden.py')." if pfade.BEISPIELMODUS else "."),
-                  file=sys.stderr)
-        return
-
-    if a.loeschen:
-        if not LOG.exists():
-            print("Nichts zu löschen.")
-            return
-        g = anmelden_erlaubt()
-        rest = []
-        for e in json.loads(LOG.read_text(encoding="utf-8")):
-            try:
-                g.delete_workout(e["id"])
-                print(f"gelöscht: {e['name']}")
-            except Exception as ex:
-                print(f"! {e['name']}: {ex}")
-                rest.append(e)
-        if rest:
-            LOG.write_text(json.dumps(rest, ensure_ascii=False, indent=2), encoding="utf-8")
-        else:
-            LOG.unlink()
-        return
-
-    if not a.plan:
-        ap.error("Plan-Datei fehlt")
-    if a.aufraeumen:
-        return aufraeumen(a.plan, a.trocken)
-    if len(a.plan) > 1:
-        ap.error("bitte eine Plan-Datei (mehrere nur mit --aufraeumen)")
-    a.plan = a.plan[0]
-    plan = json.loads(Path(a.plan).read_text(encoding="utf-8"))
-    if pfade.BEISPIEL in Path(a.plan).resolve().parents or str(plan.get("_hinweis", "")).startswith("Beispiel"):
+def vorbereiten(plan, plan_pfad=None, nur=None):
+    """Plan prüfen (Abbruch bei Fehlern), optional auf --nur filtern, Übersicht drucken, Garmin-JSON bauen.
+    Liefert (weg, payloads, zeitraum); weg = Workouts mit "in_garmin": false."""
+    if (plan_pfad and pfade.BEISPIEL in Path(plan_pfad).resolve().parents) or str(plan.get("_hinweis", "")).startswith("Beispiel"):
         print("Hinweis: Das ist eine Beispiel-Datei – ein Beispiel, kein Trainingsplan für dich.", file=sys.stderr)
-    pruefe_plan(plan)
-    if a.nur:
-        plan["workouts"] = [w for w in plan["workouts"] if a.nur in w["name"]]
+    fehler = pruefe_plan(plan)
+    if fehler:
+        sys.exit("Plan-Datei fehlerhaft:\n  " + "\n  ".join(fehler))
+    if nur:
+        plan["workouts"] = [w for w in plan["workouts"] if nur in w["name"]]
         if not plan["workouts"]:
-            sys.exit(f"Kein Workout mit '{a.nur}' im Namen.")
+            sys.exit(f"Kein Workout mit '{nur}' im Namen.")
     for w in plan["workouts"]:
         uebersicht(w)
     alle_daten = [d for w in plan["workouts"] for d in daten(w)]
     zeitraum = plan.get("zeitraum") or ([min(alle_daten), max(alle_daten)] if alle_daten else None)
-    im_zeitraum = lambda d: zeitraum is not None and zeitraum[0] <= d <= zeitraum[1]
     weg = [w for w in plan["workouts"] if w.get("in_garmin") is False]
     plan["workouts"] = [w for w in plan["workouts"] if w.get("in_garmin") is not False]
     payloads = [(w, baue_workout(w, plan.get("seitenpause", 0))) for w in plan["workouts"]]
+    return weg, payloads, zeitraum
 
-    if a.trocken:
-        out = Path(a.plan).with_suffix(".garmin.json")
-        if pfade.BEISPIELMODUS:                 # im Beispielmodus nie neben die Eingabe schreiben
-            out = pfade.SCHREIBEN / out.name
-        out.write_text(json.dumps([p for _, p in payloads], ensure_ascii=False, indent=2), encoding="utf-8")
-        print(f"\nTrockenlauf ok, nichts hochgeladen. Garmin-JSON zur Ansicht: {out if pfade.BEISPIELMODUS else out.name}")
-        return
 
-    pfade.garmin_erlaubt(BEISPIEL_FLAG)        # vor dem Import: im Beispielmodus ohne --beispiel sofort Schluss
+def trocken_schreiben(payloads, plan_pfad):
+    """Garmin-JSON zur Ansicht neben die Plan-Datei (im Beispielmodus ins Temp-Verzeichnis)."""
+    out = Path(plan_pfad).with_suffix(".garmin.json")
+    if pfade.BEISPIELMODUS:                 # im Beispielmodus nie neben die Eingabe schreiben
+        out = pfade.SCHREIBEN / out.name
+    out.write_text(json.dumps([p for _, p in payloads], ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"\nTrockenlauf ok, nichts hochgeladen. Garmin-JSON zur Ansicht: {out if pfade.BEISPIELMODUS else out.name}")
+    return out
+
+
+def hochladen(weg, payloads, zeitraum, planen=False, neu_planen=False, beispiel=False):
+    """Workouts anlegen bzw. aktualisieren, optional einplanen; erstellt.json fortschreiben.
+    weg = Workouts mit "in_garmin": false, payloads = [(Workout, Garmin-JSON)] aus vorbereiten()."""
+    im_zeitraum = lambda d: zeitraum is not None and zeitraum[0] <= d <= zeitraum[1]
+    pfade.garmin_erlaubt(beispiel)        # vor dem Import: im Beispielmodus ohne --beispiel sofort Schluss
     from garminconnect import GarminConnectNotFoundError
-    g = anmelden_erlaubt()
+    g = anmelden_erlaubt(beispiel)
     log = json.loads(LOG.read_text(encoding="utf-8")) if LOG.exists() else []
     print()
     for w in weg:            # nicht (mehr) in Garmin: Termine im Zeitraum raus, Workout ohne Termine löschen
@@ -503,14 +466,14 @@ def main():
         e["hash"] = hashlib.sha1(json.dumps(p, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:12]
         LOG.write_text(json.dumps(log, ensure_ascii=False, indent=2), encoding="utf-8")
 
-        if a.planen:
+        if planen:
             termine = e.setdefault("termine", {})
             if "date" in e:                      # altes Log-Format: ein Termin
                 termine[e.pop("date")] = e.pop("termin", None)
             soll = daten(w)
             geplant = e.setdefault("geplant_mit", {})
             veraltet |= {d for d in termine if im_zeitraum(d) and d in soll and d >= heute and geplant.get(d) != e["hash"]}
-            for d in [d for d in termine if im_zeitraum(d) and (d not in soll or a.neu_planen)]:
+            for d in [d for d in termine if im_zeitraum(d) and (d not in soll or neu_planen)]:
                 if termine[d]:
                     try:
                         g.unschedule_workout(termine[d])
@@ -526,7 +489,7 @@ def main():
 
     # Tag für Tag einplanen: Garmin zeigt die Einträge eines Tages in der Reihenfolge,
     # in der sie eingeplant wurden – also wie die Workouts in der Plan-Datei stehen.
-    if veraltet and not a.neu_planen:      # ganzen Tag neu setzen, damit die Reihenfolge der Plan-Datei bleibt
+    if veraltet and not neu_planen:      # ganzen Tag neu setzen, damit die Reihenfolge der Plan-Datei bleibt
         print(f"\nInhalt geändert, Termine neu: {', '.join(sorted(veraltet))}")
         for w, e in eintraege:
             for d in [d for d in e["termine"] if d in veraltet]:
@@ -551,6 +514,69 @@ def main():
             if neu:
                 print(f"Kalender {d}: {' · '.join(neu)}")
     print("\nFertig. In Connect prüfen, dann Uhr synchronisieren.")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("plan", nargs="*")
+    ap.add_argument("--trocken", action="store_true", help="nichts hochladen, nur prüfen und JSON schreiben")
+    ap.add_argument("--planen", action="store_true", help="Workouts am Datum in den Kalender eintragen")
+    ap.add_argument("--loeschen", action="store_true", help="vom Skript angelegte Workouts entfernen")
+    ap.add_argument("--suche", help="Übungskatalog nach Begriff durchsuchen")
+    ap.add_argument("--nur", help="nur Workouts, deren Name diesen Text enthält")
+    ap.add_argument("--neu-planen", action="store_true",
+                    help="mit --planen: Termine erst entfernen, dann in der Reihenfolge der Plan-Datei neu setzen")
+    ap.add_argument("--aufraeumen", action="store_true",
+                    help="Skript-Workouts der Phasen dieser Dateien löschen, die in keiner Datei mehr vorkommen")
+    ap.add_argument("--beispiel", action="store_true",
+                    help="ohne einstellungen.json trotzdem mit dem Garmin-Konto arbeiten (Beispielmodus)")
+    a = ap.parse_args()
+    global BEISPIEL_FLAG
+    BEISPIEL_FLAG = a.beispiel
+    pfade.hinweis()
+
+    if a.suche:
+        treffer = suche(a.suche)
+        for stem, c, n in treffer:
+            print(f"{stem:9}  {c}/{n}")
+        if not treffer:
+            print(f"Nichts gefunden für '{a.suche}' in {pfade.KATALOGE}"
+                  + (" (Beispielmodus: nur ein Auszug; voller Katalog nach 'python3 kataloge_laden.py')." if pfade.BEISPIELMODUS else "."),
+                  file=sys.stderr)
+        return
+
+    if a.loeschen:
+        if not LOG.exists():
+            print("Nichts zu löschen.")
+            return
+        g = anmelden_erlaubt()
+        rest = []
+        for e in json.loads(LOG.read_text(encoding="utf-8")):
+            try:
+                g.delete_workout(e["id"])
+                print(f"gelöscht: {e['name']}")
+            except Exception as ex:
+                print(f"! {e['name']}: {ex}")
+                rest.append(e)
+        if rest:
+            LOG.write_text(json.dumps(rest, ensure_ascii=False, indent=2), encoding="utf-8")
+        else:
+            LOG.unlink()
+        return
+
+    if not a.plan:
+        ap.error("Plan-Datei fehlt")
+    if a.aufraeumen:
+        return aufraeumen(a.plan, a.trocken)
+    if len(a.plan) > 1:
+        ap.error("bitte eine Plan-Datei (mehrere nur mit --aufraeumen)")
+    a.plan = a.plan[0]
+    plan = json.loads(Path(a.plan).read_text(encoding="utf-8"))
+    weg, payloads, zeitraum = vorbereiten(plan, a.plan, a.nur)
+    if a.trocken:
+        trocken_schreiben(payloads, a.plan)
+        return
+    hochladen(weg, payloads, zeitraum, a.planen, a.neu_planen, BEISPIEL_FLAG)
 
 
 if __name__ == "__main__":
