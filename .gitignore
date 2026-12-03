@@ -8,9 +8,14 @@ Exercises.json
 Yoga.json
 Mobility.json
 Pilates.json
+*.properties
 !beispiel/katalog_auszug/*.json
+!beispiel/katalog_auszug/*.properties
 # Plan-Dateien, Kalender, Tagebücher außerhalb des Beispiels
 p*_w*.json
+k*_w*.json
+*.plan.txt
+!beispiel/*.plan.txt
 *.ics
 *.csv
 *.tsv

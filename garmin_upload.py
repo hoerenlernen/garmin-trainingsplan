@@ -539,6 +539,16 @@ def main():
         treffer = suche(a.suche)
         for stem, c, n in treffer:
             print(f"{stem:9}  {c}/{n}")
+        import katalog
+        idx = katalog.Index()
+        if idx.mit_namen:                       # zusätzlich über Garmins deutsche/englische Namen
+            alte = {f"{c}/{n}" for _, c, n in treffer}
+            namen = [e for e in idx.finde(a.suche, 25) if e.schluessel not in alte]
+            if namen:
+                print("über Namen:" if treffer else "Über Namen:")
+                for e in namen:
+                    print(f"{e.katalog:9}  {e.schluessel:45} {e.anzeige()}")
+            treffer = treffer or namen
         if not treffer:
             print(f"Nichts gefunden für '{a.suche}' in {pfade.KATALOGE}"
                   + (" (Beispielmodus: nur ein Auszug; voller Katalog nach 'python3 kataloge_laden.py')." if pfade.BEISPIELMODUS else "."),
