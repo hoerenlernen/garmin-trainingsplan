@@ -54,10 +54,10 @@ Du kannst Plan-Dateien auch von Hand schreiben. Ein vollständiges Beispiel: [be
 | --- | --- |
 | `name` | Name in Garmin Connect (das Skript hängt ` ·S` an, um eigene Workouts zu erkennen). Muss über alle Plan-Dateien eindeutig sein. Gleicher Name in mehreren Dateien = dasselbe Workout (dann auch gleicher Inhalt) |
 | `sport` | `kraft` (Standard), `yoga`, `cardio`, `rad_indoor` (Garmin-Sportart Radfahren; drinnen oder draußen wählt man beim Start auf der Uhr) |
-| `date` | ein Datum `"JJJJ-MM-TT"` oder eine Liste. Ohne Datum nur in die Bibliothek |
+| `date` | ein Datum `"JJJJ-MM-TT"` oder eine Liste. Ohne Datum nur in die Bibliothek (und nicht im Tagebuch). Termine werden an jedem Datum eingetragen, auch in der Vergangenheit |
 | `description` | Beschreibung, höchstens 1000 Zeichen (Garmin kürzt) |
 | `warmup` | `"standard"` = Aufwärmen aus `aufwaermen.json` (Oberkörper oder Unterkörper nach dem Namen), `"oberkoerper"`/`"unterkoerper"` erzwingt eins · `{"text", "time", "puls"?}` = Countdown in Sekunden, optional mit Puls-Ziel · Text = Schritt bis zur Runden-Taste |
-| `rampe` | Aufwärmsätze der ersten Hauptübung (nur bei Standard-Aufwärmen): Liste von Wiederholungen `[1, 2]`, `{"hold": [5, 10]}` in Sekunden, `false` = keine. Ohne Angabe: Oberkörper 1 und 2 Wdh., Unterkörper 1 leichter Satz |
+| `rampe` | Aufwärmsätze der ersten Hauptübung (nur bei Standard-Aufwärmen): Liste von Wiederholungen `[1, 2]`, `{"hold": [5, 10]}` in Sekunden, `false` = keine. Ohne Angabe: Oberkörper 1 und 2 Wdh. (bei `hold`: ⅓ und ⅔ der Haltezeit), Unterkörper 1 leichter Satz (bei `hold`: volle Zeit). 60 s Pause zwischen den Aufwärmsätzen, vor Satz 1 die Satzpause, höchstens 120 s (bei `lap` die volle Pause) |
 | `blocks` | Übungen in Reihenfolge (Pflicht) |
 | `cooldown` | Text, Schritt bis zur Runden-Taste |
 | `in_garmin` | `false` = steht im Plan und im Tagebuch, kommt aber nicht nach Garmin (vorhandene Termine im Zeitraum werden entfernt) |
@@ -69,18 +69,18 @@ Genau eins von `reps`, `hold`, `lap`.
 | Feld | Bedeutung |
 | --- | --- |
 | `name` | Name auf der Uhr |
-| `sets` | Sätze; bei 1 ohne Wiederholungsgruppe |
+| `sets` | Sätze (praktisch Pflicht); bei 1 ohne Wiederholungsgruppe |
 | `reps` | Wiederholungen; als Liste (`[5, 4, 4, 4, 4]`) eine Pyramide, dann muss `sets` der Länge entsprechen |
 | `hold` | Sekunden (Countdown) |
 | `lap` | `true` = Stoppuhr bis zur Runden-Taste; die Dauer jedes Versuchs wird gespeichert |
 | `rest` | Pause nach jedem Satz in Sekunden. Bei `rad_indoor` ist sie „Erholung“ (locker weiterfahren) |
-| `sides` | z. B. `["rechts", "links"]`: je Satz ein Schritt pro Seite |
+| `sides` | z. B. `["rechts", "links"]`: je Satz ein Schritt pro Seite. Die Werte sind frei und erscheinen nur auf der Uhr |
 | `side_rest` | Pause zwischen den Seiten, überschreibt `seitenpause` |
 | `note` | erscheint auf der Uhr hinter dem Namen (Schritt-Notiz, max. 500 Zeichen) |
-| `kg` | Gewicht je Arbeitssatz in Garmins Gewichtsfeld |
-| `puls` | Puls-Ziel des Schritts `[unten, oben]` in Schlägen pro Minute. Pausen bleiben ohne Ziel |
+| `kg` | Gewicht je Arbeitssatz in Garmins Gewichtsfeld (nicht bei Aufwärmsätzen) |
+| `puls` | Puls-Ziel des Schritts `[unten, oben]` in Schlägen pro Minute, ganze Zahlen 40–220. Pausen bleiben ohne Ziel |
 | `vor_hauptteil` | `true` = Block gehört vor den Hauptteil (z. B. Athletik); die Aufwärmsätze kommen danach |
-| `garmin` | Katalogschlüssel `KATEGORIE/NAME` (suchen mit `garmin_upload.py --suche`). Fehlt er, ist der Schritt reiner Text. Yoga-Workouts werden gegen `Yoga.json` geprüft |
+| `garmin` | Katalogschlüssel `KATEGORIE/NAME` (suchen mit `garmin_upload.py --suche`). Über ihn kennen Uhr und Connect die Übung samt Muskelgruppen (Haupt- und Hilfsmuskeln, Muskelkarte). Fehlt er, ist der Schritt reiner Text ohne Muskelgruppen und ohne Zuordnung in der Aktivität (Satzliste, Statistik je Übung). Geprüft wird gegen `Exercises.json`, bei Yoga-Workouts gegen `Yoga.json`; Schlüssel aus Mobility/Pilates werden nicht angenommen |
 
 Spannen wie „8–12“ schreibt man als unteren Wert in `reps` und die Spanne in `note`.
 

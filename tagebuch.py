@@ -15,6 +15,9 @@ from pathlib import Path
 
 import pfade
 
+if not pfade.TAGEBUCH_KONFIG.exists() and not pfade.BEISPIELMODUS:
+    sys.exit(f"tagebuch.json fehlt: {pfade.TAGEBUCH_KONFIG} – Vorlage beispiel/tagebuch.json kopieren und anpassen "
+             "(docs/tagebuch.md).")
 KONFIG = json.loads((pfade.TAGEBUCH_KONFIG if pfade.TAGEBUCH_KONFIG.exists()
                      else pfade.BEISPIEL / "tagebuch.json").read_text(encoding="utf-8"))
 KOPF = ["Datum", "Tag", "Bereich", "Feld", "Soll", "Ist", "Skala / Einheit", "Notiz"]
@@ -107,8 +110,10 @@ def zeilen(phase, n, plan_ordner=None):
     if not datei.exists():
         sys.exit(f"Plan-Datei fehlt: {datei} – erst ics_zu_wochen.py laufen lassen oder --plaene angeben.")
     plan = json.loads(datei.read_text(encoding="utf-8"))
-    daten = lambda w: [w["date"]] if isinstance(w["date"], str) else w["date"]
+    daten = lambda w: [w["date"]] if isinstance(w.get("date"), str) else w.get("date") or []   # ohne Datum: nicht im Tagebuch
     tage = sorted({d for w in plan["workouts"] for d in daten(w)})
+    if not tage:
+        sys.exit(f"{datei.name}: kein Workout mit Datum – nichts fürs Tagebuch.")
     mo = datetime.date.fromisoformat(tage[0])
     mo -= datetime.timedelta(days=mo.weekday())
     masse = KONFIG.get("masse")
@@ -177,6 +182,7 @@ def main():
         csv.writer(buf, delimiter=";", lineterminator="\n").writerows([KOPF] + rows)
         datei.write_text(buf.getvalue(), encoding="utf-8-sig")
         print(f"{datei.name}: {len(rows)} Zeilen")
+    print(f"→ {ziel}")
 
 
 if __name__ == "__main__":

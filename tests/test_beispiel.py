@@ -53,6 +53,26 @@ class Beispiel(unittest.TestCase):
         self.lauf("ics_zu_wochen.py", BEISPIEL / "phase2_beispiel.ics", "--ziel", mit, "--testwerte", tw)
         self.assertNotEqual((ohne / "p2_w1.json").read_text(), (mit / "p2_w1.json").read_text())
 
+    def test_ohne_yin_cool_down(self):
+        u = json.loads((BEISPIEL / "uebungen.json").read_text(encoding="utf-8"))
+        del u["regel_workouts"]["Yin Cool Down"]
+        datei = self.t / "uebungen_ohne_yin.json"
+        datei.write_text(json.dumps(u, ensure_ascii=False), encoding="utf-8")
+        ziel = self.t / "p1_ohne_yin"
+        self.lauf("ics_zu_wochen.py", BEISPIEL / "phase1_beispiel.ics", "--ziel", ziel, "--uebungen", datei)
+        ws = json.loads((ziel / "p1_w1.json").read_text(encoding="utf-8"))["workouts"]
+        self.assertFalse([w for w in ws if "Yin Cool Down" in w["name"]])
+        self.assertTrue(all("Yin Cool Down" not in w.get("description", "") for w in ws))
+
+    def test_tagebuch_ohne_datum(self):
+        plaene = self.t / "ohne_datum"
+        plaene.mkdir()
+        (plaene / "p1_w1.json").write_text(json.dumps({"workouts": [{"name": "P1 X", "blocks": []}]}))
+        r = self.lauf("tagebuch.py", "--phase", "1", "1", "--plaene", plaene, "--ziel", self.t / "tb_x", ok=False)
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("kein Workout mit Datum", r.stderr)
+        self.assertNotIn("Traceback", r.stderr)
+
     def test_upload_trocken(self):
         r = self.lauf("garmin_upload.py", BEISPIEL / "plan_beispiel.json", "--trocken")
         self.assertIn("Trockenlauf ok", r.stdout)

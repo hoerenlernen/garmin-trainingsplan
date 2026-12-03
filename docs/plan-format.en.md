@@ -59,10 +59,10 @@ Field names and some values are German. They are explained below.
 | --- | --- |
 | `name` | name in Garmin Connect (the script appends ` ·S` to recognise its own workouts). Must be unique across all plan files. The same name in several files means the same workout, so the content must match too |
 | `sport` | `kraft` (strength, default), `yoga`, `cardio`, `rad_indoor` (Garmin sport "cycling"; indoor or outdoor is chosen on the watch when you start) |
-| `date` | one date `"YYYY-MM-DD"` or a list. Without a date: library only |
+| `date` | one date `"YYYY-MM-DD"` or a list. Without a date: library only (and not in the diary). Entries are created for every date, past ones included |
 | `description` | description, max. 1000 characters (Garmin truncates) |
 | `warmup` | `"standard"` = warm-up from `aufwaermen.json` (upper or lower body, chosen from the workout name). `"oberkoerper"`/`"unterkoerper"` forces one. `{"text", "time", "puls"?}` = countdown in seconds, with an optional heart-rate target. Plain text = step until the lap button |
-| `rampe` ("ramp") | warm-up sets for the first main exercise (standard warm-up only): list of reps `[1, 2]`, `{"hold": [5, 10]}` in seconds, `false` = none. Default: upper body 1 and 2 reps, lower body 1 light set |
+| `rampe` ("ramp") | warm-up sets for the first main exercise (standard warm-up only): list of reps `[1, 2]`, `{"hold": [5, 10]}` in seconds, `false` = none. Default: upper body 1 and 2 reps (with `hold`: ⅓ and ⅔ of the hold time), lower body 1 light set (with `hold`: full time). 60 s rest between warm-up sets; before set 1 the block's rest, at most 120 s (full rest for `lap`) |
 | `blocks` | exercises in order (required) |
 | `cooldown` | text, step until the lap button |
 | `in_garmin` | `false` = part of plan and diary, but not sent to Garmin (existing calendar entries in the period are removed) |
@@ -74,18 +74,18 @@ Exactly one of `reps`, `hold`, `lap`.
 | Field | Meaning |
 | --- | --- |
 | `name` | name shown on the watch |
-| `sets` | number of sets. With 1, no repeat group |
+| `sets` | number of sets (in practice required). With 1, no repeat group |
 | `reps` | repetitions. A list (`[5, 4, 4, 4, 4]`) is a pyramid, and `sets` must equal its length |
 | `hold` | seconds (countdown) |
 | `lap` | `true` = stopwatch until the lap button. The duration of every attempt is stored |
 | `rest` | rest after each set in seconds. For `rad_indoor` it becomes "recovery" (keep pedalling easily) |
-| `sides` | e.g. `["right", "left"]`: one step per side per set |
+| `sides` | e.g. `["right", "left"]`: one step per side per set. Values are free text and only shown on the watch |
 | `side_rest` | rest between sides, overrides `seitenpause` |
 | `note` | shown on the watch after the name (step note, max. 500 characters) |
-| `kg` | weight per working set (Garmin's weight field) |
-| `puls` ("pulse") | heart-rate target for the step, `[low, high]` in beats per minute. Rest steps get no target |
+| `kg` | weight per working set (Garmin's weight field; not for warm-up sets) |
+| `puls` ("pulse") | heart-rate target for the step, `[low, high]` in beats per minute, integers 40–220. Rest steps get no target |
 | `vor_hauptteil` ("before main part") | `true` = block belongs before the main part (e.g. athletics). Warm-up sets come after it |
-| `garmin` | catalog key `CATEGORY/NAME` (search with `garmin_upload.py --suche`). Without it the step is text only. Yoga workouts are checked against `Yoga.json` |
+| `garmin` | catalog key `CATEGORY/NAME` (search with `garmin_upload.py --suche`). Through it the watch and Connect know the exercise and its muscle groups (primary and secondary, muscle map). Without it the step is text only, with no muscle groups and no exercise in the recorded activity (set list, per-exercise stats). Checked against `Exercises.json`, yoga workouts against `Yoga.json`; Mobility/Pilates keys are not accepted |
 
 Ranges such as "8–12" go into `reps` as the lower value, with the range in `note`.
 

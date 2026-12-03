@@ -4,8 +4,10 @@
 [plan-format.md](plan-format.md)). Die ICS ist die Quelle: Sie steht in deinem Kalender (z. B. Apple Kalender), du
 liest dort den Text, und der Konverter baut daraus die Workouts für die Uhr.
 
-Der Konverter versteht eine **bestimmte Schreibweise**, keinen beliebigen Freitext. Was er nicht kennt, meldet er mit
-Datum, Termin und Zeile. Er rät nicht, das Workout fehlt dann, und das Skript endet mit Fehlercode 2. Die
+Der Konverter versteht eine **bestimmte Schreibweise**, keinen beliebigen Freitext, und ist auf einen bestimmten
+Plan-Aufbau zugeschnitten (was fest ist und was sich abschalten lässt: [grenzen.md](grenzen.md)). Was er nicht kennt,
+meldet er mit Datum, Termin und Zeile. Er rät nicht, das Workout fehlt dann, und das Skript endet mit Fehlercode 2.
+Wer neu anfängt, schreibt Plan-Dateien besser erst von Hand ([erster-plan.md](erster-plan.md)). Die
 Schreibweise zeigen [beispiel/phase1_beispiel.ics](../beispiel/phase1_beispiel.ics) und `phase2_beispiel.ics` am besten.
 
 ```sh
@@ -24,8 +26,8 @@ python3 wochen_vergleich.py ORDNER_A ORDNER_B p1 [--nur-struktur]   # zwei Erzeu
   Eine Datei enthält genau eine Phase.
 - **INFO-Termin:** `P<Phase> INFO …` enthält Regeln für die Phase, z. B. „Zusatzlast beim Klimmzug erst ab Test ≥ 14“
   oder „NUR wenn Schmerz 8 Wochen ≤ 1/10 und Klimmzüge ≥ 12“. Eine Regel gilt weiter, bis eine spätere Phase sie ändert.
-- **Termin-Art:** `uebungen.json` → `"termine"` ordnet Namen per Regex einer Kategorie zu (Kraft, Handstand, Yoga,
-  Ausdauer, Beschwerde-Block, nicht in Garmin …), mit Sportart und ob er nach Garmin kommt.
+- **Termin-Art:** `uebungen.json` → `"termine"` ordnet Namen per Regex einer Kategorie zu (Tabelle unten).
+  Unbekannte Namen ergeben die Meldung „Termin-Art unbekannt“.
 - **Nicht in Garmin:** INFO, Ruhetag, Wochencheck, Maße + Fotos (stehen im Tagebuch).
 
 ## Beschreibung eines Krafttermins
@@ -80,8 +82,59 @@ Alles, was die ICS nicht weiß, und zwar **ohne Wochenwerte**:
 | `ausdauer` | Puls-Standardwerte (`puls.locker`, `puls.hart`), Referenz-Test, Texte je Wochentag (`Mi`, `Sa` …: `sport`, `vorn`, `hinten`) |
 | `tageszustand` | Übersetzung von Tageszustand-Bedingungen in die Notiz |
 | `testwerte` | Tagebuch-Feld „TEST …“ → Rechenschlüssel (z. B. `klimmzug_max`) |
-| `seitenpause`, `cardio` | Seitenpause, Texte für Ein-/Ausfahren |
+| `seitenpause`, `cardio` | Seitenpause; `cardio.einfahren`/`cardio.ausfahren`: Texte für Ein-/Ausfahren |
 | `weste_voll_kg` | Gewicht der vollen Gewichtsweste für „Weste voll …“ (Standard 20) |
+
+Pflicht sind `uebungen`, `termine`, `aufwaermen_ics`, `regel_workouts` (mit dem Beschwerde-Block, falls die ICS einen
+enthält), `ausdauer` (bei Ausdauer-Terminen), `testwerte`, `seitenpause`, `cardio`. Fehlt ein Pflichtschlüssel,
+bricht der Konverter mit einem Python-Fehler ab; am einfachsten von `beispiel/uebungen.json` ausgehen.
+
+### `termine`: Termin-Arten
+
+Je Eintrag `muster` (Regex auf den Namen ohne `P<n> W<n>`), `kategorie`, optional `sport`, `in_garmin: false` und
+`bloecke`. Der erste passende Eintrag gilt.
+
+| `kategorie` | Wirkung |
+| --- | --- |
+| `nicht_in_garmin` | kein Workout (INFO, Ruhetag, Wochencheck …) |
+| `kraft` | Krafttraining mit Abschnitten (Aufwärmen, Hauptteil …); zählt als Krafttag (Yin Cool Down, Beschwerde-Block) |
+| `handstand` | Skill-Training mit Countdown-Aufwärmen und Blöcken |
+| `yoga`, `yin`, `gehen` | einfache Termine; mit `bloecke: "yoga"` bzw. `"cardio"` aus Zeilen wie `Down Dog: Hatha 30–45 min` |
+| `ausdauer` | Cardio/Rad mit Puls-Zielen, Texte aus `ausdauer` |
+| `beschwerde` | eigener Termin des Beschwerde-Blocks (wird mit dem Block aus dem Training zusammengeführt) |
+
+Die Kategorie bestimmt auch die Reihenfolge am Tag (siehe unten).
+
+### `uebungen`: Felder je Übung
+
+| Feld | Bedeutung |
+| --- | --- |
+| `ics` | Liste von Namensanfängen in der ICS; der längste Treffer gewinnt |
+| `name` | Kurzname auf der Uhr |
+| `garmin` | Katalogschlüssel. **Ohne Schlüssel** wird der Schritt reiner Text (keine Muskelgruppen), ohne Warnung |
+| `sport` | `yoga` = Schlüssel gegen `Yoga.json` prüfen (sonst `Exercises.json`) |
+| `abschnitt` | Liste der Abschnitte, in denen der Eintrag gilt (sonst überall): `aufwaermen`, `haupt`, `athletik`, `block`, `test`, `funktionstest`, `standort`, `armbalancen`, `beschwerde`, `leiter`, `springseil`, `cardio`, `cardio_termin`, `yoga`, `danach`, `frei` |
+| `sets` | Satzzahl, wenn die ICS keine nennt |
+| `rest` | Standardpause in s, wenn die ICS keine nennt |
+| `art: "lap"` | Stoppuhr-Schritt (Runden-Taste) statt Wiederholungen |
+| `versuche: "reps"` | „N Versuche“ als Wiederholungen statt als Stoppuhr-Versuche |
+| `sides`, `side_rest`, `immer_seiten` | Seiten je Satz; `immer_seiten` auch ohne „je Seite“ in der ICS |
+| `note`, `note_vorn` | feste Notiz hinten bzw. vorn |
+| `vor_hauptteil` | Block kommt vor die Aufwärmsätze (z. B. Athletik) |
+| `rampe` | Aufwärmsätze, wenn dies die erste Hauptübung ist (Format wie im Plan) |
+| `klammer_in_name`, `klammer_in_note` | Klammertext der ICS-Zeile an den Namen bzw. in die Notiz |
+| `puls` | bei Ausdauer: Puls aus der Zeile in die Notiz |
+
+### `regel_workouts` und `ausdauer`
+
+- `regel_workouts["Yin Cool Down"]`: Workout-Inhalt im Plan-Format (`sport`, `description`, `blocks`, optional
+  `in_garmin`). **Optional:** Fehlt der Eintrag, gibt es kein Cool-down-Workout und Kraft-Workouts behalten ihren
+  Cool-down-Schritt.
+- `regel_workouts["<Beschwerde-Block>"]`: `description` und `cooldown` des eigenen Beschwerde-Workouts.
+- `ausdauer.puls.locker`/`ausdauer.puls.hart`: Standard-Pulsbereiche `"110–125"`, wenn die ICS keine nennt.
+- `ausdauer.referenz_einfahren` (s) und `ausdauer.referenz_note`: Einfahren und Notiz für Referenz-Tests.
+- `ausdauer.<Wochentag>` (`Mo` … `So`): `sport` (z. B. `rad_indoor`), `vorn`/`hinten` = Text vor bzw. hinter der
+  Beschreibung.
 
 Neue Übung: Garmin-Schlüssel mit `python3 garmin_upload.py --suche BEGRIFF` finden, Eintrag ergänzen, neu erzeugen.
 
@@ -104,7 +157,16 @@ Neue Übung: Garmin-Schlüssel mit `python3 garmin_upload.py --suche BEGRIFF` fi
 ## Testwerte und Bedingungen
 
 Ab Phase 2 liest der Konverter die Zeilen „TEST …“ aus dem Tagebuch der letzten Testwoche der Vorphase
-(`trainingstagebuch_*_phase<N-1>-woche*.csv`), fragt jeden Wert ab und speichert ihn in `testwerte.json`.
+(`trainingstagebuch_*_phase<N-1>-woche*.csv`), fragt jeden Wert ab und speichert ihn in `testwerte.json` im
+Datenordner:
+
+```json
+{"2": {"TEST Klimmzug Maximum": 14, "TEST L-Sit Maximum": 18}}
+```
+
+Schlüssel ist die Phase, darin die Tagebuch-Felder. `uebungen.json` → `testwerte` übersetzt sie in Rechenschlüssel.
+**Ausgewertet** werden nur `klimmzug_max`, `lsit_max` und die Beschwerde (Höchstwert aus den Tagebüchern), alle
+anderen nur gespeichert. Antworten auf Rückfragen wie „3 × 10 erreicht?“ landen ebenfalls dort.
 
 **Grundsatz:** Testwerte und Phasenstand entscheidet der Konverter beim Erzeugen. Änderungen zeigt er an und
 schreibt sie erst nach Rückfrage. Den Tageszustand („Schmerz heute“) entscheidet er nie: Der Block bleibt, die
@@ -121,4 +183,5 @@ Bedingung steht vorn in der Notiz.
 | `X, ab 3 × 10: Y – a bzw. b` | fragt einmal je Phase, ob 3 × 10 erreicht ist (Antwort in `testwerte.json`) |
 | INFO: `Zusatzlast beim Klimmzug erst ab Test ≥ N` | sonst gleicher Klimmzug ohne Zusatzlast |
 
-Ohne Terminal (z. B. in Tests) fragt der Konverter nicht, sondern nimmt den Vorschlag bzw. „nein“.
+Ohne Terminal (z. B. in Tests) fragt der Konverter nicht, sondern nimmt den Vorschlag bzw. „nein“. Wird die
+Rückfrage „So schreiben?“ mit nein beantwortet, endet er mit Fehlercode 1 und schreibt nichts.

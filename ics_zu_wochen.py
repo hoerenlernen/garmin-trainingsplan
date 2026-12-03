@@ -99,6 +99,9 @@ def teile(*xs):
 # ---------------- Zuordnung ----------------
 class Zuordnung:
     def __init__(self, pfad):
+        if not Path(pfad).exists():
+            sys.exit(f"uebungen.json fehlt: {pfad} – Vorlage beispiel/uebungen.json in den Datenordner kopieren "
+                     "und anpassen (docs/ics-format.md).")
         self.d = json.loads(Path(pfad).read_text(encoding="utf-8"))
         self.uebungen = self.d["uebungen"]
 
@@ -750,17 +753,20 @@ def woche_bauen(phase, n, evs, z, verschiebung, meldungen, vorwoche, hinweise):
         w = {"name": name, "description": vorlage["description"], "blocks": copy.deepcopy(g["inhalt"]),
              "cooldown": vorlage["cooldown"]}
         eintraege.append({"w": w, "kategorie": "beschwerde", "tag": g["tage"][0], "zeit": g["zeit"], "tage": g["tage"]})
-    # Yin Cool Down nach jedem Krafttag
+    # Yin Cool Down nach jedem Krafttag (nur wenn regel_workouts ihn enthält)
+    yin_cd = z.d["regel_workouts"].get("Yin Cool Down")
     krafttage = sorted({r["tag"] for r in rohe if r["krafttag"]})
-    if krafttage:
-        w = {"name": f"P{phase} W{n} Yin Cool Down", **copy.deepcopy(z.d["regel_workouts"]["Yin Cool Down"])}
+    if krafttage and yin_cd:
+        w = {"name": f"P{phase} W{n} Yin Cool Down", **copy.deepcopy(yin_cd)}
         eintraege.append({"w": w, "kategorie": "yin_cd", "tag": krafttage[0], "zeit": datetime.time(23), "tage": krafttage})
     for e in eintraege:     # Krafttraining ohne Cool-down-Schritt: danach kommen Beschwerde-Block und Yin Cool Down
         if e["kategorie"] == "kraft" and e["krafttag"]:
-            e["w"].pop("cooldown", None)
-            nach = [blk] if e["beschwerde"] else []
-            text = "Danach: " + ", dann ".join(nach + [COOLDOWN_ANZEIGE]) + "."
-            e["w"]["description"] = " ".join(x for x in [e["w"].get("description"), text] if x)
+            if yin_cd:
+                e["w"].pop("cooldown", None)
+            nach = ([blk] if e["beschwerde"] else []) + ([COOLDOWN_ANZEIGE] if yin_cd else [])
+            if nach:
+                text = "Danach: " + ", dann ".join(nach) + "."
+                e["w"]["description"] = " ".join(x for x in [e["w"].get("description"), text] if x)
     # gleiche Workouts an mehreren Tagen zusammenlegen, gleicher Name mit anderem Inhalt: Wochentag anhängen
     fertig = []
     for e in eintraege:
@@ -1061,10 +1067,11 @@ def main():
     gemeinsame_namen(phase, wochen)
     # schreiben
     geschrieben = 0
+    vorhanden = []
     for n, ws in wochen.items():
         datei = ziel / f"p{phase}_w{n}.json"
         if datei.exists() and not args.ueberschreiben:
-            meldungen.append(f"{datei}: gibt es schon, nicht überschrieben (--ueberschreiben)")
+            vorhanden.append(datei.name)
             continue
         ende = start + datetime.timedelta(days=7 * (n - 1) + 6)
         info = (f"P{phase} Woche {n} ({start + datetime.timedelta(days=7 * (n - 1)):%d.%m.}–{ende:%d.%m.%Y}), erzeugt von "
@@ -1085,10 +1092,16 @@ def main():
         print(f"{datei.name}: {len(ws)} Workouts, {sum(len(w['date']) if isinstance(w['date'], list) else 1 for w in ws)} Termine")
     for h in hinweise:
         print("Hinweis:", h)
+    if geschrieben:
+        print(f"→ {ziel}")
+    if vorhanden:
+        print(f"\n{len(vorhanden)} Dateien gibt es schon in {ziel}, nicht überschrieben (--ueberschreiben): "
+              + ", ".join(vorhanden))
     if meldungen:
         print(f"\n{len(meldungen)} Meldungen (diese Workouts fehlen):")
         for m in meldungen:
             print("  " + m)
+    if meldungen or vorhanden:
         sys.exit(2)
 
 

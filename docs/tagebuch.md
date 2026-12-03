@@ -24,8 +24,13 @@ python3 tagebuch.py --phase 1 1 2 3 4
 ```
 
 Liest `p<Phase>_w<Woche>.json` aus dem Datenordner (oder `--plaene`) und legt die Datei an. Eine vorhandene Datei
-überschreibt es nie. Was hineinkommt, steht in **`tagebuch.json`** im Datenordner (Vorlage:
-[beispiel/tagebuch.json](../beispiel/tagebuch.json)):
+überschreibt es nie. Workouts ohne `date` kommen nicht ins Tagebuch. Was hineinkommt, steht in **`tagebuch.json`**
+im Datenordner (Vorlage: [beispiel/tagebuch.json](../beispiel/tagebuch.json)). Mit eigenen Einstellungen ist die
+Datei Pflicht, auch für `garmin_tageswerte.py`; nur im Beispielmodus wird die Vorlage genommen.
+Für jede Phase braucht es einen Block unter `phasen` (sonst „keine Einträge für Phase N“).
+
+**Pflicht** sind `tagescheck`, `automatisch` (alle 6 Rollen), `garmin_wochencheck` (alle 8 Rollen),
+`wochencheck_reihenfolge` und `phasen`. Der Rest ist optional.
 
 | Schlüssel | Inhalt |
 | --- | --- |
@@ -38,11 +43,19 @@ Liest `p<Phase>_w<Woche>.json` aus dem Datenordner (oder `--plaene`) und legt di
 | `regeln` | Schwellen: `gewicht_minus`, `ruhepuls_plus`, `hrv_naechte`, `schlaf_naechte`, `schlaf_hand_max`, `schlaf_score_minus` |
 | `quellen` | optional je Regel ein Verweis, der in Klammern hinter dem Hinweis steht (z. B. auf dein Konzept) |
 | `wochencheck_reihenfolge` | Reihenfolge der Wochencheck-Handfelder (Präfixe) |
+| `freitext_ab` | ab diesem Feld (Präfix) gelten die Wochencheck-Felder als Freitext; Unbekanntes kommt davor (Standard „Was lief gut“) |
 | `kraft_praefixe` | Workout-Namen mit diesem Anfang heißen im Tagebuch „Kraft …“ |
-| `masse` | Körpermaße (`felder`, `soll`, `einheit`, `foto`) |
-| `ruhetag` | Zeile am Sonntag |
-| `training_soll`, `training_soll_standard` | Soll-Text der Trainingszeilen je Workout-Name |
-| `phasen` → `"1"`, `"2"` … | je Phase: `masse_wochen`, `tageszeilen` (feste Zeilen in Woche/Tag), `workout_zeilen` (Zeilen am Tag bestimmter Workouts, z. B. Referenz- und Testwerte), `wochencheck` |
+| `masse` | Körpermaße: `felder` (Liste), `soll`, `einheit`, optional `foto` als `[Feld, Soll, Einheit]`; sonntags in den Wochen aus `masse_wochen` |
+| `ruhetag` | `[Feld, Soll]`: Zeile am Sonntag |
+| `training_soll` | Liste `{"enthaelt", "soll"}`: Soll-Text, wenn der Workout-Name den Text enthält. Optional `soll_wochentag` (`{"0": …}` = Montag … `"6"` = Sonntag) und `soll_nicht_in_garmin` |
+| `training_soll_standard` | Rückfall: `sonst`, `nicht_in_garmin`, `nicht_in_garmin_yoga` |
+| `phasen` → `"1"`, `"2"` … | je Phase: `masse_wochen` (Liste von Wochen), `tageszeilen`, `workout_zeilen`, `wochencheck` (siehe unten) |
+
+Je Phase:
+- `tageszeilen`: feste Zeilen `{"woche", "tag" (0 = Mo … 6 = So), "bereich", "feld", "soll", "einheit"}`.
+- `workout_zeilen`: `{"woche"?, "muster": {"Namensteil": [[Feld, Soll, Einheit], …]}}`: an jedem Tag mit einem Workout,
+  dessen Name den Teil enthält, kommen diese Zeilen in den Bereich Test (z. B. Referenz- und Testwerte). Ohne
+  `woche` in jeder Woche.
 
 `wochencheck`-Einträge: `{"feld", "soll", "einheit"}`. Dazu optional:
 - `soll_woche`: Sondertext für eine Woche, z. B. `{"6": "4, leichter (Deload)"}`.
@@ -53,6 +66,9 @@ Zeilen „TEST …“ (Bereich Test) liest `ics_zu_wochen.py` als Testwerte für
 `uebungen.json` → `testwerte`).
 
 ## Automatische Werte (garmin_tageswerte.py)
+
+Werte landen nur in Tagebüchern, die es schon gibt: erst `tagebuch.py`, dann `garmin_tageswerte.py`. Fehlende
+automatische Zeilen legt das Skript in vorhandenen Tagebüchern selbst an.
 
 Holt für die letzten 7 Tage (oder ab `--von`):
 - Ruhepuls, Nacht-HRV mit Band und Status,

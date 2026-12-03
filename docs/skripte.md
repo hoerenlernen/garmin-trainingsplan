@@ -8,7 +8,7 @@ laufen sie im Beispielmodus. `-h` zeigt bei jedem Skript alle Optionen.
 ```sh
 # 1. Wochen einer Phase aus der ICS erzeugen
 python3 ics_zu_wochen.py phase1_meinplan.ics
-# 2. Prüfen, ohne hochzuladen (schreibt pN_wM.garmin.json zur Ansicht)
+# 2. Prüfen, offline und ohne Login (schreibt p1_w1.garmin.json neben die Plan-Datei, im Beispielmodus ins Temp-Verzeichnis)
 python3 garmin_upload.py ~/Trainingsplan/daten/p1_w1.json --trocken
 # 3. Hochladen und in den Kalender eintragen, dann die Uhr synchronisieren
 python3 garmin_upload.py ~/Trainingsplan/daten/p1_w1.json --planen
@@ -24,11 +24,11 @@ python3 handstand_auswertung.py --tagebuch
 python3 garmin_upload.py PLAN.json --trocken          # nur prüfen, Garmin-JSON zur Ansicht schreiben
 python3 garmin_upload.py PLAN.json                    # Workouts anlegen bzw. aktualisieren, ohne Kalender
 python3 garmin_upload.py PLAN.json --planen           # dazu Kalendertermine
-python3 garmin_upload.py PLAN.json --planen --neu-planen   # alle Termine der Datei neu setzen
+python3 garmin_upload.py PLAN.json --planen --neu-planen   # alle Termine der Datei neu setzen (--neu-planen nur mit --planen)
 python3 garmin_upload.py PLAN.json --nur "Oberkörper A"    # nur Workouts mit diesem Text im Namen
 python3 garmin_upload.py --suche PULL_UP              # Übungskataloge durchsuchen
-python3 garmin_upload.py --aufraeumen p1_w*.json [--trocken]   # Skript-Workouts dieser Phasen löschen, die in keiner Datei mehr stehen
-python3 garmin_upload.py --loeschen                   # ALLES löschen, was in erstellt.json steht (Vorsicht)
+python3 garmin_upload.py --aufraeumen p1_w*[0-9].json --trocken   # verwaiste Workouts zeigen, dann ohne --trocken löschen
+python3 garmin_upload.py --loeschen                   # ALLES löschen, was in erstellt.json steht (ohne Trockenlauf, Vorsicht)
 ```
 
 - **Erneutes Hochladen** ist gefahrlos. Gleichnamige Workouts werden aktualisiert (gleiche ID). Geänderte Daten
@@ -36,6 +36,13 @@ python3 garmin_upload.py --loeschen                   # ALLES löschen, was in e
 - **Geänderter Inhalt:** Die Uhr lädt ein geändertes Workout nur über einen neuen Termin nach. Mit `--planen` setzt
   das Skript die Termine ab heute an den betroffenen Tagen neu (der ganze Tag, damit die Reihenfolge bleibt).
 - **Umbenennen** eines Workouts in der Plan-Datei legt ein neues an. Das alte bleibt stehen, also danach `--aufraeumen`.
+- **`--aufraeumen`** nimmt das erste Wort jedes Workout-Namens der übergebenen Dateien als Präfix (z. B. `P1 `) und
+  löscht jedes Skript-Workout aus `erstellt.json` mit diesem Präfix, das in keiner der Dateien (mehr) vorkommt oder
+  dort `"in_garmin": false` hat. Darum **immer alle Dateien der Phase** übergeben und Namen mit `P<Phase> ` beginnen.
+  Bei Namen ohne solches Präfix („Kraft A“) würde ein Aufruf mit nur einer Datei die Workouts der anderen Dateien
+  löschen. Vorher immer `--trocken`. Ein Glob wie `p1_w*.json` trifft auch `*.garmin.json`, daher `p1_w*[0-9].json`.
+- **Termine** werden an jedem Datum der Datei eingetragen, auch in der Vergangenheit. Wegen geänderten Inhalts neu
+  gesetzt werden nur Termine ab heute.
 - **Workout-Name in Connect:** Name aus der Plan-Datei plus ` ·S`.
 - **Beispielmodus:** Hochladen, Löschen und Aufräumen nur mit `--beispiel`.
 
@@ -68,11 +75,17 @@ Siehe [tagebuch.md](tagebuch.md).
 python3 garmin_tageswerte.py                     # letzte 7 Tage
 python3 garmin_tageswerte.py --von 2030-01-07    # ab Datum nachholen
 python3 garmin_tageswerte.py --trocken           # nur zeigen
-python3 garmin_tageswerte.py --nicht-interaktiv  # für launchd: keine Passwortabfrage, Fehler als Mitteilung, Exit 1
+python3 garmin_tageswerte.py --nicht-interaktiv  # für launchd/cron: nie nach dem Passwort fragen
 python3 garmin_tageswerte.py --ordner KOPIE --ohne-sperre   # Tests an einer Kopie des Tagebuch-Ordners
 ```
 
-Siehe [tagebuch.md](tagebuch.md#automatische-werte-garmin_tageswertepy) und für den täglichen Lauf [einrichtung.md](einrichtung.md#6-täglicher-lauf-macos-optional).
+- Jeder Fehler endet mit Exit 1, einer Zeile `FEHLER: …` im Log und auf macOS einer Mitteilung, mit und ohne
+  `--nicht-interaktiv`.
+- `--trocken` meldet sich trotzdem bei Garmin an (es holt ja die Werte) und schreibt ins Log, aber keine Daten.
+- Werte landen nur in Tagebüchern, **die es schon gibt** (sonst nur in TSV und Chart). Fehlende automatische Zeilen
+  legt das Skript in vorhandenen Tagebüchern selbst an.
+
+Siehe [tagebuch.md](tagebuch.md#automatische-werte-garmin_tageswertepy) und für den täglichen Lauf [einrichtung.md](einrichtung.md#6-täglicher-lauf-optional).
 
 ## handstand_auswertung.py
 
@@ -83,11 +96,13 @@ python3 handstand_auswertung.py --workout "TEST Handstand"
 python3 handstand_auswertung.py --tagebuch       # Kurzfassung in die Notiz der Tagebuchzeile
 ```
 
-Liest die Aktivitäten, die mit einem Workout „… Skill Handstand …“ gestartet wurden, und ordnet jeden Satz über
+Ein Spezialwerkzeug für Handstand-Training mit Stoppuhr-Schritten (`lap`). Liest die Aktivitäten, deren Name
+„… Skill Handstand …“ enthält (`--workout`), holt das zugehörige Workout aus Garmin und ordnet jeden Satz über
 `wktStepIndex` seinem Workout-Schritt zu. Stoppuhr-Übungen (`lap`) bekommen den Median, Countdown-Übungen die
 Einzelzeiten. Protokoll: `handstand_protokoll.csv` im Tagebuch-Ordner, jede Aktivität einmal. Zeitnah auswerten:
 Ändert sich das Workout später, passen ältere Aktivitäten nicht mehr. Die Stoppuhrzeit enthält das Hineingehen in
-die Position (etwas zu hoch, aber von Woche zu Woche vergleichbar).
+die Position (etwas zu hoch, aber von Woche zu Woche vergleichbar). Eine auf der Uhr umbenannte Aktivität wird nicht
+gefunden, Aufwärmschritte zählen nicht.
 
 ## kataloge_laden.py
 
@@ -97,6 +112,15 @@ Lädt Garmins Übungskataloge, siehe [einrichtung.md](einrichtung.md#4-garmins-�
 
 Sucht vor dem Veröffentlichen nach persönlichen Daten (eigene Sperrliste, optional als pre-commit-Hook, auch über
 die ganze git-History). Anleitung im Kopf der Datei.
+
+## Beispielmodus und `--beispiel`
+
+`garmin_upload.py`, `garmin_tageswerte.py` und `handstand_auswertung.py` greifen im Beispielmodus nur mit
+`--beispiel` auf dein Konto zu. `kataloge_laden.py` braucht im Beispielmodus `--ziel`.
+
+## Fehler und Exit-Codes
+
+Siehe [fehlerbehebung.md](fehlerbehebung.md).
 
 ## Umgebungsvariablen
 

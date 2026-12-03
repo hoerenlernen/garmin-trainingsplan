@@ -16,15 +16,16 @@ Pfade (Plan-Dateien, Kataloge, Log erstellt.json): einstellungen.json, siehe pfa
 Erneutes Hochladen einer geänderten Plan-Datei ersetzt gleichnamige Workouts (gleiche ID),
 statt Dubletten anzulegen. Mit --planen werden die Termine ab heute neu gesetzt, wenn sich der Inhalt
 seit dem Einplanen geändert hat: Die Uhr lädt ein geändertes Workout nur über einen neuen Termin nach. Achtung: Umbenennen in der Plan-Datei legt ein neues Workout an, das alte
-bleibt in Connect stehen (dann vorher --loeschen oder in Connect von Hand entfernen).
+bleibt in Connect stehen (danach --aufraeumen mit allen Plan-Dateien der Phase, siehe unten).
 
 Ein Workout kann in mehreren Wochen-Dateien stehen (gleicher Name, gleicher Inhalt). Termine fasst das Skript nur
 im Zeitraum der Datei an ("zeitraum": [von, bis], sonst erstes bis letztes Datum der Datei).
 "in_garmin": false = steht im Plan (Tagebuch), kommt aber nicht nach Garmin; vorhandene Termine im Zeitraum werden
 entfernt, ein Workout ohne Termine gelöscht. Spart Plätze auf der Uhr (sie speichert nur ~24 Trainings).
 
-  python3 garmin_upload.py --aufraeumen p0_w2.json p1_w*.json   # Skript-Workouts dieser Phasen löschen,
-                                                                # die in keiner der Dateien mehr vorkommen
+  python3 garmin_upload.py --aufraeumen p1_w*[0-9].json --trocken   # erst ansehen, dann ohne --trocken
+      Löscht Skript-Workouts, deren Name mit demselben ersten Wort beginnt wie ein Workout der Dateien ("P1 …")
+      und die in keiner der Dateien mehr vorkommen. Darum immer ALLE Dateien der Phase übergeben.
 
 Plan-Format (ausführlich mit allen Feldern: docs/plan-format.md):
   workouts[]: name, sport (kraft|yoga|cardio|rad_indoor), date (Datum oder Liste), description,
@@ -389,6 +390,7 @@ def main():
 
     if a.suche:
         t = a.suche.upper()
+        treffer = 0
         for datei in (KATALOG, KATALOG_YOGA, pfade.KATALOGE / "Mobility.json", pfade.KATALOGE / "Pilates.json"):
             if not datei.exists():
                 continue
@@ -396,6 +398,11 @@ def main():
                 for n in sorted(ns):
                     if t in n or t in c:
                         print(f"{datei.stem:9}  {c}/{n}")
+                        treffer += 1
+        if not treffer:
+            print(f"Nichts gefunden für '{a.suche}' in {pfade.KATALOGE}"
+                  + (" (Beispielmodus: nur ein Auszug; voller Katalog nach 'python3 kataloge_laden.py')." if pfade.BEISPIELMODUS else "."),
+                  file=sys.stderr)
         return
 
     if a.loeschen:

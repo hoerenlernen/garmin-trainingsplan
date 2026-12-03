@@ -572,6 +572,11 @@ def lauf(a):
     csv.writer(out, delimiter="\t", lineterminator="\n").writerows(tsv_zeilen)
     log(f"{tsv.name}: {schreiben_roh(tsv, tsv_text, out.getvalue(), tsv_mtime, a.ohne_sperre, a.trocken)}")
 
+    try:
+        import matplotlib  # noqa: F401  (nur für den Wochen-Chart)
+    except ImportError:
+        log("matplotlib fehlt: Wochen-Chart übersprungen (pip install -r requirements.txt).")
+        wochen_so = []
     for so in wochen_so:
         if not any(neu_daten.get((so - datetime.timedelta(days=i)).isoformat()) for i in range(7)):
             continue

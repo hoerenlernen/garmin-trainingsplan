@@ -9,7 +9,7 @@ Handstand-Versuche aus Garmin auswerten: Dauer jedes Versuchs und Median je Übu
 
 Grundlage: Aktivitäten, die mit einem Workout "… Skill Handstand …" auf der Uhr gestartet wurden.
 Jeder Satz der Aktivität trägt den Index seines Workout-Schritts (wktStepIndex); darüber wird er
-der Übung aus der Plan-Datei zugeordnet. Ergebnisse landen zusätzlich in handstand_protokoll.csv
+dem Schritt des aktuellen Workouts in Garmin zugeordnet. Ergebnisse landen zusätzlich in handstand_protokoll.csv
 (jede Aktivität nur einmal).
 
 Hinweis: Wird das Workout nach dem Training geändert (andere Schrittfolge), passen ältere
@@ -97,7 +97,7 @@ def ins_tagebuch(datum, feld_text, notiz):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--tage", type=int, default=14)
+    ap.add_argument("--tage", type=int, default=14, help="Aktivitäten der letzten N Tage (Standard 14)")
     ap.add_argument("--workout", default="Skill Handstand", help="Teil des Workout-Namens")
     ap.add_argument("--tagebuch", action="store_true", help="Ergebnis in die Notiz der Tagebuch-Zeile schreiben")
     ap.add_argument("--beispiel", action="store_true", help="ohne einstellungen.json ausdrücklich zulassen (Beispielmodus)")

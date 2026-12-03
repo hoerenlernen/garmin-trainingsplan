@@ -1,8 +1,9 @@
 {
- "_info": "Nach einstellungen.json kopieren und anpassen. Relative Pfade gelten relativ zu dieser Datei, ~ ist erlaubt. Beschreibung: docs/einrichtung.md",
+ "_info": "Nach einstellungen.json kopieren und anpassen. Relative Pfade gelten relativ zu dieser Datei, ~ ist erlaubt. Nur 'daten' ist Pflicht. 'log' ist der macOS-Standard, unter Linux/Windows anpassen. Beschreibung: docs/einrichtung.md",
  "daten": "~/Trainingsplan/daten",
  "kalender": "~/Trainingsplan/kalender",
  "tagebuch": "~/Trainingsplan/tagebuch",
  "kataloge": "~/Trainingsplan/daten",
- "log": "~/Library/Logs/garmin_tageswerte.log"
+ "log": "~/Library/Logs/garmin_tageswerte.log",
+ "token": "~/.garminconnect-trainingsplan"
 }
