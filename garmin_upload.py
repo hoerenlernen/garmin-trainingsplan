@@ -415,9 +415,10 @@ def trocken_schreiben(payloads, plan_pfad):
     return out
 
 
-def hochladen(weg, payloads, zeitraum, planen=False, neu_planen=False, beispiel=False):
+def hochladen(weg, payloads, zeitraum, planen=False, neu_planen=False, beispiel=False, quelle=None):
     """Workouts anlegen bzw. aktualisieren, optional einplanen; erstellt.json fortschreiben.
-    weg = Workouts mit "in_garmin": false, payloads = [(Workout, Garmin-JSON)] aus vorbereiten()."""
+    weg = Workouts mit "in_garmin": false, payloads = [(Workout, Garmin-JSON)] aus vorbereiten().
+    quelle (z. B. Name der Kurzplan-Datei) wird je Workout in erstellt.json vermerkt (Schutz vor Namensgleichheit)."""
     im_zeitraum = lambda d: zeitraum is not None and zeitraum[0] <= d <= zeitraum[1]
     pfade.garmin_erlaubt(beispiel)        # vor dem Import: im Beispielmodus ohne --beispiel sofort Schluss
     from garminconnect import GarminConnectNotFoundError
@@ -464,6 +465,8 @@ def hochladen(weg, payloads, zeitraum, planen=False, neu_planen=False, beispiel=
             log.append(e)
             txt = f"angelegt: {p['workoutName']} (ID {e['id']})"
         e["hash"] = hashlib.sha1(json.dumps(p, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:12]
+        if quelle:
+            e["quelle"] = quelle
         LOG.write_text(json.dumps(log, ensure_ascii=False, indent=2), encoding="utf-8")
 
         if planen:

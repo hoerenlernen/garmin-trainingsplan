@@ -66,8 +66,20 @@ def ordnen(zeilen):
     return [z for _, z in sorted(enumerate(zeilen), key=schluessel)]
 
 
+def kennung(phase):
+    """'1' → ('p', '1', 'phase1'): ICS-Phase · 'K1' → ('k', '1', 'k1'): Kurzplan (kurzplan.py, eigener Namensraum)."""
+    m = re.fullmatch(r"([Kk]?)(\d+)", str(phase))
+    if not m:
+        sys.exit(f"--phase: Zahl (ICS-Phase) oder K<Zahl> (Kurzplan) erwartet, nicht '{phase}'")
+    nr = str(int(m.group(2)))
+    return ("k", nr, f"k{nr}") if m.group(1) else ("p", nr, f"phase{nr}")
+
+
 def phase_konfig(phase):
-    p = KONFIG.get("phasen", {}).get(str(phase))
+    art, nr, _ = kennung(phase)
+    if art == "k":                          # Kurzpläne: phasen["K1"] optional
+        return KONFIG.get("phasen", {}).get(f"K{nr}", {})
+    p = KONFIG.get("phasen", {}).get(nr)
     if p is None:
         sys.exit(f"tagebuch.json: keine Einträge für Phase {phase} ('phasen' → \"{phase}\")")
     return p
@@ -75,7 +87,7 @@ def phase_konfig(phase):
 
 def feld(w):
     """'P1 W3 Oberkörper A' bzw. gemeinsame Namen 'P1 Skill Handstand (W3–W5)' -> 'Skill Handstand'."""
-    name = re.sub(r" \(W\d+(?:–W\d+)?(?:, W\d+(?:–W\d+)?)*\)$", "", re.sub(r"^P\d+ (?:W\d+ )?", "", w["name"]))
+    name = re.sub(r" \(W\d+(?:–W\d+)?(?:, W\d+(?:–W\d+)?)*\)$", "", re.sub(r"^[PK]\d+ (?:W\d+ )?", "", w["name"]))
     return f"Kraft {name}" if name.startswith(tuple(KONFIG.get("kraft_praefixe", []))) else name
 
 
@@ -106,7 +118,8 @@ def stufe(eintrag, sonntag, n):
 def zeilen(phase, n, plan_ordner=None):
     pk = phase_konfig(phase)
     ordner = plan_ordner or (pfade.SCHREIBEN / "plaene" if pfade.BEISPIELMODUS else pfade.DATEN)
-    datei = ordner / f"p{phase}_w{n}.json"
+    art, nr, _ = kennung(phase)
+    datei = ordner / f"{art}{nr}_w{n}.json"
     if not datei.exists():
         sys.exit(f"Plan-Datei fehlt: {datei} – erst ics_zu_wochen.py laufen lassen oder --plaene angeben.")
     plan = json.loads(datei.read_text(encoding="utf-8"))
@@ -164,7 +177,7 @@ def zeilen(phase, n, plan_ordner=None):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[1])
     ap.add_argument("wochen", nargs="+", type=int, help="Wochennummern der Phase")
-    ap.add_argument("--phase", type=int, required=True, help="Phase N (liest pN_w<n>.json)")
+    ap.add_argument("--phase", required=True, help="Phase N (liest pN_w<n>.json) oder K<N> für einen Kurzplan (kN_w<n>.json)")
     ap.add_argument("--ziel", help="Ordner für die Tagebücher (Standard: Tagebuch-Ordner aus den Einstellungen)")
     ap.add_argument("--plaene", help="Ordner mit den Plan-Dateien (Standard: Datenordner, im Beispielmodus die Ausgabe von ics_zu_wochen.py)")
     a = ap.parse_args()
@@ -174,7 +187,7 @@ def main():
     for n in a.wochen:
         mo, rows = zeilen(a.phase, n, Path(a.plaene) if a.plaene else None)
         jahr, kw, _ = mo.isocalendar()
-        datei = ziel / f"trainingstagebuch_{jahr}-KW{kw:02d}_phase{a.phase}-woche{n}.csv"
+        datei = ziel / f"trainingstagebuch_{jahr}-KW{kw:02d}_{kennung(a.phase)[2]}-woche{n}.csv"
         if datei.exists():
             print(f"{datei.name}: gibt es schon, nicht überschrieben")
             continue

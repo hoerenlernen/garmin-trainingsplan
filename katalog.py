@@ -137,44 +137,49 @@ class Index:
     def get(self, schluessel):
         return self.eintraege.get(schluessel)
 
-    def finde(self, text, n=8):
+    def _auswahl(self, katalog):
+        """Namen je Schlüssel, optional nur aus einem Katalog ("Exercises" oder "Yoga")."""
+        return {k: ns for k, ns in self._norm.items() if not katalog or self.eintraege[k].katalog == katalog}
+
+    def finde(self, text, n=8, katalog=None):
         """Vorschläge: genaue Treffer, dann alle Wörter als Teilstring (kürzere Namen zuerst), sonst ähnliche."""
         q = normiere(text)
         if not q:
             return []
-        if q.upper().replace(" ", "_") in {k.split("/")[1] for k in self.eintraege} or "/" in text:
-            direkt = [e for k, e in self.eintraege.items() if k == text.strip().upper() or k.split("/")[1] == q.upper().replace(" ", "_")]
-            if direkt:
-                return direkt[:n]
-        genau = [k for k, ns in self._norm.items() if q in ns]
+        norm = self._auswahl(katalog)
+        direkt = [k for k in norm if k == text.strip().upper() or k.split("/")[1] == q.upper().replace(" ", "_")]
+        if direkt:
+            return [self.eintraege[k] for k in direkt[:n]]
+        genau = [k for k, ns in norm.items() if q in ns]
         woerter = q.split()
-        teil = sorted((k for k, ns in self._norm.items() if k not in genau and any(all(w in x for w in woerter) for x in ns)),
-                      key=lambda k: (min(len(x) for x in self._norm[k] if all(w in x for w in woerter)), k))
+        teil = sorted((k for k, ns in norm.items() if k not in genau and any(all(w in x for w in woerter) for x in ns)),
+                      key=lambda k: (min(len(x) for x in norm[k] if all(w in x for w in woerter)), k))
         treffer = genau + teil
         if not treffer:
-            alle = {x: k for k, ns in self._norm.items() for x in ns}
+            alle = {x: k for k, ns in norm.items() for x in ns}
             treffer = list(dict.fromkeys(alle[x] for x in difflib.get_close_matches(q, alle, n=n, cutoff=0.6)))
         return [self.eintraege[k] for k in treffer[:n]]
 
-    def aufloesen(self, text):
+    def aufloesen(self, text, katalog=None):
         """(Eintrag, []) bei eindeutiger Zuordnung, sonst (None, Kandidaten). Reihenfolge:
         [KAT/NAME] → genauer Name → eindeutiges Teilwort → mehrdeutig (Kandidaten) bzw. unbekannt ([])."""
         t = text.strip()
         m = re.fullmatch(r"\[?([A-Z0-9_]+/[A-Z0-9_]+)\]?", t)
         if m:
             e = self.eintraege.get(m.group(1))
-            return (e, []) if e else (None, [])
+            return (e, []) if e and (not katalog or e.katalog == katalog) else (None, [])
+        norm = self._auswahl(katalog)
         q = normiere(t)
-        genau = [k for k, ns in self._norm.items() if q in ns]
+        genau = [k for k, ns in norm.items() if q in ns]
         if len(genau) == 1:
             return self.eintraege[genau[0]], []
         if genau:
             return None, [self.eintraege[k] for k in genau[:3]]
         woerter = q.split()
-        teil = [k for k, ns in self._norm.items() if any(all(w in x for w in woerter) for x in ns)]
+        teil = [k for k, ns in norm.items() if any(all(w in x for w in woerter) for x in ns)]
         if len(teil) == 1:
             return self.eintraege[teil[0]], []
-        return None, self.finde(t, 3) if teil else []
+        return None, self.finde(t, 3, katalog) if teil else []
 
 
 def muskeln_text(liste, sprache="de"):

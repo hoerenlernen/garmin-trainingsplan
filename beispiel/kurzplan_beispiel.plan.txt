@@ -1,0 +1,16 @@
+# BEISPIEL – kein Trainingsplan für dich. Zeigt nur die Schreibweise (docs/kurzplan.md).
+# Ausprobieren:  python3 kurzplan.py beispiel/kurzplan_beispiel.plan.txt --vorschau
+Tage: Mo,Mi,Fr | Wochen: 6 | Start: 2030-01-07 | Phase: 1
+Deload: W4 -10%
+
+## Ganzkörper A (Mo,Fr)
+Aufwärmen: standard
+Kniebeuge mit Körpergewicht [SQUAT/AIR_SQUAT] 3x12 P60 | +1 Wdh/Woche bis 15
+Liegestütze [PUSH_UP/PUSH_UP] 3x8-12 P90 | +1 Wdh/Woche
+Rudern an den Ringen [ROW/RING_ROW] 3x10 P90
+Bulgarische Split-Kniebeuge [LUNGE/DUMBBELL_BULGARIAN_SPLIT_SQUAT] 3x8 @2x8kg P90 je Seite | +1kg/2 Wochen
+Stütz mit gestreckten Armen [PLANK/STRAIGHT_ARM_PLANK] 3x30s P45 | +5s/Woche bis 60
+
+## Ausdauer locker (Mi) [cardio]
+Beschreibung: Beispiel – Pulswerte sind erfunden, nicht übernehmen.
+Locker 1x30min Puls 110-125

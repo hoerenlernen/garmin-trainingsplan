@@ -49,7 +49,7 @@ gu.anmelden = lambda interaktiv=True: Fake()
 gu.LOG = Path(sys.argv[3])
 plan = json.loads(Path(sys.argv[2]).read_text(encoding="utf-8"))
 weg, payloads, zeitraum = gu.vorbereiten(plan, sys.argv[2])
-gu.hochladen(weg, payloads, zeitraum, planen=True, beispiel=True)
+gu.hochladen(weg, payloads, zeitraum, planen=True, beispiel=True, quelle=sys.argv[5] or None)
 print("AUFRUFE " + json.dumps(aufrufe, ensure_ascii=False))
 '''
 
@@ -72,8 +72,8 @@ class UploadMitFake(unittest.TestCase):
     def tearDown(self):
         self.tmp.cleanup()
 
-    def lauf(self, weg_ids=()):
-        r = subprocess.run([sys.executable, "-c", HELFER, str(REPO), str(self.plan), str(self.log), json.dumps(list(weg_ids))],
+    def lauf(self, weg_ids=(), quelle=""):
+        r = subprocess.run([sys.executable, "-c", HELFER, str(REPO), str(self.plan), str(self.log), json.dumps(list(weg_ids)), quelle],
                            cwd=REPO, env=self.env, capture_output=True, text=True, timeout=120)
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
         zeile = next(z for z in r.stdout.splitlines() if z.startswith("AUFRUFE "))
@@ -99,6 +99,11 @@ class UploadMitFake(unittest.TestCase):
         aufrufe, log2 = self.lauf(weg_ids=[log[0]["id"]])
         self.assertEqual([a[0] for a in aufrufe][:2], ["update", "upload"])
         self.assertEqual([e["name"] for e in log2], ["K1 W1 Kraft A ·S"])    # alter Eintrag ersetzt, nicht doppelt
+        self.assertNotIn("quelle", log2[0])
+
+    def test_quelle_im_log(self):
+        _, log = self.lauf(quelle="mein.plan.txt")
+        self.assertEqual(log[0]["quelle"], "mein.plan.txt")
 
 
 if __name__ == "__main__":
