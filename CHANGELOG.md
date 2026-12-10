@@ -1,6 +1,6 @@
 # Änderungen
 
-## Unveröffentlicht
+## 1.2.0
 
 - **Aufwärmen als eigenes Workout** (optional, `regel_workouts["Aufwärmen"]` in `uebungen.json`): Der Konverter legt
   je Krafttag „Aufwärmen Oberkörper/Unterkörper“ vor dem Kraft-Workout an; im Kraft-Workout bleiben Aufwärmsätze und
