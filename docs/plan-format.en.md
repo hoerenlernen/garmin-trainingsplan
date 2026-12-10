@@ -98,6 +98,11 @@ picks `oberkoerper` if the workout name contains "Oberkörper", "TEST Zug" or "T
 A block with `"entfaellt_wenn": "text"` ("dropped if") is left out when the workout has a block whose name contains
 that text. Order in the workout: warm-up → blocks with `vor_hauptteil` → warm-up sets → main part → cool-down.
 
+**Warm-up as a separate workout:** a workout with `"nur_aufwaermen": true` ("warm-up only"), `"warmup": "oberkoerper"`/
+`"unterkoerper"` and empty `blocks` consists of that warm-up only. The matching strength workout has
+`"aufwaermen_extern": true` ("external warm-up") and keeps only blocks with `"im_training": true` ("in training") plus
+the warm-up sets. `ics_zu_wochen.py` sets both when `uebungen.json` → `regel_workouts` contains "Aufwärmen".
+
 ## What `garmin_upload.py` makes of it
 
 - Steps of type warm-up, interval, rest/recovery and cool-down, with repeat groups for sets.

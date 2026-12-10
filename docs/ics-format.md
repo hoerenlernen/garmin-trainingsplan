@@ -77,7 +77,7 @@ Alles, was die ICS nicht weiß, und zwar **ohne Wochenwerte**:
 | `uebungen` | je Übung: `ics` (Namensanfang in der ICS, der längste Treffer gewinnt), optional `abschnitt` (nur dort gültig), `name` (Kurzname auf der Uhr), `garmin` (Katalogschlüssel), `sides`, `rest` (Standardpause), `art: "lap"` (Stoppuhr), `note`/`note_vorn`, `vor_hauptteil`, `immer_seiten` |
 | `termine` | Termin-Arten (siehe oben) |
 | `aufwaermen_ics` | Zeilen des Aufwärm-Abschnitts, die `aufwaermen.json` abdeckt |
-| `regel_workouts` | Text und Inhalt der Workouts, die der Konverter selbst anlegt: Beschwerde-Block, Yin Cool Down |
+| `regel_workouts` | Text und Inhalt der Workouts, die der Konverter selbst anlegt: Beschwerde-Block, Yin Cool Down, Aufwärmen (optional) |
 | `beschwerde` | `wort`, `block`, `tagebuch_feld`, `tageszustand` (siehe unten) |
 | `cooldown_anzeige` | Text in „Danach: …, dann <hier>.“ |
 | `ausdauer` | Puls-Standardwerte (`puls.locker`, `puls.hart`), Referenz-Test, Texte je Wochentag (`Mi`, `Sa` …: `sport`, `vorn`, `hinten`) |
@@ -132,6 +132,10 @@ Die Kategorie bestimmt auch die Reihenfolge am Tag (siehe unten).
   `in_garmin`). **Optional:** Fehlt der Eintrag, gibt es kein Cool-down-Workout und Kraft-Workouts behalten ihren
   Cool-down-Schritt.
 - `regel_workouts["<Beschwerde-Block>"]`: `description` und `cooldown` des eigenen Beschwerde-Workouts.
+- `regel_workouts["Aufwärmen"]`: `description` des eigenen Aufwärm-Workouts. **Optional:** Mit dem Eintrag bekommt
+  jeder Krafttag vorher ein Workout „P1 W1 Aufwärmen Oberkörper“ bzw. „… Unterkörper“ (Inhalt aus `aufwaermen.json`),
+  das Kraft-Workout behält nur die Aufwärmsätze und Blöcke mit `"im_training": true`. Ohne Eintrag bleibt das
+  Aufwärmen im Kraft-Workout.
 - `ausdauer.puls.locker`/`ausdauer.puls.hart`: Standard-Pulsbereiche `"110–125"`, wenn die ICS keine nennt.
 - `ausdauer.referenz_einfahren` (s) und `ausdauer.referenz_note`: Einfahren und Notiz für Referenz-Tests.
 - `ausdauer.<Wochentag>` (`Mo` … `So`): `sport` (z. B. `rad_indoor`), `vorn`/`hinten` = Text vor bzw. hinter der
@@ -150,7 +154,8 @@ Neue Übung: Garmin-Schlüssel mit `python3 garmin_upload.py --suche BEGRIFF` fi
   - `tageszustand`: Text vorn in der Notiz, wenn ein Block nur bei geringer Beschwerde läuft.
 - **Yin Cool Down** nach jedem Krafttag. Kraft-Workouts haben keinen eigenen Cool-down-Schritt, die Beschreibung
   nennt, was danach kommt.
-- **Reihenfolge am Tag:** Handstand, Gehen, Yoga, Kraft, Beschwerde-Block, Yin Cool Down, Ausdauer, Yin (optional).
+- **Reihenfolge am Tag:** Handstand, Gehen, Yoga, Aufwärmen (falls eigenes Workout), Kraft, Beschwerde-Block, Yin Cool Down,
+  Ausdauer, Yin (optional).
 - **Gleiche Workouts über Wochen:** Gleicher Inhalt in mehreren Wochen ergibt ein gemeinsames Workout
   („P1 Skill Handstand (W3–W5)“). Das spart Speicherplätze auf der Uhr.
 - **Zwei Termine gleichen Namens mit anderem Inhalt:** Der zweite bekommt den Wochentag angehängt (Hinweis).

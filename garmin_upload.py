@@ -33,7 +33,9 @@ Plan-Format (ausführlich mit allen Feldern: docs/plan-format.md):
               rampe (Leiter der ersten Übung nach dem Standard-Aufwärmen: Liste Wdh. | {"hold": [s, ..]} | false)
   blocks[]:   name, sets, genau eins von reps (Zahl oder Liste je Satz) | hold (s) | lap (Stoppuhr),
               rest (s), sides [..], side_rest (s), note, garmin "KATEGORIE/NAME", puls [unten, oben],
-              kg, vor_hauptteil;  Workout zusätzlich: in_garmin (false = nicht nach Garmin), warmup {"puls": [u, o]}
+              kg, vor_hauptteil;  Workout zusätzlich: in_garmin (false = nicht nach Garmin), warmup {"puls": [u, o]},
+              nur_aufwaermen (eigenes Aufwärm-Workout, blocks leer) bzw. aufwaermen_extern (Kraft-Workout dazu:
+              vom Aufwärmen nur die Blöcke mit "im_training", dazu die Aufwärmsätze)
   seitenpause (s) gilt für alle Blöcke mit sides.
 
 Die Garmin-Anmeldung bleibt auf deinem Rechner (Token unter ~/.garminconnect-trainingsplan).
@@ -87,8 +89,12 @@ def aufwaerm_bloecke(w):
     if not art or not AUFWAERMEN.exists():
         return []
     namen = [b["name"] for b in w["blocks"]]
-    return [b for b in json.loads(AUFWAERMEN.read_text(encoding="utf-8"))[art]
-            if not any(b.get("entfaellt_wenn", "\0") in n for n in namen)]
+    bloecke = json.loads(AUFWAERMEN.read_text(encoding="utf-8"))[art]
+    if w.get("nur_aufwaermen"):           # eigenes Aufwärm-Workout: alles außer "im_training"
+        bloecke = [b for b in bloecke if not b.get("im_training")]
+    elif w.get("aufwaermen_extern"):      # Kraft-Workout mit eigenem Aufwärm-Workout: nur "im_training"
+        bloecke = [b for b in bloecke if b.get("im_training")]
+    return [b for b in bloecke if not any(b.get("entfaellt_wenn", "\0") in n for n in namen)]
 
 
 def ziel(w):
@@ -269,7 +275,9 @@ def uebersicht(w):
     print(f"\n{w['name']}  [{w.get('sport', 'kraft')}]  ({', '.join(daten(w)) or 'ohne Datum'})"
           + ("  – nicht in Garmin" if w.get("in_garmin") is False else ""))
     if w.get("warmup"):
-        art = (f"{aufwaerm_art(w)}: " + ", ".join(x["name"] for x in aufwaerm_bloecke(w)) if aufwaerm_art(w) else
+        art = (f"{aufwaerm_art(w)}: " + (", ".join(x["name"] for x in aufwaerm_bloecke(w)) or "eigenes Workout")
+               + (" (+ eigenes Workout)" if w.get("aufwaermen_extern") and aufwaerm_bloecke(w) else "")
+               if aufwaerm_art(w) else
                f"Countdown {w['warmup']['time']} s" + (f", Puls {w['warmup']['puls'][0]}–{w['warmup']['puls'][1]}"
                                                        if w["warmup"].get("puls") else "")
                if isinstance(w["warmup"], dict) else "Text")

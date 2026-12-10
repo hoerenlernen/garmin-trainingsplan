@@ -41,7 +41,8 @@ differently, use the assistant / a short plan ([kurzplan.en.md](kurzplan.en.md))
 | After each strength day a separate "Yin Cool Down" workout; strength workouts lose their cool-down step | remove `"Yin Cool Down"` from `regel_workouts`: no extra workout, strength workouts keep their cool-down |
 | A "complaint block" (e.g. rehab) is split off into its own workout | only if the ICS contains such blocks; words in `beschwerde` |
 | Endurance sessions per weekday (`Mi`, `Sa`) with texts from `ausdauer` | edit `ausdauer` |
-| Fixed order within a day: handstand, walking, yoga, strength, complaint block, Yin cool-down, endurance, Yin | fixed |
+| Fixed order within a day: handstand, walking, yoga, warm-up, strength, complaint block, Yin cool-down, endurance, Yin | fixed |
+| Warm-up inside the strength workout | add `"Aufwärmen"` to `regel_workouts`: separate warm-up workout before the strength workout |
 | Test results: only `klimmzug_max` (pull-ups), `lsit_max` and the complaint value change the plan | other values are stored only |
 | Upper/lower-body warm-up chosen from German words in the workout name | set `"warmup": "oberkoerper"`/`"unterkoerper"` in the plan file |
 

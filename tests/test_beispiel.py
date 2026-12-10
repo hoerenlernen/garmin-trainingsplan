@@ -64,6 +64,39 @@ class Beispiel(unittest.TestCase):
         self.assertFalse([w for w in ws if "Yin Cool Down" in w["name"]])
         self.assertTrue(all("Yin Cool Down" not in w.get("description", "") for w in ws))
 
+    def test_aufwaermen_als_eigenes_workout(self):
+        u = json.loads((BEISPIEL / "uebungen.json").read_text(encoding="utf-8"))
+        u["regel_workouts"]["Aufwärmen"] = {"description": "Vor dem Krafttraining."}
+        datei = self.t / "uebungen_aufwaermen.json"
+        datei.write_text(json.dumps(u, ensure_ascii=False), encoding="utf-8")
+        ziel = self.t / "p1_aufwaermen"
+        self.lauf("ics_zu_wochen.py", BEISPIEL / "phase1_beispiel.ics", "--ziel", ziel, "--uebungen", datei)
+        plan = ziel / "p1_w1.json"
+        ws = json.loads(plan.read_text(encoding="utf-8"))["workouts"]
+        auf = [w for w in ws if w.get("nur_aufwaermen")]
+        kraft = [w for w in ws if w.get("aufwaermen_extern")]
+        self.assertEqual({w["warmup"] for w in auf}, {"oberkoerper", "unterkoerper"})
+        self.assertTrue(kraft and all(w["description"].startswith("Vorher: Aufwärmen") for w in kraft))
+        namen = [w["name"] for w in ws]
+        self.assertTrue(all(namen.index(a["name"]) < namen.index(k["name"]) for a in auf for k in kraft),
+                        "Aufwärmen steht nicht vor dem Kraft-Workout")
+        tage = lambda w: set([w["date"]] if isinstance(w["date"], str) else w["date"])
+        self.assertEqual(set().union(*map(tage, auf)), set().union(*map(tage, kraft)))
+        # Upload: Aufwärm-Workout = Aufwärmblöcke ohne "im_training"; Kraft-Workout nur noch Aufwärmsätze
+        self.lauf("garmin_upload.py", plan, "--trocken")
+        out = {w["workoutName"]: w for w in json.loads(
+            (self.t / "garmin-trainingsplan-beispiel" / "p1_w1.garmin.json").read_text(encoding="utf-8"))}
+        warm = lambda w: [s.get("description", "") for s in w["workoutSegments"][0]["workoutSteps"]
+                          if s["stepType"]["stepTypeKey"] == "warmup"]
+        for a in auf:
+            self.assertTrue(warm(out[a["name"] + " ·S"]))
+        for k in kraft:
+            self.assertTrue(all(d.startswith("Aufwärmsatz") for d in warm(out[k["name"] + " ·S"])))
+
+    def test_oberkoerper_gleich_in_beiden_skripten(self):
+        r = self.lauf("-c", "import ics_zu_wochen as k, garmin_upload as g; print(k.OBERKOERPER == g.OBERKOERPER)")
+        self.assertEqual(r.stdout.strip(), "True")
+
     def test_tagebuch_ohne_datum(self):
         plaene = self.t / "ohne_datum"
         plaene.mkdir()

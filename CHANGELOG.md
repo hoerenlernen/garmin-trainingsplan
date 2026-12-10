@@ -1,5 +1,11 @@
 # Änderungen
 
+## Unveröffentlicht
+
+- **Aufwärmen als eigenes Workout** (optional, `regel_workouts["Aufwärmen"]` in `uebungen.json`): Der Konverter legt
+  je Krafttag „Aufwärmen Oberkörper/Unterkörper“ vor dem Kraft-Workout an; im Kraft-Workout bleiben Aufwärmsätze und
+  Blöcke mit `"im_training": true`. Plan-Felder `nur_aufwaermen`, `aufwaermen_extern`. Ohne Eintrag unverändert.
+
 ## 1.1.0
 
 - **Assistent** (`assistent.py`): Plan im Terminal zusammenstellen, Übungssuche über Garmins deutsche Namen,

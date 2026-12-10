@@ -44,7 +44,9 @@ BESCHWERDE = {"wort": "Schmerz", "block": "Reha-Block", "tagebuch_feld": "Schmer
 COOLDOWN_ANZEIGE = "Yin Cool Down"
 BEISPIEL_ICS = False   # ICS mit "BEISPIEL …"-Zeilen: Plan-Dateien bekommen einen _hinweis     # uebungen.json "cooldown_anzeige": Text in "Danach: …, dann <hier>."
 TAGE = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"]
-REIHE = ["handstand", "gehen", "yoga", "kraft", "beschwerde", "yin_cd", "ausdauer", "yin"]   # Reihenfolge am Tag
+REIHE = ["handstand", "gehen", "yoga", "aufwaermen", "kraft", "beschwerde", "yin_cd", "ausdauer", "yin"]   # Reihenfolge am Tag
+OBERKOERPER = ("Oberkörper", "TEST Zug", "TEST Druck")   # wie garmin_upload.OBERKOERPER: Aufwärmen oberkoerper
+AUFWAERM_NAME = {"oberkoerper": "Oberkörper", "unterkoerper": "Unterkörper"}   # eigenes Aufwärm-Workout (regel_workouts)
 LAP_STANDARD_PAUSE = 180    # Standortbestimmung/Test ohne Pausenangabe
 EINFAHREN_STANDARD = 600    # "40 min locker, darin …" ohne eigene Einfahrzeit
 
@@ -759,6 +761,23 @@ def woche_bauen(phase, n, evs, z, verschiebung, meldungen, vorwoche, hinweise):
     if krafttage and yin_cd:
         w = {"name": f"P{phase} W{n} Yin Cool Down", **copy.deepcopy(yin_cd)}
         eintraege.append({"w": w, "kategorie": "yin_cd", "tag": krafttage[0], "zeit": datetime.time(23), "tage": krafttage})
+    # Aufwärmen als eigenes Workout vor dem Kraft-Workout (nur wenn regel_workouts "Aufwärmen" enthält)
+    aufw = z.d["regel_workouts"].get("Aufwärmen")
+    if aufw:
+        arten = {}
+        for e in eintraege:
+            if e["kategorie"] == "kraft" and e["krafttag"] and e["w"].get("warmup") == "standard":
+                art = "oberkoerper" if any(k in e["w"]["name"] for k in OBERKOERPER) else "unterkoerper"
+                e["w"]["aufwaermen_extern"] = True
+                vorher = f"Vorher: Aufwärmen {AUFWAERM_NAME[art]} (eigenes Workout)."
+                e["w"]["description"] = " ".join(x for x in [vorher, e["w"].get("description")] if x)
+                g = arten.setdefault(art, {"tage": [], "zeit": e["zeit"]})
+                g["tage"].append(e["tag"])
+        for art, g in arten.items():
+            w = {"name": f"P{phase} W{n} Aufwärmen {AUFWAERM_NAME[art]}", "sport": "kraft",
+                 "description": aufw.get("description", ""), "warmup": art, "nur_aufwaermen": True, "blocks": []}
+            eintraege.append({"w": w, "kategorie": "aufwaermen", "tag": min(g["tage"]), "zeit": g["zeit"],
+                              "tage": sorted(set(g["tage"]))})
     for e in eintraege:     # Krafttraining ohne Cool-down-Schritt: danach kommen Beschwerde-Block und Yin Cool Down
         if e["kategorie"] == "kraft" and e["krafttag"]:
             if yin_cd:

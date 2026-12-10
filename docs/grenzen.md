@@ -44,7 +44,8 @@ hat, nimmt besser den Assistenten bzw. einen Kurzplan ([kurzplan.md](kurzplan.md
 | Nach jedem Krafttag ein eigenes Workout „Yin Cool Down“, Kraft-Workouts ohne Cool-down-Schritt | `"Yin Cool Down"` aus `regel_workouts` entfernen: dann kein Extra-Workout, Kraft-Workouts behalten ihren Cool-down |
 | Ein Beschwerde-Block (z. B. Reha) wird aus dem Training gelöst und eigenes Workout | nur aktiv, wenn die ICS solche Blöcke enthält; Wörter in `beschwerde` |
 | Ausdauer-Termine je Wochentag (`Mi`, `Sa`) mit Texten aus `ausdauer` | Einträge in `ausdauer` anpassen |
-| Feste Reihenfolge am Tag: Handstand, Gehen, Yoga, Kraft, Beschwerde-Block, Yin Cool Down, Ausdauer, Yin | nicht abschaltbar |
+| Feste Reihenfolge am Tag: Handstand, Gehen, Yoga, Aufwärmen, Kraft, Beschwerde-Block, Yin Cool Down, Ausdauer, Yin | nicht abschaltbar |
+| Aufwärmen im Kraft-Workout | `"Aufwärmen"` in `regel_workouts` eintragen: eigenes Workout vor dem Kraft-Workout |
 | Testwerte: ausgewertet werden nur `klimmzug_max`, `lsit_max` und die Beschwerde | andere Testwerte werden nur gespeichert |
 | Aufwärmen „Oberkörper“/„Unterkörper“ nach deutschen Wörtern im Workout-Namen | `"warmup": "oberkoerper"`/`"unterkoerper"` in der Plan-Datei |
 

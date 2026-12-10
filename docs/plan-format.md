@@ -93,6 +93,11 @@ Workoutname „Oberkörper“, „TEST Zug“ oder „TEST Druck“ enthält, so
 `"entfaellt_wenn": "Text"` fällt weg, wenn das Workout einen Block enthält, dessen Name diesen Text enthält.
 Reihenfolge im Workout: Aufwärmen → Blöcke mit `vor_hauptteil` → Aufwärmsätze → Hauptteil → Cool-down.
 
+**Aufwärmen als eigenes Workout:** Ein Workout mit `"nur_aufwaermen": true`, `"warmup": "oberkoerper"`/`"unterkoerper"`
+und leeren `blocks` besteht nur aus diesem Aufwärmen. Das Kraft-Workout dazu trägt `"aufwaermen_extern": true` und
+behält vom Aufwärmen nur Blöcke mit `"im_training": true` (z. B. eine Gleichgewichtsübung mit `entfaellt_wenn`)
+und die Aufwärmsätze. `ics_zu_wochen.py` setzt beides, wenn `uebungen.json` → `regel_workouts` „Aufwärmen“ enthält.
+
 ## Was `garmin_upload.py` daraus macht
 
 - Schritte vom Typ Aufwärmen, Intervall, Pause/Erholung, Cool-down, Wiederholungsgruppen für Sätze.
